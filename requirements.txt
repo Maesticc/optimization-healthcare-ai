@@ -1,5 +1,7 @@
-streamlit>=1.46.0
-transformers>=4.53.0
-torch>=2.9.0
-folium>=0.20.0
-streamlit-folium>=0.25.0
+# Lower bounds are the versions the app and tests were verified with.
+# Upper bounds stop a future major release from breaking the app unnoticed.
+streamlit>=1.56.0,<2
+transformers>=5.11.0,<6
+torch>=2.11.0,<3
+folium>=0.20.0,<1
+streamlit-folium>=0.27.2,<1

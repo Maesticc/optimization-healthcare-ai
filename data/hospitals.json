@@ -1,0 +1,24 @@
+[
+  {
+    "id": "rscm",
+    "name": "RSUP Cipto Mangunkusumo",
+    "hospital_class": 1,
+    "capacity": 2,
+    "ugd_capacity": 1,
+    "location": [-6.197, 106.846]
+  },
+  {
+    "id": "fatmawati",
+    "name": "RS Fatmawati",
+    "hospital_class": 2,
+    "capacity": 2,
+    "location": [-6.293, 106.797]
+  },
+  {
+    "id": "pasar-minggu",
+    "name": "RSUD Pasar Minggu",
+    "hospital_class": 3,
+    "capacity": 3,
+    "location": [-6.284, 106.842]
+  }
+]
