@@ -1,0 +1,18 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    # Fast tests only: no PyTorch install and no Git LFS download.
+    # Model and UI tests (`pytest -m model`) run locally where the weights exist.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install "pytest>=8"
+      - run: pytest -m "not model" -v
