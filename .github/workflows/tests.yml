@@ -5,14 +5,18 @@ on:
   pull_request:
 
 jobs:
-  unit-tests:
-    # Fast tests only: no PyTorch install and no Git LFS download.
-    # Model and UI tests (`pytest -m model`) run locally where the weights exist.
+  tests:
+    # Unit tests plus the Streamlit UI flows with a fake model.
+    # No PyTorch install and no Git LFS download, so the job stays fast.
+    # Tests that need the real model (`pytest -m model`) run locally.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install "pytest>=8"
+      - name: Install dependencies without PyTorch/Transformers
+        run: |
+          grep -vE '^(torch|transformers)\b' requirements.txt > requirements-ci.txt
+          pip install -r requirements-ci.txt "pytest>=8"
       - run: pytest -m "not model" -v

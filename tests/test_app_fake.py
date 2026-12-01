@@ -1,0 +1,198 @@
+"""UI flow tests with a fake model, so they run in CI without PyTorch or the
+Git LFS weights. The app imports `triage.model` lazily inside load_model(),
+so replacing it in sys.modules swaps the model for these tests only.
+"""
+
+import sys
+import types
+
+import pytest
+
+st = pytest.importorskip("streamlit")
+pytest.importorskip("streamlit.testing.v1")
+
+from app_helpers import acknowledge, assess, button, click, log_text, start, texts  # noqa: E402
+from triage.safety import HIGH, LOW, MEDIUM  # noqa: E402
+
+
+def fake_probabilities(text):
+    t = text.lower()
+    if "fail" in t:
+        raise RuntimeError("simulated inference failure")
+    if "chest" in t or "dada" in t:
+        # Mimics the real model's known miss on cardiac symptoms.
+        return {MEDIUM: 1.0, HIGH: 0.0, LOW: 0.0}
+    return {LOW: 0.99, MEDIUM: 0.01, HIGH: 0.0}
+
+
+def make_fake_model_module(fail_load):
+    module = types.ModuleType("triage.model")
+
+    class TriageModel:
+        def __init__(self, model_path):
+            if fail_load:
+                raise OSError("simulated missing model weights")
+
+        def predict(self, text):
+            return types.SimpleNamespace(
+                probabilities=fake_probabilities(text), was_truncated=False
+            )
+
+    module.TriageModel = TriageModel
+    module.MAX_TOKENS = 512
+    return module
+
+
+@pytest.fixture
+def use_fake_model(monkeypatch):
+    """Install the fake model. Call again with fail_load=True to break loading."""
+
+    def install(fail_load=False):
+        monkeypatch.setitem(
+            sys.modules, "triage.model", make_fake_model_module(fail_load)
+        )
+        st.cache_resource.clear()
+
+    install()
+    yield install
+    # Never leak the fake model into tests that use the real one.
+    st.cache_resource.clear()
+
+
+def test_red_flag_escalates_and_dispatch_needs_acknowledgement(use_fake_model):
+    at = assess(start(), "chest pain since this morning", name="Budi")
+
+    assert at.metric[0].value == "🔴 HIGH"       # final
+    assert at.metric[1].value == "🟠 MEDIUM"     # what the model said
+    assert "Escalated to HIGH_RISK" in texts(at)
+    assert "RSUP Cipto Mangunkusumo" in texts(at)
+
+    assert button(at, "Dispatch Patient").disabled  # not acknowledged yet
+    acknowledge(at)
+    at.text_input(key="operator_name").input("Perawat Sari").run()
+    click(at, "Dispatch Patient")
+
+    assert "successfully dispatched" in texts(at)
+    assert at.session_state["hospitals"][0].ugd_current == 1
+    assert "confirmed by Perawat Sari (self-reported" in log_text(at)
+
+
+def test_caution_sign_blocks_dispatch_until_clinician_confirms(use_fake_model):
+    at = assess(start(), "bapak susah napas dari tadi")
+
+    assert at.metric[0].value == "🟢 LOW"
+    assert "Clinician review required" in texts(at)
+    assert "warning signs mentioned" in texts(at)
+    assert button(at, "Dispatch Patient").disabled
+
+    click(at, "Confirm Risk Level")
+    assert at.session_state["risk_source"] == "clinician"
+    acknowledge(at)
+    assert not button(at, "Dispatch Patient").disabled
+
+
+def test_lowering_the_risk_requires_a_reason(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    assert at.session_state["risk"] == HIGH
+
+    at.selectbox[0].select(LOW).run()
+    click(at, "Apply Override")
+    assert at.session_state["risk"] == HIGH  # refused without a reason
+    assert "give a reason" in texts(at)
+
+    at.text_input(key="override_reason").input("muscle strain after gym, ECG normal").run()
+    click(at, "Apply Override")
+    assert at.session_state["risk"] == LOW
+    assert at.metric[1].value == "🟠 MEDIUM"  # original AI output is kept
+    assert "reason: muscle strain" in log_text(at)
+
+
+def test_raising_the_risk_needs_no_reason(use_fake_model):
+    at = assess(start(), "batuk ringan sudah dua hari")
+    at.selectbox[0].select(MEDIUM).run()
+    click(at, "Apply Override")
+    assert at.session_state["risk"] == MEDIUM
+    assert at.session_state["risk_source"] == "clinician"
+
+
+def test_inference_failure_falls_back_to_manual_triage(use_fake_model):
+    at = assess(start(), "fail: batuk dan pilek")
+
+    assert at.session_state["patient"] is not None  # patient still recorded
+    assert "AI assessment failed" in texts(at)
+    assert at.metric[0].value == "⚪ Not set"
+    assert at.metric[1].value == "Unavailable"
+    assert button(at, "Dispatch Patient").disabled
+
+    at.selectbox[0].select(MEDIUM).run()
+    click(at, "Confirm Risk Level")
+    assert at.session_state["risk"] == MEDIUM
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    assert "successfully dispatched" in texts(at)
+
+
+def test_inference_failure_still_applies_red_flags(use_fake_model):
+    at = assess(start(), "fail: pasien tidak bernapas")
+
+    assert at.session_state["risk"] == HIGH
+    assert at.session_state["risk_source"] == "safety rules"
+    assert "Clinician review required" not in texts(at)
+
+
+def test_app_runs_in_manual_mode_when_model_cannot_load(use_fake_model):
+    use_fake_model(fail_load=True)
+    at = start()
+    assert "could not be loaded" in texts(at)
+
+    assess(at, "pasien tidak sadarkan diri")
+    assert at.session_state["risk"] == HIGH  # red flags work without the model
+
+    click(at, "Reassess")
+    assess(at, "batuk ringan sudah dua hari")
+    assert at.session_state["risk"] is None
+    assert "manual triage" in texts(at)
+
+
+def test_empty_symptoms_show_a_warning(use_fake_model):
+    at = click(start(), "Assess Patient")
+    assert at.session_state["patient"] is None
+    assert any("describe" in str(w.value) for w in at.warning)
+
+
+def test_new_patient_starts_clean(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    click(at, "New Patient")
+
+    assert at.session_state["patient"] is None
+    assert at.text_area[0].value == ""
+    assert len(at.session_state["log"]) == 2  # assessed + dispatched
+
+
+def test_dispatch_rechecks_capacity_and_updates_recommendation(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    assert at.session_state["hospital_id"] == "rscm"
+
+    # Class 1 fills up between assessment and dispatch.
+    rscm = at.session_state["hospitals"][0]
+    rscm.current, rscm.ugd_current = rscm.capacity, rscm.ugd_capacity
+
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    assert not at.session_state["dispatched"]
+    assert "no longer available" in texts(at)
+    assert at.session_state["hospital_id"] == "fatmawati"
+    assert "less capable than recommended" in texts(at)
+
+
+def test_changing_the_decision_clears_the_acknowledgement(use_fake_model):
+    at = assess(start(), "batuk ringan sudah dua hari")
+    acknowledge(at)
+    assert not button(at, "Dispatch Patient").disabled
+
+    at.selectbox[0].select(MEDIUM).run()
+    click(at, "Apply Override")  # new risk level and a different hospital
+    assert at.checkbox(key="dispatch_ack").value is False
+    assert button(at, "Dispatch Patient").disabled

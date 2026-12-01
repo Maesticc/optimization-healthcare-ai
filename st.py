@@ -9,11 +9,11 @@ from streamlit_folium import st_folium
 
 from triage.hospitals import find_hospital, is_downgrade, load_hospitals
 from triage.safety import (
-    CONFIDENCE_THRESHOLD,
     HIGH,
     LOW,
     MEDIUM,
     RISK_LEVELS,
+    SEVERITY,
     assess,
     input_error,
 )
@@ -40,12 +40,14 @@ RISK_DISPLAY = {
     HIGH: "🔴 HIGH",
     MEDIUM: "🟠 MEDIUM",
     LOW: "🟢 LOW",
+    None: "⚪ Not set",
 }
 
 # Who decided the final risk level.
 SOURCE_MODEL = "AI model"
 SOURCE_SAFETY = "safety rules"
 SOURCE_CLINICIAN = "clinician"
+SOURCE_NONE = "nobody yet (manual triage)"
 
 
 @st.cache_resource(show_spinner="Loading triage model...")
@@ -56,17 +58,13 @@ def load_model():
     return TriageModel(MODEL_PATH)
 
 
+# If the model cannot be loaded the app keeps working in manual-triage mode:
+# red-flag rules still run and a clinician sets the risk level.
 try:
     model = load_model()
 except Exception:
     logger.exception("Failed to load triage model from %s", MODEL_PATH)
-    st.error("❌ Failed to load the triage model.")
-    st.caption(
-        f"Check that the '{MODEL_PATH.name}/' folder sits next to st.py and "
-        "contains all model files. model.safetensors is stored with Git LFS, "
-        "so run `git lfs pull` if it is only a small pointer file."
-    )
-    st.stop()
+    model = None
 
 
 # --------------------------------------------------------------------------
@@ -80,6 +78,7 @@ PATIENT_DEFAULTS = {
     "risk_source": None,   # SOURCE_* constant
     "hospital_id": None,   # recommended hospital id, or None
     "dispatched": False,
+    "notice": None,        # one-off error shown on the result page
 }
 
 if "hospitals" not in st.session_state:
@@ -106,11 +105,17 @@ def get_hospital(hospital_id):
 
 
 def set_risk(risk, source):
-    """Set the final risk level and recompute the recommended hospital."""
+    """Set the final risk level and recompute the recommended hospital.
+
+    Any earlier dispatch acknowledgement is cleared, because the operator
+    acknowledged a different decision. Always called before the checkbox is
+    drawn in a script run (or from a callback), as Streamlit requires.
+    """
     st.session_state.risk = risk
     st.session_state.risk_source = source
-    hospital = find_hospital(risk, st.session_state.hospitals)
+    hospital = find_hospital(risk, st.session_state.hospitals) if risk else None
     st.session_state.hospital_id = hospital.id if hospital else None
+    st.session_state["dispatch_ack"] = False
 
 
 def add_log(event, detail=""):
@@ -121,6 +126,38 @@ def add_log(event, detail=""):
         "event": event,
         "detail": detail,
     })
+
+
+def reset_simulation():
+    st.session_state.hospitals = load_hospitals(HOSPITALS_PATH)
+    st.session_state.log = []
+    reset_patient()
+
+
+def dispatch_patient():
+    """Button callback: admit the patient to the recommended hospital.
+
+    Page changes run as callbacks (not st.rerun) so the script only runs once
+    per click.
+    """
+    risk = st.session_state.risk
+    hospital = get_hospital(st.session_state.hospital_id)
+    # Re-check capacity in case it changed since assessment.
+    if hospital is None or not hospital.can_handle(risk):
+        set_risk(risk, st.session_state.risk_source)
+        st.session_state.notice = (
+            "❌ That hospital is no longer available. "
+            "The recommendation has been updated."
+        )
+        return
+    hospital.admit(risk)
+    st.session_state.dispatched = True
+    who = st.session_state.get("operator_name", "").strip() or "unnamed operator"
+    add_log(
+        "Dispatched",
+        f"{risk} → {hospital.name}; confirmed by {who} "
+        "(self-reported, not verified)",
+    )
 
 
 def md_escape(text):
@@ -143,6 +180,18 @@ st.markdown(
 )
 
 st.info(DISCLAIMER, icon="⚕️")
+
+if model is None:
+    st.error(
+        "❌ **The AI model could not be loaded. Manual triage mode.** "
+        "Red-flag symptom rules still run; otherwise a clinician sets the "
+        "risk level."
+    )
+    st.caption(
+        f"Check that the '{MODEL_PATH.name}/' folder sits next to st.py and "
+        "contains all model files. model.safetensors is stored with Git LFS, "
+        "so run `git lfs pull` if it is only a small pointer file."
+    )
 
 st.divider()
 
@@ -179,37 +228,56 @@ if st.session_state.patient is None:
 
             else:
                 text = symptoms.strip()
-                try:
-                    with st.spinner("Analysing symptoms..."):
-                        prediction = model.predict(text)
-                except Exception:
-                    logger.exception("Triage model inference failed")
-                    st.error(
-                        "❌ Assessment failed. The patient was not recorded. "
-                        "Please try again or escalate manually."
-                    )
+                prediction = None
+                notice = None
+
+                if model is not None:
+                    try:
+                        with st.spinner("Analysing symptoms..."):
+                            prediction = model.predict(text)
+                    except Exception:
+                        logger.exception("Triage model inference failed")
+                        notice = (
+                            "❌ The AI assessment failed for this patient. "
+                            "Switched to manual triage."
+                        )
+
+                if prediction is None:
+                    assessment = assess(text, None)
                 else:
                     assessment = assess(
                         text,
                         prediction.probabilities,
                         prediction.was_truncated,
                     )
-                    st.session_state.patient = {
-                        "name": name.strip() or "Unknown patient",
-                        "symptoms": text,
-                    }
-                    st.session_state.assessment = assessment
-                    set_risk(
-                        assessment.risk,
-                        SOURCE_SAFETY if assessment.escalated else SOURCE_MODEL,
-                    )
-                    add_log(
-                        "Assessed",
+
+                st.session_state.patient = {
+                    "name": name.strip() or "Unknown patient",
+                    "symptoms": text,
+                }
+                st.session_state.assessment = assessment
+                st.session_state.notice = notice
+
+                if assessment.escalated:
+                    source = SOURCE_SAFETY
+                elif assessment.model_available:
+                    source = SOURCE_MODEL
+                else:
+                    source = SOURCE_NONE
+                set_risk(assessment.risk, source)
+
+                if assessment.model_available:
+                    model_part = (
                         f"model {assessment.model_label} "
-                        f"({assessment.model_confidence:.0%}) → "
-                        f"{assessment.risk}",
+                        f"({assessment.model_confidence:.0%})"
                     )
-                    st.rerun()
+                else:
+                    model_part = "AI unavailable"
+                add_log(
+                    "Assessed",
+                    f"{model_part} → {assessment.risk or 'manual triage'}",
+                )
+                st.rerun()
 
 
 # --------------------------------------------------------------------------
@@ -227,25 +295,33 @@ elif not st.session_state.dispatched:
 
     st.subheader("📋 Triage Result")
 
+    if st.session_state.notice:
+        st.error(st.session_state.notice)
+
     with st.container(border=True):
 
         st.markdown(f"Patient: **{md_escape(patient['name'])}**")
 
         col1, col2, col3 = st.columns(3)
         col1.metric("Final risk level", RISK_DISPLAY[risk])
-        col2.metric("AI prediction", RISK_DISPLAY[a.model_label])
-        col3.metric("AI confidence", f"{a.model_confidence:.0%}")
+        if a.model_available:
+            col2.metric("AI prediction", RISK_DISPLAY[a.model_label])
+            col3.metric("AI confidence", f"{a.model_confidence:.0%}")
+        else:
+            col2.metric("AI prediction", "Unavailable")
+            col3.metric("AI confidence", "–")
 
         st.caption(f"Final risk level decided by: **{source}**")
 
-        with st.expander("Model probabilities"):
-            for level in RISK_LEVELS:
-                p = a.probabilities[level]
-                st.progress(p, text=f"{level}: {p:.1%}")
-            st.caption(
-                "High confidence is not a guarantee: the model can be "
-                "confidently wrong."
-            )
+        if a.model_available:
+            with st.expander("Model probabilities"):
+                for level in RISK_LEVELS:
+                    p = a.probabilities[level]
+                    st.progress(p, text=f"{level}: {p:.1%}")
+                st.caption(
+                    "High confidence is not a guarantee: the model can be "
+                    "confidently wrong."
+                )
 
         if source == SOURCE_SAFETY:
             for reason in a.escalation_reasons:
@@ -253,23 +329,32 @@ elif not st.session_state.dispatched:
         elif a.red_flags:
             st.caption("Red-flag symptoms mentioned: " + ", ".join(a.red_flags))
 
+        if a.caution_flags and not review_pending:
+            st.caption("Warning signs mentioned: " + ", ".join(a.caution_flags))
+
         st.divider()
 
         if risk == HIGH:
             st.error("⚠️ Critical condition: immediate attention required")
         elif risk == MEDIUM:
             st.warning("⚠️ Moderate risk: prompt treatment required")
-        else:
+        elif risk == LOW:
             st.success("✅ Low risk: non-emergency condition")
+        else:
+            st.info("A clinician must set the risk level below.")
 
-        if hospital is None:
+        if risk is None:
+            pass
+        elif hospital is None:
             st.error(
                 "❌ No suitable hospital can currently take this patient."
             )
             if risk == LOW:
                 st.info(
                     "Low-risk patients are not sent to class 1 hospitals. "
-                    "Consider referral to primary care (Puskesmas / klinik)."
+                    "Consider referral to primary care (Puskesmas / klinik), "
+                    "or re-classify the patient if a higher level of care is "
+                    "clinically needed."
                 )
         else:
             st.success(
@@ -297,45 +382,71 @@ elif not st.session_state.dispatched:
         reviewed_risk = st.selectbox(
             "Confirmed risk level (clinician decision)",
             RISK_LEVELS,
-            index=RISK_LEVELS.index(risk),
+            index=RISK_LEVELS.index(risk) if risk else None,
+            placeholder="Choose a risk level",
             format_func=lambda level: RISK_DISPLAY[level],
+        )
+        reason = st.text_input(
+            "Reason (required when lowering the risk level)",
+            key="override_reason",
         )
         button_label = (
             "✅ Confirm Risk Level" if review_pending else "✅ Apply Override"
         )
         if st.button(button_label, width="stretch"):
-            add_log("Clinician decision", f"{risk} → {reviewed_risk}")
-            set_risk(reviewed_risk, SOURCE_CLINICIAN)
-            st.rerun()
+            lowering = (
+                risk is not None
+                and reviewed_risk is not None
+                and SEVERITY[reviewed_risk] < SEVERITY[risk]
+            )
+            if reviewed_risk is None:
+                st.warning("Choose a risk level first.")
+            elif lowering and not reason.strip():
+                st.error(
+                    "Please give a reason for lowering the risk level."
+                )
+            else:
+                detail = f"{risk or 'not set'} → {reviewed_risk}"
+                if reason.strip():
+                    detail += f" (reason: {reason.strip()})"
+                add_log("Clinician decision", detail)
+                set_risk(reviewed_risk, SOURCE_CLINICIAN)
+                st.rerun()
 
     st.markdown("### Confirm Dispatch")
+
+    st.text_input(
+        "Operator name (optional, not verified)",
+        key="operator_name",
+    )
+    acknowledged = st.checkbox(
+        "I have reviewed this assessment and confirm the dispatch",
+        key="dispatch_ack",
+        disabled=review_pending or hospital is None,
+    )
 
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button(
+        if review_pending:
+            dispatch_help = "Confirm the risk level first"
+        elif hospital is None:
+            dispatch_help = "No hospital available"
+        elif not acknowledged:
+            dispatch_help = "Tick the confirmation box first"
+        else:
+            dispatch_help = None
+
+        st.button(
             "🚑 Dispatch Patient",
             width="stretch",
-            disabled=review_pending or hospital is None,
-            help="Confirm the risk level first" if review_pending else None,
-        ):
-            # Re-check capacity in case it changed since assessment.
-            if not hospital.can_handle(risk):
-                set_risk(risk, source)
-                st.error(
-                    "❌ That hospital is no longer available. "
-                    "The recommendation has been updated."
-                )
-            else:
-                hospital.admit(risk)
-                st.session_state.dispatched = True
-                add_log("Dispatched", f"{risk} → {hospital.name}")
-                st.rerun()
+            disabled=dispatch_help is not None,
+            help=dispatch_help,
+            on_click=dispatch_patient,
+        )
 
     with col2:
-        if st.button("↩️ Reassess", width="stretch"):
-            reset_patient()
-            st.rerun()
+        st.button("↩️ Reassess", width="stretch", on_click=reset_patient)
 
 
 # --------------------------------------------------------------------------
@@ -360,9 +471,7 @@ else:
         # returned_objects=[] stops map clicks from rerunning the app.
         st_folium(m, height=300, returned_objects=[])
 
-    if st.button("➕ New Patient", width="stretch"):
-        reset_patient()
-        st.rerun()
+    st.button("➕ New Patient", width="stretch", on_click=reset_patient)
 
 
 # --------------------------------------------------------------------------
@@ -385,11 +494,7 @@ with st.expander("🏨 Hospital Capacity Status"):
         "and resets when the page reloads. It is not shared between users."
     )
 
-    if st.button("🔄 Reset simulation", width="stretch"):
-        st.session_state.hospitals = load_hospitals(HOSPITALS_PATH)
-        st.session_state.log = []
-        reset_patient()
-        st.rerun()
+    st.button("🔄 Reset simulation", width="stretch", on_click=reset_simulation)
 
 with st.expander(f"📝 Session log ({len(st.session_state.log)})"):
     if st.session_state.log:
