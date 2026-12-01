@@ -58,15 +58,21 @@ The model on its own can be confidently wrong. For example, it labels *"chest pa
 **Escalate to HIGH_RISK:**
 
 * **RED symptoms** in Indonesian or English, including colloquial phrasings such as *"napasnya megap-megap"* or *"tangan kiri mendadak lemes"*. The groups are:
-  * cardiac arrest, chest pain, not breathing or severe breathlessness, unconsciousness
-  * stroke signs, sudden severe headache, severe bleeding, seizures, anaphylaxis
+  * cardiac arrest, chest pain, not breathing or severe breathlessness, choking with a blocked airway, unconsciousness
+  * stroke signs (face, speech or one-sided weakness) with a sudden or recent onset, or two different signs together
+  * sudden severe headache, severe bleeding, seizures, anaphylaxis
   * poisoning or overdose, including swallowing 10+ tablets or a handful of pills
   * active suicidal intent, plan or means, and penetrating trauma
 * **HIGH_RISK probability ≥ 15%**, even when another label has the highest score.
 
 **Hold for clinician review:**
 
-* **CAUTION symptoms**: breathing difficulty (*"susah napas"*), food or wild-mushroom poisoning, and passive suicidal thoughts (*"pengin mati aja"*).
+* **CAUTION symptoms**:
+  * breathing difficulty (*"susah napas"*, *"sesak"*)
+  * food or wild-mushroom poisoning
+  * passive suicidal thoughts (*"pengin mati aja"*)
+  * a choking episode without a blocked airway
+  * a single stroke sign with no clear onset or described as long-standing (*"bicara pelo dari kecil"*, *"tangan kiri lemes habis olahraga"*)
 * Model confidence below **70%**.
 * Symptom text longer than the model's 512-token limit, so only the first part was assessed.
 * A description of fewer than two words with no RED symptom. This catches non-medical input.
@@ -74,7 +80,9 @@ The model on its own can be confidently wrong. For example, it labels *"chest pa
 
 **Policy:** a final HIGH_RISK never blocks dispatch. A review can only lead to a downgrade, so blocking a HIGH case would only delay care. Review applies only when the final risk is below HIGH.
 
-**Negation:** a symptom is ignored only when an explicit negation directly precedes it, optionally with neutral filler words: *"tidak ada (keluhan) nyeri dada"*, *"no (history of) stroke"*. Any other word ends the negation, so *"collapsed without warning, not breathing"* still escalates.
+**Negation:** a symptom is ignored only when a negation directly precedes it, optionally with neutral filler words. Examples: *"tidak nyeri dada"*, *"tidak ada (keluhan) nyeri dada"*, *"tidak pernah pingsan"*, *"does not have chest pain"*, *"no (history of) stroke"*.
+
+Any other word ends the negation, so *"collapsed without warning, not breathing"* still escalates. Phrases where the negation is part of the emergency still escalate too: *"tidak bernapas"*, *"tidak lagi bernapas"*, *"not responding"*, *"tidak berhenti kejang"*.
 
 | Input | Model alone | After safety layer |
 |---|---|---|
@@ -230,7 +238,7 @@ These are current constraints of the prototype:
 
 * **Hospital capacity is per-session, not shared.** Capacity lives in Streamlit `session_state`, so each browser session has its own counters and everything resets on reload. A real deployment needs a shared database.
 * **The model can be confidently wrong.** The safety layer reduces the risk of under-triage, but the confidence score is not calibrated and must not be read as a reliability guarantee.
-* **Symptom rules are keyword-based.** They catch common phrasings in Indonesian and English, including some colloquial ones, but can never be complete. They can miss unusual wording, heavy typos, regional languages or other languages. They also over-triage on purpose in some cases (for example, *"riwayat stroke"* or *"hampir pingsan"*). Negation is only recognised when an explicit cue directly precedes the symptom.
+* **Symptom rules are keyword-based.** They catch common phrasings in Indonesian and English, including some colloquial ones, but can never be complete. They can miss unusual wording, heavy typos, regional languages or other languages. They also flag some cases on purpose to stay on the safe side. *"Hampir pingsan"* escalates to HIGH. A bare *"sesak"* requires review, because the input field is for symptoms only and the model labels *"bapak sesak dari tadi"* LOW_RISK at 100%. Negation is only recognised when the cue directly precedes the symptom.
 * **Non-medical input is only partly detected.** One-word inputs are held for review, but longer nonsense text is not.
 * **Symptom text is limited to 512 tokens.** Longer descriptions are truncated and held for clinician review.
 * **Hospital selection ignores distance.** Coordinates are used only for the map.

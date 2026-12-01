@@ -196,3 +196,18 @@ def test_changing_the_decision_clears_the_acknowledgement(use_fake_model):
     click(at, "Apply Override")  # new risk level and a different hospital
     assert at.checkbox(key="dispatch_ack").value is False
     assert button(at, "Dispatch Patient").disabled
+
+
+def test_new_decision_clears_a_stale_capacity_notice(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    rscm = at.session_state["hospitals"][0]
+    rscm.current, rscm.ugd_current = rscm.capacity, rscm.ugd_capacity
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    assert "no longer available" in texts(at)
+
+    at.selectbox[0].select(MEDIUM).run()
+    at.text_input(key="override_reason").input("stable vitals, pain reproducible").run()
+    click(at, "Apply Override")
+    assert at.session_state["notice"] is None
+    assert "no longer available" not in texts(at)

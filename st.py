@@ -107,8 +107,8 @@ def get_hospital(hospital_id):
 def set_risk(risk, source):
     """Set the final risk level and recompute the recommended hospital.
 
-    Any earlier dispatch acknowledgement is cleared, because the operator
-    acknowledged a different decision. Always called before the checkbox is
+    Any earlier dispatch acknowledgement and notice are cleared, because they
+    referred to a different decision. Always called before the checkbox is
     drawn in a script run (or from a callback), as Streamlit requires.
     """
     st.session_state.risk = risk
@@ -116,6 +116,7 @@ def set_risk(risk, source):
     hospital = find_hospital(risk, st.session_state.hospitals) if risk else None
     st.session_state.hospital_id = hospital.id if hospital else None
     st.session_state["dispatch_ack"] = False
+    st.session_state.notice = None
 
 
 def add_log(event, detail=""):
@@ -256,7 +257,6 @@ if st.session_state.patient is None:
                     "symptoms": text,
                 }
                 st.session_state.assessment = assessment
-                st.session_state.notice = notice
 
                 if assessment.escalated:
                     source = SOURCE_SAFETY
@@ -265,6 +265,7 @@ if st.session_state.patient is None:
                 else:
                     source = SOURCE_NONE
                 set_risk(assessment.risk, source)
+                st.session_state.notice = notice  # after set_risk, which clears it
 
                 if assessment.model_available:
                     model_part = (
