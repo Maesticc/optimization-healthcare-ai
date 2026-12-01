@@ -47,6 +47,7 @@ def test_mild_complaint_stays_low_without_review(triage_model):
 @pytest.mark.parametrize("text", [
     # The real model labels these LOW_RISK with ~100% confidence.
     "bapak susah napas dari tadi",
+    "bapak sesak dari tadi",
     "aku capek, pengin mati aja",
     "habis makan jamur liar, sekarang muntah-muntah",
 ])

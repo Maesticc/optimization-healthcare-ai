@@ -83,10 +83,12 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"\bheart\s+(?:has\s+|had\s+)?stopped\b",
     ],
     "not breathing / gagal napas": [
-        rf"\b{_NOT_ID}\s+(?:bisa\s+|dapat\s+)?(?:tarik\s+)?{_NAPAS}\b{_NOSE_ID}",
+        rf"\b{_NOT_ID}\s+(?:lagi\s+)?(?:bisa\s+|dapat\s+)?(?:tarik\s+)?{_NAPAS}\b{_NOSE_ID}",
         rf"\b{_NOT_ID}\s+ada\s+(?:tanda\s+)?{_NAPAS}",
         rf"\b{_NAPAS}(?:nya)?\s+{_NOT_ID}\s+ada\b",
         rf"\b(?:henti|gagal)\s+{_NAPAS}",
+        rf"\bberhenti\s+{_NAPAS}",
+        r"\bno\s+longer\s+breathing\b",
         rf"\b{_NAPAS}(?:nya)?\s+(?:berhenti|terhenti|satu-satu|satu\s+satu|tersengal)",
         r"\bmegap[-\s]?megap\b",
         r"\btersengal-sengal\b",
@@ -104,34 +106,39 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
     "unconscious / tidak sadar": [
         rf"\b{_NOT_ID}\s+sadar(?:kan\s+diri)?\b",
         rf"\b{_NOT_ID}\s+(?:responsif|merespons?|respon)\b",
+        rf"\b{_NOT_ID}\s+(?:bisa\s+)?dibangunkan\b",
+        rf"\b{_NOT_ID}\s+bangun(?:-bangun|2)\b",
+        r"\b(?:won'?t|will\s+not|doesn'?t|does\s+not|can'?t|cannot)\s+wake\s+"
+        r"(?:up|him|her|them)\b",
         r"\b(?:hilang|penurunan)\s+kesadaran\b",
         r"\bpingsan\b",
         r"\bkolaps\b",
         r"\bunconscious\b",
         r"\bunresponsive\b",
+        r"\bnon-?responsive\b",
+        r"\bnot\s+(?:responsive|responding)\b",
         r"\bcollapsed\b",
         r"\bpassed\s+out\b",
         r"\blost\s+consciousness\b",
         r"\bfaint(?:ed|ing)\b",
     ],
+    # Individual stroke signs (face, speech, limb) are judged by
+    # _stroke_level() because they need onset context. An explicit mention of
+    # a stroke is RED unless it is clearly a past one ("riwayat stroke").
     "stroke signs / tanda stroke": [
-        rf"\b(?:wajah|muka|mulut|bibir|senyum)(?:nya)?\s+(?:{_SUDDEN_ID}\s+)?"
-        r"(?:mencong|perot|merot|miring|turun\s+sebelah|tidak\s+simetris)",
-        r"\b(?:bicara|ngomong|bicaranya|ngomongnya)\s+(?:jadi\s+)?(?:pelo|cadel|celat|"
-        rf"tidak\s+jelas|{_NOT_ID}\s+jelas)",
-        r"\bpelo\b",
-        rf"\b{_WEAK_ID}\s+(?:separuh|sebelah|satu\s+sisi)",
-        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
-        rf"\b{_SUDDEN_ID}\s+{_LIMB_ID}\s+{_SIDE_ID}\s+{_WEAK_ID}",
-        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+{_NOT_ID}\s+bisa\s+(?:di)?(?:angkat|gerak(?:kan|in)?)",
-        r"\b(?:face|facial)\s+droop",
-        r"\bslurred\s+speech\b",
-        r"\b(?:one[-\s]sided|sudden)\s+(?:weakness|numbness|paralysis)",
-        r"\b(?:left|right)\s+(?:arm|leg|side)\s+(?:is\s+|went\s+|suddenly\s+|feels\s+)*"
-        r"(?:weak|numb|paralyzed|paralysed|limp)\b",
-        rf"\b(?:can'?t|cannot|unable\s+to)\s+(?:move|lift)\s+{_PRONOUN_EN}(?:left|right)\s+"
-        r"(?:arm|leg|side)\b",
-        r"\bstroke\b",
+        r"(?<!riwayat\s)(?<!pernah\s)(?<!pasca\s)(?<!history\sof\s)(?<!risk\sof\s)"
+        r"(?<!post-)(?<!post\s)\bstroke\b",
+        r"\bheatstroke\b",
+    ],
+    "choking / tersedak": [
+        rf"\b(?:tersedak|keselek)\b[^.;!?\n]*?\b{_NOT_ID}\s+bisa\s+"
+        rf"(?:bicara|berbicara|ngomong|batuk|bersuara|{_NAPAS})",
+        rf"\b{_NOT_ID}\s+bisa\s+(?:bicara|berbicara|ngomong|batuk|bersuara|{_NAPAS})"
+        r"[^.;!?\n]*?\b(?:tersedak|keselek)\b",
+        r"\bchok(?:ing|ed)\b[^.;!?\n]*?\b(?:can'?t|cannot|unable\s+to|not)\s+"
+        r"(?:breathe|breathing|speak|speaking|talk|talking|cough|coughing)\b",
+        r"\b(?:can'?t|cannot|unable\s+to)\s+(?:breathe|speak|talk|cough)\b"
+        r"[^.;!?\n]*?\bchok(?:ing|ed)\b",
     ],
     "sudden severe headache / sakit kepala hebat mendadak": [
         rf"\bsakit\s+kepala\s+(?:hebat|parah|luar\s+biasa|terhebat)\s+(?:dan\s+)?{_SUDDEN_ID}",
@@ -225,6 +232,10 @@ CAUTION_PATTERNS: dict[str, list[str]] = {
         r"\bjamur\s+(?:liar|beracun|hutan)\b",
         r"\b(?:wild|poisonous|toxic)\s+mushrooms?\b",
     ],
+    "choking episode / tersedak": [
+        r"\b(?:tersedak|keselek)\b",
+        r"\bchok(?:ing|ed)\b",
+    ],
     "passive suicidal thoughts / ingin mati": [
         r"\b(?:ingin|pengin|pengen|pingin|kepingin|mau)\s+mati\b(?!\s+rasa)",
         r"\bwant(?:s|ed)?\s+to\s+die\b",
@@ -244,18 +255,23 @@ def _compile(groups: dict[str, list[str]]) -> dict[str, list[re.Pattern]]:
 _COMPILED_RED = _compile(RED_FLAG_PATTERNS)
 _COMPILED_CAUTION = _compile(CAUTION_PATTERNS)
 
-# A match is ignored only when an explicit negation cue DIRECTLY precedes it,
-# optionally with a few neutral filler words in between:
-#   "tidak ada nyeri dada", "tidak ada keluhan nyeri dada", "no history of stroke"
+# A match is ignored only when a negation cue DIRECTLY precedes it, optionally
+# with a few neutral filler words in between:
+#   "tidak nyeri dada", "tidak ada keluhan nyeri dada", "no history of stroke",
+#   "does not have chest pain", "tidak pernah pingsan"
 # Any other word in between ends the negation, so "without warning not
 # breathing" and "tidak ada keluhan lalu tidak bernapas" still match.
-# Bare "tidak"/"not" is NOT a negation cue: it is part of several red flags.
+# RED phrases that themselves start with a negation word ("tidak bernapas",
+# "not breathing", "tidak sadar") are safe: the match starts AT the cue, so
+# nothing negating precedes it.
 _NEGATION_CUE = (
-    r"(?:tidak\s+ada|tak\s+ada|gak\s+ada|ga\s+ada|nggak\s+ada|tanpa|bukan|"
-    r"no|denies|denied|without|negative\s+for)"
+    rf"(?:{_NOT_ID}(?:\s+ada)?|tdk|tanpa|bukan|"
+    r"no|not|never|denies|denied|without|negative\s+for)"
 )
 _NEGATION_FILLER = (
-    r"(?:any|signs?\s+of|history\s+of|keluhan|gejala|tanda(?:-tanda)?|riwayat|adanya)"
+    r"(?:any|signs?\s+of|history\s+of|have|has|had|experienced?|"
+    r"keluhan|gejala|tanda(?:-tanda)?|riwayat|adanya|lagi|pernah|"
+    r"mengalami|merasa|merasakan)"
 )
 _NEGATED_PREFIX = re.compile(
     rf"\b{_NEGATION_CUE}\s+(?:{_NEGATION_FILLER}\s+)*$", re.IGNORECASE
@@ -266,24 +282,100 @@ def _is_negated(text: str, match_start: int) -> bool:
     return bool(_NEGATED_PREFIX.search(text[:match_start]))
 
 
+def _mentions(text: str, patterns: list[re.Pattern]) -> bool:
+    return any(
+        not _is_negated(text, m.start())
+        for pattern in patterns
+        for m in pattern.finditer(text)
+    )
+
+
 def _find(text: str, compiled: dict[str, list[re.Pattern]]) -> list[str]:
-    found = []
-    for name, patterns in compiled.items():
-        for pattern in patterns:
-            if any(not _is_negated(text, m.start()) for m in pattern.finditer(text)):
-                found.append(name)
-                break
-    return found
+    return [name for name, patterns in compiled.items() if _mentions(text, patterns)]
+
+
+# --------------------------------------------------------------------------
+# Stroke signs need onset context
+# --------------------------------------------------------------------------
+# One stroke sign with a sudden/recent onset, or two different signs, is RED.
+# A single sign without onset, or signs described as long-standing ("pelo
+# dari kecil", "lemes habis olahraga"), is CAUTION: a clinician decides.
+
+STROKE = "stroke signs / tanda stroke"
+STROKE_UNCLEAR = "possible stroke sign, onset unclear / kemungkinan tanda stroke"
+
+STROKE_SIGN_PATTERNS: dict[str, list[str]] = {
+    "face": [
+        rf"\b(?:wajah|muka|mulut|bibir|senyum)(?:nya)?\s+(?:{_SUDDEN_ID}\s+)?"
+        r"(?:mencong|perot|merot|miring|turun\s+sebelah|tidak\s+simetris)",
+        r"\b(?:face|facial)\s+droop",
+        r"\b(?:face|mouth|smile)\s+(?:is\s+)?(?:drooping|lopsided|uneven)\b",
+    ],
+    "speech": [
+        r"\b(?:bicara|ngomong|bicaranya|ngomongnya)\s+(?:jadi\s+)?(?:pelo|cadel|celat|"
+        rf"tidak\s+jelas|{_NOT_ID}\s+jelas)",
+        r"\bpelo\b",
+        rf"\b{_NOT_ID}\s+bisa\s+(?:bicara|berbicara|ngomong)\b",
+        r"\bslurred\s+speech\b",
+        r"\bspeech\s+(?:is\s+)?slurred\b",
+        r"\b(?:can'?t|cannot|unable\s+to)\s+(?:speak|talk)\b",
+    ],
+    "limb": [
+        rf"\b{_WEAK_ID}\s+(?:separuh|sebelah|satu\s+sisi)",
+        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
+        rf"\b{_SUDDEN_ID}\s+{_LIMB_ID}\s+{_SIDE_ID}\s+{_WEAK_ID}",
+        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+{_NOT_ID}\s+bisa\s+(?:di)?(?:angkat|gerak(?:kan|in)?)",
+        r"\b(?:one[-\s]sided|sudden)\s+(?:weakness|numbness|paralysis)",
+        r"\b(?:left|right)\s+(?:arm|leg|side)\s+(?:is\s+|went\s+|suddenly\s+|feels\s+)*"
+        r"(?:weak|numb|paralyzed|paralysed|limp)\b",
+        rf"\b(?:can'?t|cannot|unable\s+to)\s+(?:move|lift)\s+{_PRONOUN_EN}(?:left|right)\s+"
+        r"(?:arm|leg|side)\b",
+    ],
+}
+
+_COMPILED_STROKE_SIGNS = _compile(STROKE_SIGN_PATTERNS)
+
+_ONSET = re.compile(
+    rf"\b(?:{_SUDDEN_ID}|barusan|baru\s+saja|"
+    r"(?:sejak|dari)\s+(?:tadi|semalam|pagi|siang|sore|malam)|"
+    r"tadi\s+(?:pagi|siang|sore|malam)|\d+\s+(?:menit|jam)\s+(?:yang\s+)?lalu|"
+    r"sudden(?:ly)?|just\s+now|this\s+morning|last\s+night|"
+    r"(?:\d+|an?)\s+(?:minutes?|hours?)\s+ago)\b",
+    re.IGNORECASE,
+)
+_CHRONIC = re.compile(
+    r"\b(?:dari\s+kecil|sejak\s+(?:kecil|lahir|lama)|bertahun-tahun|sudah\s+lama|"
+    r"bawaan|kronis|since\s+(?:childhood|birth)|for\s+years|chronic|lifelong)\b",
+    re.IGNORECASE,
+)
+
+
+def _stroke_level(text: str) -> str | None:
+    """'red', 'caution' or None for face/speech/limb stroke signs."""
+    signs = [k for k, pats in _COMPILED_STROKE_SIGNS.items() if _mentions(text, pats)]
+    if not signs:
+        return None
+    if _ONSET.search(text):
+        return "red"
+    if len(signs) >= 2 and not _CHRONIC.search(text):
+        return "red"
+    return "caution"
 
 
 def find_red_flags(text: str) -> list[str]:
     """Names of RED symptom groups mentioned (and not negated) in `text`."""
-    return _find(text, _COMPILED_RED)
+    found = _find(text, _COMPILED_RED)
+    if STROKE not in found and _stroke_level(text) == "red":
+        found.append(STROKE)
+    return found
 
 
 def find_caution_flags(text: str) -> list[str]:
     """Names of CAUTION symptom groups mentioned (and not negated) in `text`."""
-    return _find(text, _COMPILED_CAUTION)
+    found = _find(text, _COMPILED_CAUTION)
+    if _stroke_level(text) == "caution" and STROKE not in _find(text, _COMPILED_RED):
+        found.append(STROKE_UNCLEAR)
+    return found
 
 
 # --------------------------------------------------------------------------

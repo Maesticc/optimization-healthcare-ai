@@ -6,6 +6,8 @@ from triage.safety import (
     HIGH_ALERT_THRESHOLD,
     LOW,
     MEDIUM,
+    STROKE,
+    STROKE_UNCLEAR,
     assess,
     find_caution_flags,
     find_red_flags,
@@ -141,8 +143,15 @@ def test_caution_flags_detected(text, expected):
     assert expected in find_caution_flags(text)
 
 
+def test_numbness_is_not_read_as_wanting_to_die():
+    # "mati rasa" means numb. One-sided numbness is a possible stroke sign
+    # (CAUTION), but it must never be read as "ingin mati".
+    flags = find_caution_flags("tangan kanan mati rasa")
+    assert "passive suicidal thoughts / ingin mati" not in flags
+    assert STROKE_UNCLEAR in flags
+
+
 @pytest.mark.parametrize("text", [
-    "tangan kanan mati rasa",          # "mati rasa" = numb, not "want to die"
     "tidak ada sesak",
     "batuk ringan sudah dua hari",
 ])
@@ -301,3 +310,94 @@ def test_model_unavailable_without_red_flag_needs_manual_triage():
 def test_missing_label_raises():
     with pytest.raises(ValueError):
         assess("batuk", {HIGH: 0.5, LOW: 0.5})
+
+
+# --------------------------------------------------------------------------
+# Second review round: bare negation, stroke onset, choking
+# --------------------------------------------------------------------------
+
+CHEST = "chest pain / nyeri dada"
+NOT_BREATHING = "not breathing / gagal napas"
+UNCONSCIOUS = "unconscious / tidak sadar"
+CHOKING = "choking / tersedak"
+
+
+@pytest.mark.parametrize("text", [
+    "tidak nyeri dada",
+    "tidak muntah darah",
+    "tidak pingsan, cuma mual",
+    "patient does not have chest pain",
+    "never fainted before",
+    "tidak pernah kejang",
+    "tidak lagi nyeri dada",
+])
+def test_bare_negation_suppresses_red(text):
+    assert find_red_flags(text) == []
+
+
+@pytest.mark.parametrize("text", ["tidak sesak, cuma batuk", "gak sesak"])
+def test_bare_negation_suppresses_caution(text):
+    assert find_caution_flags(text) == []
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Negation words that are PART of the emergency must not cancel it.
+    ("tidak bernapas", NOT_BREATHING),
+    ("pasien tidak lagi bernapas", NOT_BREATHING),
+    ("he is no longer breathing", NOT_BREATHING),
+    ("berhenti bernapas", NOT_BREATHING),
+    ("patient not responding", UNCONSCIOUS),
+    ("tidak bisa dibangunkan", UNCONSCIOUS),
+    ("anak tidak bangun-bangun", UNCONSCIOUS),
+    ("he won't wake up", UNCONSCIOUS),
+    ("tidak berhenti kejang", "seizure / kejang"),
+    ("tidak tahan nyeri dada", CHEST),
+    ("tersedak tidak bisa ngomong", CHOKING),
+    ("keselek, ga bisa napas", CHOKING),
+    ("choking and can't breathe", CHOKING),
+])
+def test_negation_words_inside_red_phrases_still_escalate(text, expected):
+    assert expected in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "tangan kiri lemes habis olahraga",
+    "kaki kanan kebas setelah duduk bersila",
+    "bicara pelo dari kecil",
+    "ayah bicaranya pelo",
+])
+def test_single_stroke_sign_without_onset_is_caution(text):
+    assert STROKE not in find_red_flags(text)
+    assert STROKE_UNCLEAR in find_caution_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "ayah tiba-tiba bicara pelo",
+    "bicara pelo sejak tadi pagi",
+    "left arm went weak 30 minutes ago",
+    "bicara pelo dari kecil, tadi pagi tiba-tiba lumpuh sebelah",
+    "wajah mencong dan bicara pelo",
+    "showing signs of stroke",
+    "sepertinya kena stroke",
+])
+def test_stroke_with_onset_or_two_signs_is_red(text):
+    assert STROKE in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "riwayat stroke, sekarang batuk pilek",
+    "post-stroke patient with a cold",
+])
+def test_past_stroke_is_not_red(text):
+    assert find_red_flags(text) == []
+
+
+def test_choking_without_airway_compromise_is_caution():
+    assert find_red_flags("tersedak air minum") == []
+    assert "choking episode / tersedak" in find_caution_flags("tersedak air minum")
+
+
+def test_bare_sesak_is_caution_on_purpose():
+    # The input field is for symptoms only. The real model labels this text
+    # LOW_RISK at 100%, so dropping bare "sesak" would let it through unreviewed.
+    assert "breathing difficulty / sesak napas" in find_caution_flags("bapak sesak dari tadi")
