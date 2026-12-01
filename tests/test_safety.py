@@ -401,3 +401,50 @@ def test_bare_sesak_is_caution_on_purpose():
     # The input field is for symptoms only. The real model labels this text
     # LOW_RISK at 100%, so dropping bare "sesak" would let it through unreviewed.
     assert "breathing difficulty / sesak napas" in find_caution_flags("bapak sesak dari tadi")
+
+
+# --------------------------------------------------------------------------
+# Third review round: onset must belong to the stroke sign's own clause
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    # Codex blocker: an onset word that belongs to ANOTHER complaint.
+    "bicara pelo dari kecil, tadi pagi batuk",
+    "kaki kanan kebas sejak kecil, 2 jam lalu makan",
+    "wajah mencong dari lahir, tadi pagi demam",
+    "bicara pelo dari kecil dan tadi pagi pilek",
+    "pelo dari kecil, tangan kiri lemas",
+    "bicara pelo dari kecil, wajah mencong dari lahir",
+])
+def test_chronic_sign_is_not_made_acute_by_an_unrelated_onset(text):
+    assert STROKE not in find_red_flags(text)
+    assert STROKE_UNCLEAR in find_caution_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Tiba-tiba, bicaranya pelo",
+    "bicara pelo, sejak 1 jam lalu",
+    "Sejak 1 jam lalu, tangan kiri lemas",
+    "pelo dari kecil, tadi pagi tiba-tiba lumpuh sebelah",
+    "tangan kiri tiba-tiba lemas dan bicara pelo",
+])
+def test_onset_in_the_same_or_neighbouring_clause_is_red(text):
+    assert STROKE in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Verified by Codex in round 3; kept as regressions.
+    ("tidak ada nyeri dada, tetapi sekarang tidak bernapas", NOT_BREATHING),
+    ("never had chest pain, now gasping", NOT_BREATHING),
+    ("tidak pernah pingsan, sekarang pingsan", UNCONSCIOUS),
+    ("tidak pernah kejang, sekarang kejang", "seizure / kejang"),
+    ("tersedak, tidak bisa batuk", CHOKING),
+])
+def test_earlier_negation_does_not_hide_a_later_emergency(text, expected):
+    assert expected in find_red_flags(text)
+
+
+def test_choking_while_still_speaking_is_caution():
+    text = "tersedak tapi masih bisa bicara"
+    assert find_red_flags(text) == []
+    assert "choking episode / tersedak" in find_caution_flags(text)

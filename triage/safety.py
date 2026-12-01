@@ -344,20 +344,72 @@ _ONSET = re.compile(
     re.IGNORECASE,
 )
 _CHRONIC = re.compile(
-    r"\b(?:dari\s+kecil|sejak\s+(?:kecil|lahir|lama)|bertahun-tahun|sudah\s+lama|"
-    r"bawaan|kronis|since\s+(?:childhood|birth)|for\s+years|chronic|lifelong)\b",
+    r"\b(?:(?:dari|sejak)\s+(?:kecil|lahir|dulu)|sejak\s+lama|bertahun-tahun|"
+    r"sudah\s+lama|bawaan|kronis|since\s+(?:childhood|birth)|for\s+years|chronic|"
+    r"lifelong)\b",
+    re.IGNORECASE,
+)
+
+# Onset and chronic markers are judged per clause, so that an onset word that
+# belongs to another complaint ("pelo dari kecil, tadi pagi batuk") does not
+# turn a long-standing sign into an emergency.
+_CLAUSE_BREAK = re.compile(
+    r"[,.;:!?\n]|\b(?:dan|tapi|tetapi|namun|kemudian|terus|and|but|then)\b"
+    # "lalu" = "then", except in "1 jam (yang) lalu" = "an hour ago"
+    r"|(?<!jam\s)(?<!menit\s)(?<!hari\s)(?<!minggu\s)(?<!yang\s)\blalu\b",
     re.IGNORECASE,
 )
 
 
+def _clause_spans(text: str) -> list[tuple[int, int]]:
+    spans, start = [], 0
+    for m in _CLAUSE_BREAK.finditer(text):
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(text)))
+    return spans
+
+
+def _stroke_sign_occurrences(text: str):
+    for kind, patterns in _COMPILED_STROKE_SIGNS.items():
+        for pattern in patterns:
+            for m in pattern.finditer(text):
+                if not _is_negated(text, m.start()):
+                    yield kind, m.start()
+
+
 def _stroke_level(text: str) -> str | None:
-    """'red', 'caution' or None for face/speech/limb stroke signs."""
-    signs = [k for k, pats in _COMPILED_STROKE_SIGNS.items() if _mentions(text, pats)]
-    if not signs:
+    """'red', 'caution' or None for face/speech/limb stroke signs.
+
+    For each sign:
+    * its clause has a chronic marker -> only an onset in the SAME clause
+      makes it acute ("pelo dari kecil tapi tiba-tiba memburuk" stays
+      CAUTION because "tapi" splits the clause; "pelo dari kecil, tadi pagi
+      batuk" stays CAUTION);
+    * otherwise an onset in the same or a neighbouring clause makes it acute
+      ("Tiba-tiba, bicaranya pelo", "bicara pelo, sejak 1 jam lalu").
+    Any acute sign, or two different non-chronic signs, is RED. Any other
+    sign is CAUTION.
+    """
+    occurrences = list(_stroke_sign_occurrences(text))
+    if not occurrences:
         return None
-    if _ONSET.search(text):
-        return "red"
-    if len(signs) >= 2 and not _CHRONIC.search(text):
+
+    spans = _clause_spans(text)
+    new_kinds = set()
+    for kind, pos in occurrences:
+        i = next(k for k, (s, e) in enumerate(spans) if s <= pos <= e)
+        clause = text[spans[i][0]:spans[i][1]]
+        if _CHRONIC.search(clause):
+            if _ONSET.search(clause):
+                return "red"
+            continue
+        nearby = text[spans[max(i - 1, 0)][0]:spans[min(i + 1, len(spans) - 1)][1]]
+        if _ONSET.search(nearby):
+            return "red"
+        new_kinds.add(kind)
+
+    if len(new_kinds) >= 2:
         return "red"
     return "caution"
 
