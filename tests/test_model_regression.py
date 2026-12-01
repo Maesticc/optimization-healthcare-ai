@@ -44,6 +44,17 @@ def test_mild_complaint_stays_low_without_review(triage_model):
     assert not a.needs_review
 
 
+@pytest.mark.parametrize("text", [
+    # The real model labels these LOW_RISK with ~100% confidence.
+    "bapak susah napas dari tadi",
+    "aku capek, pengin mati aja",
+    "habis makan jamur liar, sekarang muntah-muntah",
+])
+def test_caution_signs_are_never_dispatched_unreviewed(triage_model, text):
+    a = run(triage_model, text)
+    assert a.risk == HIGH or a.needs_review, f"{text!r}: {a}"
+
+
 @pytest.mark.parametrize("text", ["asdfghjkl", "banana"])
 def test_nonsense_input_is_held_for_review(triage_model, text):
     a = run(triage_model, text)

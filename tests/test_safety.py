@@ -7,6 +7,7 @@ from triage.safety import (
     LOW,
     MEDIUM,
     assess,
+    find_caution_flags,
     find_red_flags,
     input_error,
 )
@@ -57,6 +58,36 @@ def probs(high=0.0, medium=0.0, low=0.0):
     ("keracunan pestisida", "poisoning / overdosis"),
     ("ingin bunuh diri", "self-harm / bunuh diri"),
     ("luka tusuk di perut", "penetrating trauma / luka tembus"),
+    # Found missing in the Codex review
+    ("patient collapsed without warning not breathing", "not breathing / gagal napas"),
+    ("tidak ada keluhan lalu tidak bernapas", "not breathing / gagal napas"),
+    ("sesak napas sekali", "not breathing / gagal napas"),
+    ("gasping for air", "not breathing / gagal napas"),
+    ("tangan kiri tiba-tiba lemas", "stroke signs / tanda stroke"),
+    ("darah keluar deras", "severe bleeding / perdarahan hebat"),
+    ("bleeding a lot", "severe bleeding / perdarahan hebat"),
+    ("I took 30 paracetamol tablets", "poisoning / overdosis"),
+    ("menelan 20 tablet parasetamol", "poisoning / overdosis"),
+    ("I want to jump off a bridge", "self-harm / bunuh diri"),
+    # Colloquial Indonesian suggested by Codex
+    ("napasnya megap-megap, bibirnya biru", "not breathing / gagal napas"),
+    ("sesak banget, kayak nggak bisa tarik napas", "not breathing / gagal napas"),
+    ("tangan kiri mendadak lemes, senyumnya miring", "stroke signs / tanda stroke"),
+    ("ngomongnya pelo, tangan kanan nggak bisa diangkat", "stroke signs / tanda stroke"),
+    ("darah keluar deres banget dari paha", "severe bleeding / perdarahan hebat"),
+    ("anak minum obat segenggam, mungkin 20 tablet", "poisoning / overdosis"),
+    ("dia bilang mau loncat dari jembatan malam ini", "self-harm / bunuh diri"),
+    # More variants
+    ("tidak ada napas", "not breathing / gagal napas"),
+    ("napasnya tidak ada", "not breathing / gagal napas"),
+    ("henti jantung", "cardiac arrest / henti jantung"),
+    ("nadi tidak teraba", "cardiac arrest / henti jantung"),
+    ("found him with no pulse", "cardiac arrest / henti jantung"),
+    ("tiba-tiba sakit kepala hebat", "sudden severe headache / sakit kepala hebat mendadak"),
+    ("worst headache of my life", "sudden severe headache / sakit kepala hebat mendadak"),
+    ("pasien ga sadar", "unconscious / tidak sadar"),
+    ("minum baygon", "poisoning / overdosis"),
+    ("left arm suddenly weak", "stroke signs / tanda stroke"),
 ])
 def test_red_flags_detected(text, expected):
     assert expected in find_red_flags(text)
@@ -79,9 +110,44 @@ def test_red_flags_detected(text, expected):
     "can't breathe through my nose",
     "keracunan makanan ringan, mual",
     "mild food poisoning",
+    # CAUTION tier, not RED
+    "bapak susah napas dari tadi",
+    "habis makan jamur liar, sekarang muntah-muntah",
+    "aku capek, pengin mati aja",
+    "keracunan makanan setelah makan jamur liar",
+    "food poisoning after home-canned food",
+    # Normal doses are not an overdose
+    "minum 2 tablet parasetamol",
+    "took 2 tablets of ibuprofen",
+    # Negated with neutral filler words
+    "tidak ada keluhan nyeri dada",
+    "tidak ada riwayat stroke",
+    "no history of stroke",
 ])
 def test_no_red_flags(text):
     assert find_red_flags(text) == []
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("bapak susah napas dari tadi", "breathing difficulty / sesak napas"),
+    ("chest pain and shortness of breath", "breathing difficulty / sesak napas"),
+    ("habis makan jamur liar, sekarang muntah-muntah", "possible poisoning / dugaan keracunan"),
+    ("keracunan makanan setelah makan jamur liar", "possible poisoning / dugaan keracunan"),
+    ("food poisoning after home-canned food", "possible poisoning / dugaan keracunan"),
+    ("aku capek, pengin mati aja", "passive suicidal thoughts / ingin mati"),
+    ("I just want to die", "passive suicidal thoughts / ingin mati"),
+])
+def test_caution_flags_detected(text, expected):
+    assert expected in find_caution_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "tangan kanan mati rasa",          # "mati rasa" = numb, not "want to die"
+    "tidak ada sesak",
+    "batuk ringan sudah dua hari",
+])
+def test_no_caution_flags(text):
+    assert find_caution_flags(text) == []
 
 
 def test_negation_does_not_cross_clauses():
@@ -108,6 +174,16 @@ def test_input_error_accepts_real_text(text):
 # --------------------------------------------------------------------------
 # Decision rules
 # --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "patient collapsed without warning not breathing",
+    "tidak ada keluhan lalu tidak bernapas",
+    "without fever, not breathing",
+    "no pain then passed out",
+])
+def test_negation_only_applies_to_the_directly_following_symptom(text):
+    assert find_red_flags(text), text
+
 
 def test_confident_model_prediction_is_kept():
     a = assess("batuk ringan sudah dua hari", probs(low=0.98, medium=0.01, high=0.01))
@@ -173,6 +249,53 @@ def test_one_word_red_flag_does_not_require_review():
     a = assess("kejang", probs(medium=0.9, low=0.1))
     assert a.risk == HIGH
     assert not a.needs_review
+
+
+def test_red_flag_with_low_confidence_high_does_not_block():
+    # Codex review: model already HIGH but unsure. A final HIGH never blocks.
+    a = assess("chest pain", probs(high=0.40, medium=0.35, low=0.25))
+    assert a.risk == HIGH
+    assert not a.needs_review
+
+
+def test_low_confidence_high_without_red_flag_does_not_block():
+    a = assess("perut kembung dan pusing", probs(high=0.45, medium=0.30, low=0.25))
+    assert a.risk == HIGH
+    assert not a.needs_review
+
+
+@pytest.mark.parametrize("text", [
+    "bapak susah napas dari tadi",
+    "habis makan jamur liar, sekarang muntah-muntah",
+    "aku capek, pengin mati aja",
+])
+def test_caution_signs_require_review_even_when_model_is_confident(text):
+    a = assess(text, probs(low=0.99, medium=0.01))
+    assert a.risk == LOW
+    assert a.needs_review
+    assert any("warning signs" in r for r in a.review_reasons)
+
+
+def test_caution_signs_do_not_block_a_high_case():
+    a = assess("bapak susah napas dari tadi", probs(high=0.9, medium=0.1))
+    assert a.risk == HIGH
+    assert not a.needs_review
+
+
+def test_model_unavailable_with_red_flag_is_high_without_review():
+    a = assess("pasien tidak bernapas", None)
+    assert a.risk == HIGH
+    assert not a.model_available
+    assert a.escalated
+    assert not a.needs_review
+
+
+def test_model_unavailable_without_red_flag_needs_manual_triage():
+    a = assess("batuk ringan sudah dua hari", None)
+    assert a.risk is None
+    assert a.model_label is None
+    assert a.needs_review
+    assert any("manual triage" in r for r in a.review_reasons)
 
 
 def test_missing_label_raises():

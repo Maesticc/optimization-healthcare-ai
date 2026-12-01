@@ -6,13 +6,14 @@ with 100% confidence. Under-triage (sending a critical patient to a lower level
 of care) is far more dangerous than over-triage, so the rules here are
 deliberately asymmetric:
 
-* Red-flag symptoms (Indonesian + English) always escalate to HIGH_RISK.
+* RED symptoms (Indonesian + English) always escalate to HIGH_RISK.
 * A non-trivial model probability for HIGH_RISK escalates to HIGH_RISK.
-* Low confidence, truncated input or a very short description requires a
-  clinician to confirm the risk level before dispatch.
+* CAUTION symptoms, low confidence, truncated or very short input, or an
+  unavailable model require a clinician to confirm the risk level.
 
-Escalations never block dispatch (erring towards more care is acceptable);
-review reasons do.
+Policy: a final HIGH_RISK never blocks dispatch. A review can only lead to a
+downgrade, so blocking a HIGH case would only delay care. Review applies only
+when the final risk is below HIGH (or not set at all).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ LOW = "LOW_RISK"
 
 # Ordered from most to least severe.
 RISK_LEVELS = [HIGH, MEDIUM, LOW]
+SEVERITY = {LOW: 0, MEDIUM: 1, HIGH: 2}
 
 # Predictions below this confidence are held for clinician review.
 CONFIDENCE_THRESHOLD = 0.70
@@ -35,8 +37,8 @@ CONFIDENCE_THRESHOLD = 0.70
 HIGH_ALERT_THRESHOLD = 0.15
 
 # Descriptions shorter than this (in words) need clinician review unless a
-# red flag was found. Catches inputs such as "banana" or "asdfghjkl", which the
-# model labels LOW_RISK with ~100% confidence.
+# RED symptom was found. Catches inputs such as "banana" or "asdfghjkl", which
+# the model labels LOW_RISK with ~100% confidence.
 MIN_WORDS = 2
 
 # Shortest description accepted at all.
@@ -44,60 +46,112 @@ MIN_CHARS = 3
 
 
 # --------------------------------------------------------------------------
-# Red-flag symptoms
+# Symptom patterns
 # --------------------------------------------------------------------------
 
-_NAPAS = r"na[pf]as"  # napas / nafas
-_BERNAPAS = r"berna[pf]as"  # bernapas / bernafas
-_NOSE_EN = r"(?!\s+(?:through|from|via)\s+(?:my\s+|the\s+|his\s+|her\s+)?nose)"
+_NAPAS = r"(?:berna[pf]as|na[pf]as)"            # (ber)napas / (ber)nafas
+_NOT_ID = r"(?:tidak|tak|gak|ga|nggak|enggak|ngga|gk)"
+_SIDE_ID = r"(?:kiri|kanan)"
+_SUDDEN_ID = r"(?:tiba-tiba|tiba2|mendadak)"
+_WEAK_ID = r"(?:lemas|lemes|lemah|lumpuh|kebas|mati\s+rasa)"
+_LIMB_ID = r"(?:tangan|kaki|lengan)"
+_PRONOUN_EN = r"(?:my\s+|his\s+|her\s+|their\s+|the\s+)?"
+_NOSE_EN = rf"(?!\s+(?:through|from|via)\s+{_PRONOUN_EN}nose)"
 _NOSE_ID = r"(?!\s+(?:lewat|melalui|dari|pakai)\s+hidung)"
+_MANY = r"[1-9]\d+"                             # 10 or more
 
+# RED: escalate to HIGH_RISK.
 RED_FLAG_PATTERNS: dict[str, list[str]] = {
     "chest pain / nyeri dada": [
         r"\b(?:nyeri|sakit|ngilu|perih)\s+(?:di\s+|pada\s+|bagian\s+)?dada\b",
-        r"\bdada\s+(?:terasa\s+|seperti\s+)?(?:nyeri|sakit|berat|tertekan|tertindih|diremas|ditekan|ditusuk)",
+        r"\bdada(?:nya)?\s+(?:kiri\s+|kanan\s+)?(?:terasa\s+|seperti\s+|rasanya\s+)?"
+        r"(?:nyeri|sakit|berat|tertekan|tertindih|diremas|ditekan|ditusuk)",
         r"\bchest\s+(?:pain|tightness|pressure|discomfort)",
         r"\bpain\s+in\s+(?:the\s+|my\s+|his\s+|her\s+)?chest\b",
         r"\bangina\b",
         r"\bserangan\s+jantung\b",
         r"\bheart\s+attack\b",
     ],
+    "cardiac arrest / henti jantung": [
+        r"\bhenti\s+jantung\b",
+        r"\bjantung(?:nya)?\s+(?:berhenti|tidak\s+berdetak|ga\s+berdetak|gak\s+berdetak)",
+        rf"\b{_NOT_ID}\s+ada\s+(?:denyut\s+)?nadi\b",
+        r"\b(?:denyut\s+)?nadi(?:nya)?\s+(?:tidak|tak|gak|ga|nggak)\s+(?:teraba|ada|berdenyut)",
+        r"\bcardiac\s+arrest\b",
+        r"\bno\s+pulse\b",
+        r"\bpulseless\b",
+        r"\bheart\s+(?:has\s+|had\s+)?stopped\b",
+    ],
     "not breathing / gagal napas": [
-        rf"\btidak\s+(?:bisa\s+|dapat\s+)?{_BERNAPAS}{_NOSE_ID}",
-        rf"\b(?:gak|ga|nggak|tak)\s+(?:bisa\s+)?{_BERNAPAS}{_NOSE_ID}",
+        rf"\b{_NOT_ID}\s+(?:bisa\s+|dapat\s+)?(?:tarik\s+)?{_NAPAS}\b{_NOSE_ID}",
+        rf"\b{_NOT_ID}\s+ada\s+(?:tanda\s+)?{_NAPAS}",
+        rf"\b{_NAPAS}(?:nya)?\s+{_NOT_ID}\s+ada\b",
         rf"\b(?:henti|gagal)\s+{_NAPAS}",
-        rf"\bsesak\s+{_NAPAS}\s+(?:berat|hebat|parah)",
-        rf"\b(?:not|no|stopped|isn'?t|can'?t|cannot|can\s+not|unable\s+to)\s+breath(?:e|ing)?\b{_NOSE_EN}",
+        rf"\b{_NAPAS}(?:nya)?\s+(?:berhenti|terhenti|satu-satu|satu\s+satu|tersengal)",
+        r"\bmegap[-\s]?megap\b",
+        r"\btersengal-sengal\b",
+        rf"\bsesak\s+(?:{_NAPAS}\s+)?(?:sekali|banget|bgt|berat|hebat|parah)\b",
+        rf"\b(?:sampai|sampe)\s+{_NOT_ID}\s+bisa\s+(?:bicara|ngomong)\b",
+        r"\b(?:bibir|wajah|muka|kulit)(?:nya)?\s+(?:membiru|biru|kebiruan)\b",
+        rf"\b(?:not|no|stopped|isn'?t|can'?t|cannot|can\s+not|unable\s+to)\s+"
+        rf"breath(?:e|ing)?\b{_NOSE_EN}",
+        r"\bgasping\b",
         r"\bsevere\s+(?:shortness\s+of\s+breath|difficulty\s+breathing|breathlessness)",
-        r"\bbibir\s+(?:membiru|biru)",
+        r"\b(?:can'?t|cannot|unable\s+to)\s+speak\s+in\s+full\s+sentences\b",
         r"\b(?:blue|bluish)\s+lips\b",
+        r"\bturning\s+blue\b",
     ],
     "unconscious / tidak sadar": [
-        r"\btidak\s+sadar(?:kan\s+diri)?\b",
+        rf"\b{_NOT_ID}\s+sadar(?:kan\s+diri)?\b",
+        rf"\b{_NOT_ID}\s+(?:responsif|merespons?|respon)\b",
         r"\b(?:hilang|penurunan)\s+kesadaran\b",
         r"\bpingsan\b",
+        r"\bkolaps\b",
         r"\bunconscious\b",
         r"\bunresponsive\b",
+        r"\bcollapsed\b",
         r"\bpassed\s+out\b",
         r"\blost\s+consciousness\b",
         r"\bfaint(?:ed|ing)\b",
     ],
     "stroke signs / tanda stroke": [
-        r"\b(?:wajah|muka|mulut|bibir)\s+(?:mencong|perot|merot|miring|turun\s+sebelah)",
-        r"\bbicara\s+(?:pelo|cadel|tidak\s+jelas)",
+        rf"\b(?:wajah|muka|mulut|bibir|senyum)(?:nya)?\s+(?:{_SUDDEN_ID}\s+)?"
+        r"(?:mencong|perot|merot|miring|turun\s+sebelah|tidak\s+simetris)",
+        r"\b(?:bicara|ngomong|bicaranya|ngomongnya)\s+(?:jadi\s+)?(?:pelo|cadel|celat|"
+        rf"tidak\s+jelas|{_NOT_ID}\s+jelas)",
         r"\bpelo\b",
-        r"\b(?:lumpuh|lemah|kelemahan|mati\s+rasa|kesemutan)\s+(?:separuh|sebelah|satu\s+sisi)",
+        rf"\b{_WEAK_ID}\s+(?:separuh|sebelah|satu\s+sisi)",
+        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
+        rf"\b{_SUDDEN_ID}\s+{_LIMB_ID}\s+{_SIDE_ID}\s+{_WEAK_ID}",
+        rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+{_NOT_ID}\s+bisa\s+(?:di)?(?:angkat|gerak(?:kan|in)?)",
         r"\b(?:face|facial)\s+droop",
         r"\bslurred\s+speech\b",
         r"\b(?:one[-\s]sided|sudden)\s+(?:weakness|numbness|paralysis)",
+        r"\b(?:left|right)\s+(?:arm|leg|side)\s+(?:is\s+|went\s+|suddenly\s+|feels\s+)*"
+        r"(?:weak|numb|paralyzed|paralysed|limp)\b",
+        rf"\b(?:can'?t|cannot|unable\s+to)\s+(?:move|lift)\s+{_PRONOUN_EN}(?:left|right)\s+"
+        r"(?:arm|leg|side)\b",
         r"\bstroke\b",
     ],
+    "sudden severe headache / sakit kepala hebat mendadak": [
+        rf"\bsakit\s+kepala\s+(?:hebat|parah|luar\s+biasa|terhebat)\s+(?:dan\s+)?{_SUDDEN_ID}",
+        rf"\b{_SUDDEN_ID}\s+sakit\s+kepala\s+(?:sangat\s+)?(?:hebat|parah|luar\s+biasa)",
+        r"\bworst\s+headache\s+(?:of\s+(?:my|his|her|their)\s+life|ever)\b",
+        r"\bthunderclap\s+headache\b",
+        r"\bsudden\s+(?:severe|excruciating)\s+headache\b",
+    ],
     "severe bleeding / perdarahan hebat": [
-        r"\bpe[nr]darahan\s+(?:hebat|banyak|deras|parah|(?:tidak|tak|ga|gak|nggak)\s+(?:mau\s+)?berhenti)",
-        r"\bdarah\s+(?:mengucur|(?:tidak|tak)\s+(?:mau\s+)?berhenti)",
+        r"\bpe[nr]darahan\s+(?:hebat|banyak|deras|deres|parah|"
+        rf"{_NOT_ID}\s+(?:mau\s+)?berhenti)",
+        r"\bdarah(?:nya)?\s+(?:keluar|mengalir|ngucur|mengucur|muncrat)\s+(?:terus\s+)?"
+        rf"(?:deras|deres|banyak|terus|{_NOT_ID}\s+(?:mau\s+)?berhenti)",
+        rf"\bdarah(?:nya)?\s+(?:mengucur|muncrat|{_NOT_ID}\s+(?:mau\s+)?berhenti)",
         r"\bmuntah\s+darah\b",
         r"\b(?:severe|heavy|massive|uncontrolled|uncontrollable|profuse)\s+bleeding\b",
-        r"\bbleeding\s+(?:heavily|profusely|(?:that\s+)?won'?t\s+stop|does\s*n[o']t\s+stop)",
+        r"\bbleeding\s+(?:a\s+lot|badly|heavily|profusely|(?:that\s+)?won'?t\s+stop|"
+        r"does\s*n[o']t\s+stop)",
+        r"\b(?:lots?\s+of|losing\s+a\s+lot\s+of)\s+blood\b",
+        r"\bblood\s+(?:is\s+)?(?:gushing|spurting|pouring)\b",
         r"\b(?:vomiting|throwing\s+up)\s+blood\b",
     ],
     "seizure / kejang": [
@@ -108,7 +162,7 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
     "anaphylaxis / alergi berat": [
         r"\banafilaksis\b",
         r"\banaphyla",
-        r"\b(?:tenggorokan|lidah)\s+(?:bengkak|membengkak)",
+        r"\b(?:tenggorokan|lidah)(?:nya)?\s+(?:bengkak|membengkak)",
         r"\b(?:throat|tongue)\s+(?:swelling|swollen|closing)",
         r"\bswollen\s+(?:throat|tongue)\b",
     ],
@@ -117,11 +171,35 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"\boverdose",
         r"\bkeracunan\b(?!\s+makanan)",
         r"(?<!food\s)\bpoison(?:ed|ing)\b",
+        r"\bbotulism",
+        r"\b(?:minum|menelan|nelen|telan|tertelan)\s+(?:racun|baygon|pestisida|"
+        r"insektisida|pembersih|cairan\s+pembersih|bayclin|pemutih|minyak\s+tanah|bensin)",
+        r"\b(?:drank|swallowed|ingested)\s+(?:some\s+)?(?:bleach|poison|pesticide|"
+        r"insecticide|antifreeze|drain\s+cleaner|kerosene)",
+        # Pill-count ingestion: 10+ tablets, a handful or a whole bottle.
+        r"\b(?:minum|menelan|nelen|nelan|telan|makan)\s+(?:\w+\s+){0,3}?"
+        rf"(?:{_MANY}\s*(?:tablet|pil|butir|kapsul|strip)|segenggam|sebotol|satu\s+botol|"
+        r"semua\s+obat)",
+        r"\b(?:obat|pil|tablet)\s+segenggam\b",
+        r"\bsegenggam\s+(?:obat|pil|tablet)\b",
+        r"\b(?:took|swallowed|ate|taken|had|overdosed\s+on)\s+(?:\w+\s+){0,3}?"
+        rf"(?:{_MANY}\s+(?:\w+\s+)?(?:pills?|tablets?|capsules?)|a\s+handful\s+of|"
+        r"(?:a|the)\s+(?:whole\s+)?bottle\s+of)",
     ],
     "self-harm / bunuh diri": [
         r"\bbunuh\s+diri\b",
+        r"\bmengakhiri\s+hidup",
+        r"\bgantung\s+diri\b",
+        r"\b(?:loncat|lompat|melompat|terjun)\s+dari\s+(?:atas\s+)?(?:jembatan|gedung|atap|"
+        r"lantai|apartemen|tower|menara)",
+        r"\b(?:potong|iris|sayat|menyayat|memotong)\s+(?:urat\s+)?nadi",
         r"\bsuicid",
         r"\bself[-\s]harm",
+        r"\bkill\s+(?:myself|himself|herself|themselves)\b",
+        r"\bend\s+(?:my|his|her|their)\s+(?:own\s+)?life\b",
+        r"\bjump(?:ing)?\s+off\b",
+        r"\b(?:cut|slit|slash)\s+(?:my|his|her|their)\s+wrists?\b",
+        r"\bhang\s+(?:myself|himself|herself|themselves)\b",
     ],
     "penetrating trauma / luka tembus": [
         r"\bluka\s+(?:tembak|tusuk|bacok)\b",
@@ -130,37 +208,82 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
     ],
 }
 
-_COMPILED_RED_FLAGS = {
-    name: [re.compile(pattern, re.IGNORECASE) for pattern in patterns]
-    for name, patterns in RED_FLAG_PATTERNS.items()
+# CAUTION: clinician review required unless the final risk is already HIGH.
+CAUTION_PATTERNS: dict[str, list[str]] = {
+    "breathing difficulty / sesak napas": [
+        rf"\b(?:susah|sulit|sukar)\s+{_NAPAS}",
+        r"\bsesak\b",
+        r"\b(?:shortness|short)\s+of\s+breath\b",
+        r"\b(?:difficulty|trouble|struggling)\s+(?:breathing|to\s+breathe)\b",
+        r"\b(?:hard|difficult)\s+to\s+breathe\b",
+        r"\bbreathless",
+        r"\bwheez",
+    ],
+    "possible poisoning / dugaan keracunan": [
+        r"\bkeracunan\s+makanan\b",
+        r"\bfood\s+poisoning\b",
+        r"\bjamur\s+(?:liar|beracun|hutan)\b",
+        r"\b(?:wild|poisonous|toxic)\s+mushrooms?\b",
+    ],
+    "passive suicidal thoughts / ingin mati": [
+        r"\b(?:ingin|pengin|pengen|pingin|kepingin|mau)\s+mati\b(?!\s+rasa)",
+        r"\bwant(?:s|ed)?\s+to\s+die\b",
+        r"\bwish(?:es)?\s+(?:i|he|she|they)\s+(?:was|were)\s+dead\b",
+        r"\bbetter\s+off\s+dead\b",
+    ],
 }
 
-# A red flag preceded (in the same clause, within two words) by an explicit
-# negation such as "tidak ada nyeri dada" or "no chest pain" is ignored.
-# Bare "tidak"/"not" is deliberately NOT treated as a negation: it is part of
-# several red flags ("tidak bernapas", "not breathing").
-_NEGATION = re.compile(
-    r"\b(?:tidak\s+ada|tak\s+ada|tanpa|bukan|no|denies|denied|without|negative\s+for)"
-    r"\s+(?:\S+\s+){0,2}$",
-    re.IGNORECASE,
+
+def _compile(groups: dict[str, list[str]]) -> dict[str, list[re.Pattern]]:
+    return {
+        name: [re.compile(p, re.IGNORECASE) for p in patterns]
+        for name, patterns in groups.items()
+    }
+
+
+_COMPILED_RED = _compile(RED_FLAG_PATTERNS)
+_COMPILED_CAUTION = _compile(CAUTION_PATTERNS)
+
+# A match is ignored only when an explicit negation cue DIRECTLY precedes it,
+# optionally with a few neutral filler words in between:
+#   "tidak ada nyeri dada", "tidak ada keluhan nyeri dada", "no history of stroke"
+# Any other word in between ends the negation, so "without warning not
+# breathing" and "tidak ada keluhan lalu tidak bernapas" still match.
+# Bare "tidak"/"not" is NOT a negation cue: it is part of several red flags.
+_NEGATION_CUE = (
+    r"(?:tidak\s+ada|tak\s+ada|gak\s+ada|ga\s+ada|nggak\s+ada|tanpa|bukan|"
+    r"no|denies|denied|without|negative\s+for)"
 )
-_CLAUSE_BREAK = re.compile(r"[,.;:!?\n]")
+_NEGATION_FILLER = (
+    r"(?:any|signs?\s+of|history\s+of|keluhan|gejala|tanda(?:-tanda)?|riwayat|adanya)"
+)
+_NEGATED_PREFIX = re.compile(
+    rf"\b{_NEGATION_CUE}\s+(?:{_NEGATION_FILLER}\s+)*$", re.IGNORECASE
+)
 
 
 def _is_negated(text: str, match_start: int) -> bool:
-    clause = _CLAUSE_BREAK.split(text[:match_start])[-1]
-    return bool(_NEGATION.search(clause))
+    return bool(_NEGATED_PREFIX.search(text[:match_start]))
 
 
-def find_red_flags(text: str) -> list[str]:
-    """Return the names of red-flag symptom groups mentioned in `text`."""
+def _find(text: str, compiled: dict[str, list[re.Pattern]]) -> list[str]:
     found = []
-    for name, patterns in _COMPILED_RED_FLAGS.items():
+    for name, patterns in compiled.items():
         for pattern in patterns:
             if any(not _is_negated(text, m.start()) for m in pattern.finditer(text)):
                 found.append(name)
                 break
     return found
+
+
+def find_red_flags(text: str) -> list[str]:
+    """Names of RED symptom groups mentioned (and not negated) in `text`."""
+    return _find(text, _COMPILED_RED)
+
+
+def find_caution_flags(text: str) -> list[str]:
+    """Names of CAUTION symptom groups mentioned (and not negated) in `text`."""
+    return _find(text, _COMPILED_CAUTION)
 
 
 # --------------------------------------------------------------------------
@@ -189,16 +312,25 @@ def input_error(text: str) -> str | None:
 
 @dataclass(frozen=True)
 class Assessment:
-    """Model output plus the safety layer's decision."""
+    """Model output (if any) plus the safety layer's decision.
 
-    model_label: str
-    model_confidence: float
-    probabilities: dict[str, float]
-    risk: str
+    `risk` is None when no model prediction is available and no RED symptom
+    was found: a clinician must then choose the risk level.
+    """
+
+    risk: str | None
+    model_label: str | None = None
+    model_confidence: float | None = None
+    probabilities: dict[str, float] | None = None
     red_flags: list[str] = field(default_factory=list)
+    caution_flags: list[str] = field(default_factory=list)
     escalation_reasons: list[str] = field(default_factory=list)
     review_reasons: list[str] = field(default_factory=list)
     was_truncated: bool = False
+
+    @property
+    def model_available(self) -> bool:
+        return self.probabilities is not None
 
     @property
     def escalated(self) -> bool:
@@ -211,22 +343,31 @@ class Assessment:
 
 def assess(
     text: str,
-    probabilities: dict[str, float],
+    probabilities: dict[str, float] | None,
     was_truncated: bool = False,
 ) -> Assessment:
-    """Apply the safety rules to the model's class probabilities."""
-    missing = set(RISK_LEVELS) - set(probabilities)
-    if missing:
-        raise ValueError(f"Model probabilities are missing labels: {sorted(missing)}")
+    """Apply the safety rules to the model's class probabilities.
 
-    model_label = max(probabilities, key=probabilities.get)
-    model_confidence = probabilities[model_label]
-    p_high = probabilities[HIGH]
-
-    risk = model_label
+    Pass `probabilities=None` when the model is unavailable: RED symptoms still
+    escalate to HIGH, otherwise the case is left for manual triage.
+    """
     red_flags = find_red_flags(text)
+    caution_flags = find_caution_flags(text)
     escalation_reasons = []
     review_reasons = []
+
+    if probabilities is None:
+        model_label = model_confidence = None
+        risk = None
+    else:
+        missing = set(RISK_LEVELS) - set(probabilities)
+        if missing:
+            raise ValueError(
+                f"Model probabilities are missing labels: {sorted(missing)}"
+            )
+        model_label = max(probabilities, key=probabilities.get)
+        model_confidence = probabilities[model_label]
+        risk = model_label
 
     if risk != HIGH and red_flags:
         risk = HIGH
@@ -234,36 +375,54 @@ def assess(
             "red-flag symptoms mentioned: " + ", ".join(red_flags)
         )
 
-    if risk != HIGH and p_high >= HIGH_ALERT_THRESHOLD:
+    if (
+        risk != HIGH
+        and probabilities is not None
+        and probabilities[HIGH] >= HIGH_ALERT_THRESHOLD
+    ):
         risk = HIGH
         escalation_reasons.append(
-            f"model gives HIGH_RISK a {p_high:.0%} probability "
+            f"model gives HIGH_RISK a {probabilities[HIGH]:.0%} probability "
             f"(alert threshold {HIGH_ALERT_THRESHOLD:.0%})"
         )
 
-    if not escalation_reasons and model_confidence < CONFIDENCE_THRESHOLD:
-        review_reasons.append(
-            f"model confidence {model_confidence:.0%} is below "
-            f"{CONFIDENCE_THRESHOLD:.0%}"
-        )
+    # Review only matters when the final risk is below HIGH.
+    if risk != HIGH:
+        if probabilities is None:
+            review_reasons.append(
+                "the AI model is unavailable, so a clinician must set the "
+                "risk level (manual triage)"
+            )
+        elif model_confidence < CONFIDENCE_THRESHOLD:
+            review_reasons.append(
+                f"model confidence {model_confidence:.0%} is below "
+                f"{CONFIDENCE_THRESHOLD:.0%}"
+            )
 
-    if was_truncated:
-        review_reasons.append(
-            "the description was too long and only its first part was assessed"
-        )
+        if caution_flags:
+            review_reasons.append(
+                "warning signs mentioned: " + ", ".join(caution_flags)
+            )
 
-    if not red_flags and word_count(text) < MIN_WORDS:
-        review_reasons.append(
-            "the description is very short; the model is unreliable on "
-            "one-word or non-medical input"
-        )
+        if was_truncated:
+            review_reasons.append(
+                "the description was too long and only its first part was "
+                "assessed"
+            )
+
+        if probabilities is not None and word_count(text) < MIN_WORDS:
+            review_reasons.append(
+                "the description is very short; the model is unreliable on "
+                "one-word or non-medical input"
+            )
 
     return Assessment(
+        risk=risk,
         model_label=model_label,
         model_confidence=model_confidence,
-        probabilities=dict(probabilities),
-        risk=risk,
+        probabilities=dict(probabilities) if probabilities is not None else None,
         red_flags=red_flags,
+        caution_flags=caution_flags,
         escalation_reasons=escalation_reasons,
         review_reasons=review_reasons,
         was_truncated=was_truncated,
