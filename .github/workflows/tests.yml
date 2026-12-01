@@ -10,11 +10,16 @@ jobs:
     # No PyTorch install and no Git LFS download, so the job stays fast.
     # Tests that need the real model (`pytest -m model`) run locally.
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.14 is what Streamlit Community Cloud runs for this app.
+        python-version: ["3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
       - name: Install dependencies without PyTorch/Transformers
         run: |
           grep -vE '^(torch|transformers)\b' requirements.txt > requirements-ci.txt

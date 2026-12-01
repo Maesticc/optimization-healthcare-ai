@@ -52,19 +52,24 @@ SOURCE_NONE = "nobody yet (manual triage)"
 
 @st.cache_resource(show_spinner="Loading triage model...")
 def load_model():
-    # Imported here so the heavy torch import only happens once.
-    from triage.model import TriageModel
+    """Load the model once per server process.
 
-    return TriageModel(MODEL_PATH)
+    A failure is cached too (as None), so a missing model or an out-of-memory
+    load is not retried on every click; the Retry button clears this cache.
+    Without a model the app keeps working in manual-triage mode: red-flag
+    rules still run and a clinician sets the risk level.
+    """
+    try:
+        # Imported here so the heavy torch import only happens once.
+        from triage.model import TriageModel
+
+        return TriageModel(MODEL_PATH)
+    except Exception:
+        logger.exception("Failed to load triage model from %s", MODEL_PATH)
+        return None
 
 
-# If the model cannot be loaded the app keeps working in manual-triage mode:
-# red-flag rules still run and a clinician sets the risk level.
-try:
-    model = load_model()
-except Exception:
-    logger.exception("Failed to load triage model from %s", MODEL_PATH)
-    model = None
+model = load_model()
 
 
 # --------------------------------------------------------------------------
@@ -193,6 +198,7 @@ if model is None:
         "contains all model files. model.safetensors is stored with Git LFS, "
         "so run `git lfs pull` if it is only a small pointer file."
     )
+    st.button("🔄 Retry loading the AI model", on_click=load_model.clear)
 
 st.divider()
 
@@ -207,8 +213,13 @@ if st.session_state.patient is None:
 
     with st.container(border=True):
 
+        st.caption(
+            "🔒 Demo only: use fictional or anonymised cases. Do not enter "
+            "real patient names or identifying details."
+        )
+
         name = st.text_input(
-            "Patient name (optional)",
+            "Patient name or alias (optional)",
             placeholder="Leave blank if unknown"
         )
 

@@ -14,6 +14,10 @@ This application is a **clinical decision-support aid only**. It does not replac
 
 This project is intended for research, education, and demonstration purposes. It is **not** validated for real clinical deployment.
 
+### Privacy
+
+Use **fictional or anonymised cases only**. The app has no authentication, no access control and no data-retention policy. A public deployment such as Streamlit Community Cloud runs on infrastructure you do not control. Real patient data would require a privacy and legal assessment first, for example under Indonesia's Personal Data Protection Law (UU PDP), as well as suitable hosting.
+
 ---
 
 ## Features
@@ -104,10 +108,12 @@ Any other word ends the negation, so *"collapsed without warning, not breathing"
 
 If the model cannot be loaded, or inference fails for a patient, the app keeps working. RED symptom rules still run, so *"tidak bernapas"* is still HIGH_RISK. Otherwise, a clinician must choose the risk level before dispatch.
 
+A failed model load is remembered, so the app does not retry the heavy load on every click. Use the **Retry loading the AI model** button after fixing the cause.
+
 ### Hospital Allocation
 
 * **HIGH_RISK** tries class 1 hospitals first. Their UGD (emergency) beds are reserved for HIGH_RISK patients.
-* **MEDIUM_RISK** tries class 2 first, then the nearest other class.
+* **MEDIUM_RISK** tries class 2 first, then class 1 (more capable) before class 3. Distance is not considered.
 * **LOW_RISK** tries class 3 first and is **never sent to a class 1 hospital**, which keeps tertiary beds free for serious cases. When classes 2 and 3 are full, the app suggests referral to primary care.
 * If a patient has to go to a less capable hospital than their risk level calls for, the app shows a warning.
 
@@ -197,11 +203,20 @@ Streamlit opens the app in your browser. If it does not open automatically, visi
 
 The model and hospital data paths are resolved relative to `st.py`, so the app can be started from any directory.
 
+### Deployment Notes (Streamlit Community Cloud)
+
+* **Memory.** On Windows, the Python process needed about **770 MB of working memory** after loading the model and running inference, before Streamlit server overhead. Hosted apps have a memory limit, so watch for crashes or restarts after deploying.
+  * Loading the model in `bfloat16` cut the model's share from about 490 MB to **about 290 MB**.
+  * On 16 test inputs it produced the same labels as `float32`, with a maximum probability difference of 0.006.
+  * This is not enabled by default, because bfloat16 speed on CPU depends on the server's processor.
+* **Model download.** Every fresh clone downloads the ~500 MB weights from Git LFS, which counts against the repository owner's monthly LFS bandwidth quota. Hosting the model on the Hugging Face Hub avoids this.
+* **Python version.** CI runs the safety, allocation and UI tests on Python 3.13 and 3.14. PyTorch and the real model are only tested locally.
+
 ---
 
 ## Usage
 
-1. Enter the patient's name. This is optional, and an unknown name can be left blank.
+1. Optionally enter a fictional name or alias. It can be left blank.
 2. Describe the patient's symptoms in Indonesian or English.
 3. Click **Assess Patient**.
 4. Review the final risk level, the model's prediction and any escalation.
@@ -248,9 +263,23 @@ These are current constraints of the prototype:
 
 ## Future Improvements
 
-* Publish the training data description, the training notebook and evaluation results, including HIGH_RISK recall
-* Calibrate model confidence (for example, temperature scaling)
-* Detect out-of-distribution input with sentence embeddings
+**Next step: an evaluation benchmark.** Build and freeze it before changing the model architecture:
+
+* Write Indonesian and English text vignettes.
+* Have each one labelled independently by about three emergency clinicians or triage nurses, using a text-only HIGH/MEDIUM/LOW rubric based on the target hospital's triage SOP / SPGDT. Don't map ESI or ATS directly, because they rely on vital signs and resources that the text does not contain.
+* Adjudicate disagreements and report inter-rater agreement.
+* Keep a development split and a final test split, with HIGH_RISK recall and its confidence interval as the headline metric.
+* Call the result *vignette concordance*, not clinical validation.
+
+Then, on that benchmark:
+
+* Compare the current model with retrained IndoBERT, XLM-R and mDeBERTa models, and with a simple TF-IDF + linear baseline.
+* Calibrate confidence (temperature scaling on a validation split) and tune a HIGH-recall-oriented threshold for deferring to a clinician.
+* Detect out-of-distribution input, for example by embedding distance plus prediction entropy. A rejected input should mean clinician review, never LOW.
+* Publish the training data description, training code and evaluation results.
+
+Product:
+
 * Shared database for hospital capacity and an audit log
 * Distance- and GPS-based hospital recommendation, and ambulance routing
 * Real-time hospital data and Electronic Health Record (EHR) integration

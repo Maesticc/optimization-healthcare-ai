@@ -27,9 +27,11 @@ def fake_probabilities(text):
 
 def make_fake_model_module(fail_load):
     module = types.ModuleType("triage.model")
+    module.load_attempts = 0
 
     class TriageModel:
         def __init__(self, model_path):
+            module.load_attempts += 1
             if fail_load:
                 raise OSError("simulated missing model weights")
 
@@ -211,3 +213,16 @@ def test_new_decision_clears_a_stale_capacity_notice(use_fake_model):
     click(at, "Apply Override")
     assert at.session_state["notice"] is None
     assert "no longer available" not in texts(at)
+
+
+def test_failed_model_load_is_not_retried_on_every_click(use_fake_model):
+    use_fake_model(fail_load=True)
+    fake = sys.modules["triage.model"]
+    at = start()
+    at.text_input[0].input("Budi").run()
+    at.text_area[0].input("batuk ringan").run()
+    assert fake.load_attempts == 1  # failure is cached, not retried per click
+
+    click(at, "Retry loading the AI model")
+    assert fake.load_attempts == 2
+    assert "could not be loaded" in texts(at)  # still failing, still manual mode
