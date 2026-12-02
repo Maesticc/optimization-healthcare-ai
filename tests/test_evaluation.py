@@ -9,7 +9,7 @@ from collections import Counter
 
 import pytest
 
-from evaluation import datasets, metrics
+from evaluation import datasets, gate, metrics
 from evaluation.build import symptom2disease
 from evaluation.datasets import DATASETS, LANGUAGES, NOT_HIGH, cases_path, load_dataset, read_csv
 from helpers import requires_model
@@ -36,6 +36,19 @@ def test_ktas_keeps_every_record_and_maps_expert_levels():
     assert levels == {"1": 26, "2": 220, "3": 487, "4": 459, "5": 75}
     expected = {"1": HIGH, "2": HIGH, "3": MEDIUM, "4": LOW, "5": LOW}
     assert all(case.label == expected[case.extra["ktas_expert"]] for case in cases)
+
+
+def test_ktas_split_never_puts_the_same_text_in_dev_and_test():
+    cases = load_dataset("ktas")
+    by_split = {"dev": [], "test": []}
+    for case in cases:
+        by_split[case.extra["split"]].append(case)
+    for language in LANGUAGES:
+        dev = {c.texts[language].casefold() for c in by_split["dev"]}
+        test = {c.texts[language].casefold() for c in by_split["test"]}
+        assert not dev & test
+    for split_cases in by_split.values():
+        assert sum(c.label == HIGH for c in split_cases) >= 100
 
 
 def test_symptom2disease_is_a_balanced_sample_of_mild_conditions():
@@ -129,6 +142,61 @@ def test_text_only_ceiling_counts_conflicting_labels_for_the_same_text():
 
 
 # --------------------------------------------------------------------------
+# Gate
+# --------------------------------------------------------------------------
+
+
+def _labelled(recall, under, agreement=0.6):
+    final = {"high_recall": recall, "under_triage": under}
+    return {
+        "kind": "labelled",
+        "languages": {language: {"final": final} for language in LANGUAGES},
+        "agreement": {"final": agreement},
+    }
+
+
+def _false_alarm(rate, agreement=0.6):
+    return {
+        "kind": "false_alarm",
+        "languages": {language: {"final": {"false_alarm": rate}} for language in LANGUAGES},
+        "agreement": {"final": agreement},
+    }
+
+
+def test_gate_passes_when_nothing_gets_less_safe():
+    before = {"ktas-test": _labelled(0.3, 0.2), "symptom2disease": _false_alarm(0.5)}
+    now = {"ktas-test": _labelled(0.5, 0.1), "symptom2disease": _false_alarm(0.5)}
+    checks = gate.compare(now, before)
+    assert len(checks) == 8
+    assert all(check["passed"] for check in checks)
+
+
+def test_gate_fails_on_lower_recall_more_false_alarms_or_less_agreement():
+    before = {"ktas-test": _labelled(0.5, 0.1), "symptom2disease": _false_alarm(0.3)}
+    now = {
+        "ktas-test": _labelled(0.4, 0.1),
+        "symptom2disease": _false_alarm(0.35, agreement=0.5),
+    }
+    failed = {
+        (check["dataset"], check["metric"])
+        for check in gate.compare(now, before)
+        if not check["passed"]
+    }
+    assert failed == {
+        ("ktas-test", "high_recall"),
+        ("symptom2disease", "false_alarm"),
+        ("symptom2disease", "agreement"),
+    }
+
+
+def test_gate_skips_missing_datasets_and_missing_values():
+    before = {"ktas-test": _labelled(None, 0.1)}
+    now = {"ktas-test": _labelled(0.5, 0.1), "vignettes": _labelled(0.9, 0.0)}
+    checked = {(c["dataset"], c["metric"]) for c in gate.compare(now, before)}
+    assert checked == {("ktas-test", "under_triage"), ("ktas-test", "agreement")}
+
+
+# --------------------------------------------------------------------------
 # End to end
 # --------------------------------------------------------------------------
 
@@ -146,4 +214,14 @@ def test_evaluation_runs_end_to_end(tmp_path):
         "report.md", "metrics.json", "predictions.csv",
     }
     saved = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
-    assert set(saved["results"]) == set(DATASETS)
+    groups = set(saved["results"])
+    assert {"symptom2disease", "vignettes"} <= groups
+    assert groups - {"symptom2disease", "vignettes"} <= {"ktas-dev", "ktas-test"}
+
+    # The same model against its own results passes the gate.
+    again = evaluate.main([
+        "--limit", "3", "--name", "again", "--output-dir", str(tmp_path), "--quiet",
+        "--compare", str(out / "metrics.json"),
+    ])
+    rerun = json.loads((again / "metrics.json").read_text(encoding="utf-8"))
+    assert rerun["gate"]["passed"]

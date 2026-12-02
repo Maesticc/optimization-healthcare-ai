@@ -5,6 +5,14 @@ Run from the repository root:
     python -m evaluation.evaluate
     python -m evaluation.evaluate --datasets vignettes --limit 20
     python -m evaluation.evaluate --model path/to/other_model --name other-model
+    python -m evaluation.evaluate --name new-rules \
+        --compare evaluation/results/<baseline>/metrics.json
+
+KTAS is reported as two groups, ktas-dev and ktas-test. Only look at
+ktas-dev when deciding what to change; ktas-test shows whether it helped.
+
+With --compare, the run also checks that nothing got less safe than the
+baseline (see gate.py) and exits with status 1 if a check fails.
 
 Each run writes `evaluation/results/<name>/`:
 
@@ -24,6 +32,7 @@ import time
 from datetime import date
 from pathlib import Path
 
+from evaluation import gate as gate_check
 from evaluation import metrics
 from evaluation.datasets import DATASETS, LANGUAGES, NOT_HIGH, Case, load_dataset, write_csv
 from triage.safety import HIGH, LOW, MEDIUM, RISK_LEVELS, Assessment, assess
@@ -36,7 +45,7 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 SYSTEMS = {"ai": "AI only", "final": "AI + safety rules"}
 
 PREDICTION_COLUMNS = [
-    "dataset", "case_id", "language", "label", "text",
+    "dataset", "split", "case_id", "language", "label", "text",
     "ai_label", "ai_confidence", "p_high", "final", "needs_review",
     "red_flags", "caution_flags", "truncated",
 ]
@@ -44,6 +53,12 @@ PREDICTION_COLUMNS = [
 
 def risk_of(assessment: Assessment, system: str) -> str:
     return assessment.model_label if system == "ai" else assessment.risk
+
+
+def group_of(case: Case) -> str:
+    """Report name: the dataset, plus its split when it has one (ktas-dev)."""
+    split = case.extra.get("split")
+    return f"{case.dataset}-{split}" if split else case.dataset
 
 
 def assess_texts(model, texts: list[str], progress: bool = True) -> dict[str, Assessment]:
@@ -60,10 +75,10 @@ def assess_texts(model, texts: list[str], progress: bool = True) -> dict[str, As
 
 
 def evaluate(cases: list[Case], assessments: dict[str, Assessment]) -> dict:
-    """Metrics per dataset, language and system, plus cross-language agreement."""
+    """Metrics per dataset group, language and system, plus cross-language agreement."""
     results = {}
-    for name in dict.fromkeys(case.dataset for case in cases):
-        subset = [case for case in cases if case.dataset == name]
+    for name in dict.fromkeys(group_of(case) for case in cases):
+        subset = [case for case in cases if group_of(case) == name]
         false_alarm_set = subset[0].label == NOT_HIGH
         entry = {
             "cases": len(subset),
@@ -113,7 +128,33 @@ def missed(result: dict) -> int:
     return result["confusion"][HIGH][MEDIUM] + result["confusion"][HIGH][LOW]
 
 
-def render_report(results: dict, header: dict) -> str:
+def render_gate(gate: dict) -> list[str]:
+    checks = gate["checks"]
+    failed = [c for c in checks if not c["passed"]]
+    changed = [c for c in checks if not c["passed"] or abs(c["now"] - c["baseline"]) > 1e-9]
+    lines = [
+        f"## Gate vs `{gate['baseline']}`: {'PASSED' if not failed else 'FAILED'}",
+        "",
+        f"{len(checks) - len(failed)} of {len(checks)} checks passed. On the final decision, "
+        "HIGH recall and agreement must not go down, and under-triage and false alarms "
+        "must not go up, for every dataset and language.",
+        "",
+    ]
+    if not changed:
+        return lines + ["No checked metric changed.", ""]
+    lines += [
+        "| Dataset | Language | Metric | Baseline | Now | Result |",
+        "|---|---|---|---|---|---|",
+    ]
+    for c in changed:
+        lines.append(
+            f"| {c['dataset']} | {c['language']} | {c['metric']} | {pct(c['baseline'])} "
+            f"| {pct(c['now'])} | {'ok' if c['passed'] else '**FAIL**'} |"
+        )
+    return lines + [""]
+
+
+def render_report(results: dict, header: dict, gate: dict | None = None) -> str:
     lines = [
         f"# Evaluation: {header['name']}",
         "",
@@ -125,6 +166,8 @@ def render_report(results: dict, header: dict) -> str:
         "Each cell shows **AI only / AI + safety rules**. The second number is what the app shows.",
         "",
     ]
+    if gate:
+        lines += render_gate(gate)
 
     labelled = {n: r for n, r in results.items() if r["kind"] == "labelled"}
     if labelled:
@@ -229,6 +272,7 @@ def prediction_rows(cases: list[Case], assessments: dict[str, Assessment]) -> li
             a = assessments[text]
             rows.append({
                 "dataset": case.dataset,
+                "split": case.extra.get("split", ""),
                 "case_id": case.case_id,
                 "language": language,
                 "label": case.label,
@@ -282,6 +326,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help="use only the first N cases of each dataset, for a quick check")
     parser.add_argument("--name", help="results folder name (default: <date>_<model folder>)")
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
+    parser.add_argument("--compare", type=Path, metavar="METRICS_JSON",
+                        help="baseline run's metrics.json; fail if anything got less safe")
     parser.add_argument("--quiet", action="store_true", help="no progress output or printed report")
     return parser.parse_args(argv)
 
@@ -315,13 +361,23 @@ def main(argv: list[str] | None = None) -> Path:
         "commit": code_version(),
         "limit": args.limit,
     }
-    report = render_report(results, header)
+    gate = None
+    if args.compare:
+        baseline = gate_check.load_baseline(args.compare)
+        checks = gate_check.compare(results, baseline["results"])
+        gate = {
+            "baseline": baseline["name"],
+            "passed": all(check["passed"] for check in checks),
+            "checks": checks,
+        }
+    report = render_report(results, header, gate)
 
     out_dir = args.output_dir / name
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.md").write_text(report, encoding="utf-8")
     (out_dir / "metrics.json").write_text(
-        json.dumps(without_nan({**header, "results": results}), indent=2), encoding="utf-8"
+        json.dumps(without_nan({**header, "results": results, "gate": gate}), indent=2),
+        encoding="utf-8",
     )
     write_csv(out_dir / "predictions.csv", prediction_rows(cases, assessments), PREDICTION_COLUMNS)
 
@@ -329,6 +385,8 @@ def main(argv: list[str] | None = None) -> Path:
         print()
         print(report)
         print(f"Saved to {out_dir}")
+    if gate and not gate["passed"]:
+        raise SystemExit(f"Gate failed against {gate['baseline']}: see {out_dir / 'report.md'}")
     return out_dir
 
 

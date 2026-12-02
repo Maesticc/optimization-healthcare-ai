@@ -1,1268 +1,1268 @@
-case_id,label,indonesian,english,ktas_expert,ktas_nurse,complaint
-ktas-0001,LOW_RISK,nyeri mata kanan,right eye pain,4,2,right ocular pain
-ktas-0002,LOW_RISK,luka bakar di lengan bawah kanan,burn on the right forearm,5,4,right forearm burn
-ktas-0003,LOW_RISK,nyeri lengan kiri,left arm pain,5,4,"arm pain, Lt"
-ktas-0004,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,4,ascites tapping
-ktas-0005,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,4,"distension, abd"
-ktas-0006,LOW_RISK,demam,fever,4,3,fever
-ktas-0007,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,2,With chest discomfort
-ktas-0008,MEDIUM_RISK,nyeri dada,chest pain,3,2,"pain, chest"
-ktas-0009,LOW_RISK,nyeri punggung bawah,lower back pain,5,4,LBP - Low back pain
-ktas-0010,LOW_RISK,eksim di kelopak mata,eczema on the eyelid,5,4,"Eczema, Eyelid"
-ktas-0011,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,3,acute epigastric pain
-ktas-0012,LOW_RISK,nyeri kaki,leg pain,5,4,"pain, leg"
-ktas-0013,LOW_RISK,nyeri ulu hati,upper stomach pain,4,3,epigastric pain
-ktas-0014,LOW_RISK,nyeri perut,abdominal pain,4,2,abd pain
-ktas-0015,LOW_RISK,sakit kepala,headache,4,3,headache
-ktas-0016,LOW_RISK,sakit kepala,headache,4,3,headache
-ktas-0017,LOW_RISK,diare,diarrhea,4,3,설사
-ktas-0018,MEDIUM_RISK,luka terbuka,open wound,3,2,Open Wound
-ktas-0019,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,2,RUQ pain
-ktas-0020,LOW_RISK,gusi bengkak,swollen gums,4,3,Gingival swelling
-ktas-0021,LOW_RISK,nyeri dagu,chin pain,4,3,chin pain
-ktas-0022,LOW_RISK,cedera jari tangan,finger injury,4,3,Finger Injury
-ktas-0023,MEDIUM_RISK,ruam kulit,skin rash,3,2,skin rash
-ktas-0024,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,2,Rt. side motor weakness
-ktas-0025,LOW_RISK,nyeri sendi pinggul kiri,left hip joint pain,4,3,Lt. hip joint pain
-ktas-0026,LOW_RISK,luka robek di wajah,cut on the face,4,3,face laceration
-ktas-0027,MEDIUM_RISK,sakit tenggorokan,sore throat,3,2,throat pain
-ktas-0028,HIGH_RISK,nyeri dinding dada kanan,pain in the right chest wall,2,1,chest wall pain right
-ktas-0029,LOW_RISK,nyeri lengan,arm pain,4,3,"pain, arm"
-ktas-0030,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,2,Seizure Like Activity
-ktas-0031,MEDIUM_RISK,setelah kejang,after a seizure,3,2,post seizure
-ktas-0032,LOW_RISK,muntah,vomiting,4,3,vomiting
-ktas-0033,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,2,palpitation
-ktas-0034,MEDIUM_RISK,pingsan,fainting,3,2,syncope
-ktas-0035,LOW_RISK,muntah,vomiting,4,2,구토
-ktas-0036,MEDIUM_RISK,BAB berdarah,blood in the stool,3,2,hematochezia
-ktas-0037,LOW_RISK,cedera jari tangan,finger injury,4,3,"injury, finger"
-ktas-0038,LOW_RISK,pingsan,fainting,4,2,syncope
-ktas-0039,LOW_RISK,luka robek,cut (laceration),4,3,열상
-ktas-0040,LOW_RISK,napas terlalu cepat (hiperventilasi),breathing too fast (hyperventilation),4,3,hyperventilation
-ktas-0041,LOW_RISK,gerakan tubuh tidak terkendali,involuntary movements,4,3,involuntary movt.
-ktas-0042,LOW_RISK,ruam biduran,hives,5,4,Urticarial rash
-ktas-0043,LOW_RISK,terasa ada yang mengganjal di leher,feels like something is stuck in the neck,5,4,Foreign body sensation in neck
-ktas-0044,LOW_RISK,sakit tenggorokan,sore throat,5,4,throat pain
-ktas-0045,LOW_RISK,wajah bengkak,swollen face,5,4,"swelling, facial"
-ktas-0046,MEDIUM_RISK,setelah kejang,after a seizure,3,2,post seizure
-ktas-0047,MEDIUM_RISK,sesak napas,shortness of breath,3,2,dyspnea
-ktas-0048,HIGH_RISK,perubahan kesadaran,altered mental state,2,1,mental change
-ktas-0049,MEDIUM_RISK,demam,fever,3,2,fever
-ktas-0050,MEDIUM_RISK,BAB hitam,black stools,3,2,melena
-ktas-0051,LOW_RISK,nyeri perut,abdominal pain,4,3,Abdominal pain (finding)
-ktas-0052,LOW_RISK,nyeri di kedua kaki,pain in both legs,5,4,both leg pain
-ktas-0053,LOW_RISK,nyeri kaki kiri,left leg pain,4,3,Left leg pain
-ktas-0054,LOW_RISK,nyeri lutut,knee pain,4,3,knee pain
-ktas-0055,HIGH_RISK,sakit kepala,headache,2,1,H-Headache
-ktas-0056,MEDIUM_RISK,tertusuk jarum suntik,needle-stick injury,3,5,needle stick injury
-ktas-0057,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,3,Left chest pain
-ktas-0058,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,4,palpitation
-ktas-0059,HIGH_RISK,demam,fever,2,3,fever
-ktas-0060,HIGH_RISK,nyeri perut,abdominal pain,2,4,abd pain
-ktas-0061,MEDIUM_RISK,demam,fever,3,4,fever
-ktas-0062,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea
-ktas-0063,MEDIUM_RISK,muntah,vomiting,3,4,vomiting
-ktas-0064,LOW_RISK,luka robek di bibir,cut on the lip,4,5,lip laceration
-ktas-0065,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,3,ant. chest pain
-ktas-0066,LOW_RISK,nyeri leher atau tenggorokan,neck or throat pain,4,5,목이 아픔
-ktas-0067,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,4,right lower quadrant abdominal pain
-ktas-0068,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,3,right hemiparesis
-ktas-0069,LOW_RISK,nyeri kaki kiri,left leg pain,4,5,"leg pain, Lt."
-ktas-0070,LOW_RISK,pergelangan tangan kiri bengkak,swollen left wrist,4,5,left wrist swelling
-ktas-0071,MEDIUM_RISK,diare cair,watery diarrhea,3,4,watery diarrhea
-ktas-0072,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,abd pain
-ktas-0073,MEDIUM_RISK,nyeri dada sebelah kanan,right-sided chest pain,3,4,chest pain rt
-ktas-0074,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain
-ktas-0075,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain
-ktas-0076,MEDIUM_RISK,muntah,vomiting,3,5,V - vomiting
-ktas-0077,MEDIUM_RISK,sakit kepala,headache,3,4,HA - Headache
-ktas-0078,MEDIUM_RISK,nyeri di kedua mata,pain in both eyes,3,5,both eye pain
-ktas-0079,LOW_RISK,nyeri kaki kiri,left leg pain,4,5,leg pain left
-ktas-0080,LOW_RISK,sakit gigi,toothache,4,5,tooth pain
-ktas-0081,MEDIUM_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,3,4,acute epigastric pain
-ktas-0082,MEDIUM_RISK,nyeri perut bagian atas,upper abdominal pain,3,4,upper abdominal pain
-ktas-0083,LOW_RISK,pipi bengkak,swollen cheek,4,5,"Edema, Cheek"
-ktas-0084,MEDIUM_RISK,sakit kepala,headache,3,4,headache
-ktas-0085,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain
-ktas-0086,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain
-ktas-0087,MEDIUM_RISK,demam,fever,3,4,fever
-ktas-0088,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back"
-ktas-0089,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"Low Back Pain, Undetermined"
-ktas-0090,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back"
-ktas-0091,MEDIUM_RISK,kencing berdarah,blood in the urine,3,5,hematuria
-ktas-0092,MEDIUM_RISK,sakit punggung,back pain,3,4,"pain, back"
-ktas-0093,HIGH_RISK,nyeri di kedua pergelangan tangan,pain in both wrists,2,4,both wrist pain
-ktas-0094,MEDIUM_RISK,nyeri buah zakar,testicle pain,3,5,testis pain
-ktas-0095,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,4,right upper abdominal pain
-ktas-0096,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,4,Generalized abdominal pain
-ktas-0097,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back"
-ktas-0098,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,abd pain
-ktas-0099,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,"pain, abdominal"
-ktas-0100,LOW_RISK,nyeri pinggul,hip pain,4,5,"Pain, Hip"
-ktas-0101,MEDIUM_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,3,4,acute epigastric pain
-ktas-0102,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,Abd. pain
-ktas-0103,MEDIUM_RISK,cedera siku,elbow injury,3,4,Elbow Injury
-ktas-0104,HIGH_RISK,demam,fever,2,3,fever
-ktas-0105,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,Rt. flank pain
-ktas-0106,MEDIUM_RISK,sakit kepala,headache,3,4,H-Headache
-ktas-0107,MEDIUM_RISK,sakit kepala,headache,3,4,headache
-ktas-0108,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,4,LLQ pain
-ktas-0109,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,rt flank pain
-ktas-0110,MEDIUM_RISK,sakit kepala bagian belakang,headache at the back of the head,3,4,occipital area headache
-ktas-0111,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,4,Lt flank pain
-ktas-0112,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,4,RLQ pain
-ktas-0113,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,4,Lt flank pain
-ktas-0114,MEDIUM_RISK,nyeri di kedua kaki,pain in both legs,3,4,both leg pain
-ktas-0115,MEDIUM_RISK,nyeri mata kiri,left eye pain,3,4,"ocular pain, Lt."
-ktas-0116,HIGH_RISK,luka terbuka,open wound,2,3,Open Wound
-ktas-0117,MEDIUM_RISK,nyeri kaki kiri,left leg pain,3,4,leg pain left
-ktas-0118,HIGH_RISK,sakit kepala,headache,2,3,headache
-ktas-0119,MEDIUM_RISK,cedera lengan,arm injury,3,4,Arm Injury
-ktas-0120,HIGH_RISK,sakit kepala,headache,2,3,HA
-ktas-0121,MEDIUM_RISK,muntah,vomiting,3,4,vomiting
-ktas-0122,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea
-ktas-0123,HIGH_RISK,tekanan darah rendah,low blood pressure,1,2,"Blood Pressure, Low"
-ktas-0124,HIGH_RISK,tekanan darah rendah,low blood pressure,1,2,"Blood Pressure, Low"
-ktas-0125,MEDIUM_RISK,pingsan,fainting,3,4,syncope
-ktas-0126,HIGH_RISK,badan lemas,general weakness,2,3,general weakness
-ktas-0127,MEDIUM_RISK,sesak napas,shortness of breath,3,4,dyspnea
-ktas-0128,MEDIUM_RISK,badan lemas,general weakness,3,4,general weakness
-ktas-0129,MEDIUM_RISK,demam,fever,3,4,fever
-ktas-0130,HIGH_RISK,demam dan menggigil,fever and chills,2,4,fever & chill
-ktas-0131,HIGH_RISK,demam,fever,2,3,fever
-ktas-0132,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea
-ktas-0133,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea
-ktas-0134,HIGH_RISK,sesak napas mendadak,sudden shortness of breath,1,2,acute dyspnea
-ktas-0135,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea
-ktas-0136,MEDIUM_RISK,badan lemas,general weakness,3,5,general weakness
-ktas-0137,MEDIUM_RISK,muntah,vomiting,3,4,vomiting
-ktas-0138,LOW_RISK,badan lemah,weakness,4,5,weakness
-ktas-0139,HIGH_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,2,3,diffuse chest discomfort
-ktas-0140,MEDIUM_RISK,pusing,dizziness,3,4,dizziness
-ktas-0141,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea
-ktas-0142,MEDIUM_RISK,pusing,dizziness,3,4,dizziness
-ktas-0143,LOW_RISK,diare,diarrhea,4,5,D - Diarrhea
-ktas-0144,LOW_RISK,badan lemas,general weakness,4,5,general weakness
-ktas-0145,MEDIUM_RISK,pusing,dizziness,3,4,dizziness
-ktas-0146,MEDIUM_RISK,hemoglobin rendah,low hemoglobin,3,4,low Hb
-ktas-0147,HIGH_RISK,percobaan bunuh diri,suicide attempt,2,3,Suicidal Attempt
-ktas-0148,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,4,chest palpitation
-ktas-0149,MEDIUM_RISK,badan lemas,general weakness,3,5,general weakness
-ktas-0150,HIGH_RISK,perdarahan dari akses cuci darah (fistula AV),bleeding from the dialysis fistula,2,4,AVF site bleeding
-ktas-0151,HIGH_RISK,perubahan kesadaran,altered mental state,1,2,mental change
-ktas-0152,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea
-ktas-0153,HIGH_RISK,perubahan kesadaran,altered mental state,2,3,mental change
-ktas-0154,HIGH_RISK,perubahan kesadaran,altered mental state,1,2,mental change
-ktas-0155,MEDIUM_RISK,linglung mendadak (delirium),sudden confusion (delirium),3,4,acute delirium
-ktas-0156,HIGH_RISK,otot terasa lemah,muscle weakness,1,2,Motor weakness
-ktas-0157,HIGH_RISK,demam,fever,2,4,fever
-ktas-0158,HIGH_RISK,demam,fever,2,3,fever
-ktas-0159,LOW_RISK,lepas kateter,catheter removal,4,5,Catheter removal
-ktas-0160,MEDIUM_RISK,sesak napas,shortness of breath,3,4,dyspnea
-ktas-0161,HIGH_RISK,nyeri di seluruh perut,pain all over the abdomen,2,3,Generalized abdominal pain
-ktas-0162,HIGH_RISK,BAB hitam,black stools,1,2,melena
-ktas-0163,HIGH_RISK,muntah darah,vomiting blood,2,3,hematemesis
-ktas-0164,HIGH_RISK,air kencing sangat sedikit,passing very little urine,2,3,oliguria
-ktas-0165,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea
-ktas-0166,MEDIUM_RISK,kedua kaki lemah,weakness in both legs,3,4,both leg motor weakness
-ktas-0167,HIGH_RISK,keracunan obat,drug poisoning,2,3,Drug Intoxication
-ktas-0168,HIGH_RISK,hilang ingatan,memory loss,2,4,Amnesia
-ktas-0169,MEDIUM_RISK,kesemutan di tangan atau kaki,tingling in the arms or legs,3,4,limb paresthesia
-ktas-0170,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,3,right hemiparesis
-ktas-0171,HIGH_RISK,demam,fever,2,3,fever
-ktas-0172,HIGH_RISK,demam,fever,2,3,fever
-ktas-0173,LOW_RISK,akses cuci darah (fistula AV) tidak berfungsi,dialysis fistula not working,4,5,AVF malfunction
-ktas-0174,MEDIUM_RISK,nyeri tengkuk,pain at the back of the neck,3,4,post neck pain
-ktas-0175,MEDIUM_RISK,biduran di seluruh tubuh,hives all over the body,3,5,generalized urticaria
-ktas-0176,MEDIUM_RISK,sakit kepala,headache,3,4,headache
-ktas-0177,LOW_RISK,wajah sebelah kiri mati rasa,numbness on the left side of the face,4,5,left facial numbness
-ktas-0178,MEDIUM_RISK,nyeri perut bagian atas,upper abdominal pain,3,4,upper abdominal pain
-ktas-0179,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,Rt. flank pain
-ktas-0180,LOW_RISK,nyeri lengan kanan,right arm pain,4,5,"arm pain, Rt"
-ktas-0181,HIGH_RISK,ereksi berkepanjangan,prolonged erection,2,5,"erection, penile"
-ktas-0182,HIGH_RISK,BAB hitam,black stools,2,3,melena
-ktas-0183,MEDIUM_RISK,bicara pelo,slurred speech,3,4,dysarthria
-ktas-0184,MEDIUM_RISK,ketuban pecah sebelum waktunya saat hamil,waters broke early in pregnancy,3,4,PPROM
-ktas-0185,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea
-ktas-0186,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,4,Facial Palsy
-ktas-0187,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash
-ktas-0188,LOW_RISK,kemasukan benda asing di mata,something in the eye,5,5,FB in eye
-ktas-0189,LOW_RISK,perut terasa tidak nyaman,stomach discomfort,4,4,abdomen discomfort
-ktas-0190,LOW_RISK,rahang terasa seperti lepas,feels like the jaw is dislocated,5,5,턱이 빠진것 같다
-ktas-0191,HIGH_RISK,nyeri dada,chest pain,2,2,흉통
-ktas-0192,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0193,LOW_RISK,tangan kesemutan,tingling in the hand,5,5,hand tingling sense
-ktas-0194,LOW_RISK,rahang terlepas (dislokasi),dislocated jaw,4,4,Dislocation of Jaw
-ktas-0195,LOW_RISK,terasa ada yang mengganjal di tenggorokan,feels like something is stuck in the throat,4,4,Foreign body sensation in throat
-ktas-0196,HIGH_RISK,nyeri dada sebelah kanan,right-sided chest pain,2,2,Rt. Chest pain
-ktas-0197,LOW_RISK,nyeri dinding dada kiri,pain in the left chest wall,5,5,chest wall pain left
-ktas-0198,LOW_RISK,trauma kepala,head trauma,4,4,head trauma
-ktas-0199,LOW_RISK,sakit kepala,headache,4,4,HA
-ktas-0200,LOW_RISK,demam dan menggigil,fever and chills,4,4,F/C-fever/chills
-ktas-0201,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision
-ktas-0202,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,scalp lac.
-ktas-0203,MEDIUM_RISK,mati rasa di sisi kanan tubuh,numbness on the right side of the body,3,3,Rt side numbness
-ktas-0204,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0205,HIGH_RISK,perdarahan dari vagina,vaginal bleeding,2,2,vaginal bleeding
-ktas-0206,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0207,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,"Flank pain, Rt."
-ktas-0208,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,low abdominal pain
-ktas-0209,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0210,LOW_RISK,cedera pergelangan kaki,ankle injury,5,5,Ankle Injury
-ktas-0211,LOW_RISK,nyeri di sekitar pusar,pain around the belly button,4,4,"pain, periumbilical"
-ktas-0212,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt"
-ktas-0213,LOW_RISK,cedera lengan,arm injury,5,5,Arm Injury
-ktas-0214,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0215,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest"
-ktas-0216,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-0217,LOW_RISK,nyeri pinggang,flank pain,4,4,"pain, flank"
-ktas-0218,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash
-ktas-0219,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0220,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0221,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back"
-ktas-0222,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0223,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain
-ktas-0224,LOW_RISK,demam,fever,4,4,fever
-ktas-0225,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),4,4,for A/tapping
-ktas-0226,LOW_RISK,dada terasa tidak nyaman,chest discomfort,4,4,"Discomfort, Chest"
-ktas-0227,LOW_RISK,nyeri ulu hati,pain in the pit of the stomach,4,4,명치 아픔
-ktas-0228,LOW_RISK,sembelit,constipation,4,4,변비가 있다
-ktas-0229,LOW_RISK,sakit kepala,headache,4,4,HA
-ktas-0230,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0231,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,4,acute epigastric pain
-ktas-0232,LOW_RISK,sakit tenggorokan,sore throat,4,4,throat pain
-ktas-0233,LOW_RISK,sakit kepala,headache,4,4,H-Headache
-ktas-0234,LOW_RISK,nyeri mata,eye pain,4,4,ocular pain
-ktas-0235,LOW_RISK,paru-paru kolaps (pneumotoraks),collapsed lung (pneumothorax),4,4,PTx - Pneumothorax
-ktas-0236,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0237,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0238,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,lower abdominal pain
-ktas-0239,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0240,LOW_RISK,lutut kiri bengkak,swollen left knee,4,4,left knee swelling
-ktas-0241,LOW_RISK,sakit tenggorokan,sore throat,4,4,sorethroat
-ktas-0242,LOW_RISK,luka robek di dagu,cut on the chin,4,4,"laceration, chin"
-ktas-0243,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0244,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,4,acute epigastric pain
-ktas-0245,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-0246,LOW_RISK,luka bakar di lengan,burn on the arm,4,4,"Burn, arm"
-ktas-0247,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0248,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0249,LOW_RISK,nyeri saat buang air kecil,pain when urinating,5,5,dysuria
-ktas-0250,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0251,LOW_RISK,gusi berdarah,bleeding gums,4,4,Gingival bleeding
-ktas-0252,LOW_RISK,perdarahan dari anus,bleeding from the anus,4,4,anal bleeding
-ktas-0253,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest"
-ktas-0254,LOW_RISK,leher bengkak,swollen neck,4,4,"swelling, neck"
-ktas-0255,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0256,LOW_RISK,benda asing tersangkut di tenggorokan,something stuck in the throat,4,4,FB in pharynx
-ktas-0257,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0258,LOW_RISK,cedera jari tangan,finger injury,4,4,"injury, finger"
-ktas-0259,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0260,HIGH_RISK,dada kiri terasa tidak nyaman,discomfort on the left side of the chest,2,2,chest discomfort left
-ktas-0261,LOW_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,4,4,LLQ pain
-ktas-0262,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0263,LOW_RISK,cedera lutut,knee injury,5,5,Knee Injury
-ktas-0264,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain
-ktas-0265,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0266,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0267,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0268,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration
-ktas-0269,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0270,LOW_RISK,nyeri telapak kaki,foot pain,4,4,"pain, foot"
-ktas-0271,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision
-ktas-0272,LOW_RISK,nyeri dada,chest pain,4,4,"pain, chest"
-ktas-0273,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0274,MEDIUM_RISK,flek darah dari vagina,light vaginal spotting,3,3,vaginal spotting
-ktas-0275,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0276,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0277,LOW_RISK,kecemasan,anxiety,4,4,anxiety
-ktas-0278,LOW_RISK,perut terasa tidak nyaman,stomach discomfort,4,4,속이 거북함
-ktas-0279,LOW_RISK,nyeri otot,muscle pain,5,5,myalgia
-ktas-0280,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0281,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0282,MEDIUM_RISK,lemah pada satu anggota gerak kanan,weakness in one right limb,3,3,right monoparesis
-ktas-0283,LOW_RISK,sakit tenggorokan,sore throat,4,4,throat pain
-ktas-0284,LOW_RISK,nyeri di sekitar pusar,pain around the belly button,4,4,"pain, periumbilical"
-ktas-0285,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back"
-ktas-0286,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain
-ktas-0287,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ abd. pain
-ktas-0288,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain
-ktas-0289,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,With chest discomfort
-ktas-0290,LOW_RISK,nyeri mata kanan,right eye pain,5,5,"ocular pain, Rt."
-ktas-0291,LOW_RISK,luka robek di kelopak mata kiri,cut on the left eyelid,4,4,left eyelid laceration
-ktas-0292,HIGH_RISK,nyeri dada,chest pain,2,2,Chest pain NOS (finding)
-ktas-0293,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt."
-ktas-0294,LOW_RISK,sakit tenggorokan,sore throat,4,4,sorethroat
-ktas-0295,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0296,LOW_RISK,nyeri di pertengahan siklus haid,pain in the middle of the menstrual cycle,4,4,Midmenstrual pain
-ktas-0297,LOW_RISK,demam,fever,4,4,fever
-ktas-0298,LOW_RISK,nyeri di seluruh perut,pain all over the abdomen,4,4,diffuse abdominal pain
-ktas-0299,LOW_RISK,cedera mata,eye injury,4,4,Eye Injury
-ktas-0300,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0301,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness
-ktas-0302,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain
-ktas-0303,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0304,MEDIUM_RISK,batuk,cough,3,3,cough
-ktas-0305,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0306,LOW_RISK,luka di kulit yang terasa nyeri,painful skin lesion,4,4,painful skin lesion
-ktas-0307,MEDIUM_RISK,nyeri dada bagian depan,pain in the front of the chest,3,3,ant. chest pain
-ktas-0308,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain
-ktas-0309,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain
-ktas-0310,LOW_RISK,sakit kepala,headache,4,4,H-Headache
-ktas-0311,LOW_RISK,nyeri kaki,leg pain,5,5,"Leg pain, NOS"
-ktas-0312,LOW_RISK,nyeri kaki,leg pain,5,5,leg pain
-ktas-0313,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ pain
-ktas-0314,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0315,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0316,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0317,MEDIUM_RISK,lutut berdarah,bleeding from the knee,3,3,"bleeding, knee"
-ktas-0318,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0319,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain
-ktas-0320,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain
-ktas-0321,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0322,LOW_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,4,4,LLQ pain
-ktas-0323,LOW_RISK,sakit kepala,headache,4,4,HA
-ktas-0324,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0325,LOW_RISK,nyeri pergelangan kaki,ankle pain,5,5,"Pain, Ankle"
-ktas-0326,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain
-ktas-0327,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0328,HIGH_RISK,jantung berdebar-debar,palpitations,2,2,chest palpitation
-ktas-0329,LOW_RISK,nyeri leher,neck pain,4,4,"pain, neck"
-ktas-0330,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt."
-ktas-0331,LOW_RISK,terasa ada yang mengganjal,feels like something is stuck,4,4,Foreign Body Sense
-ktas-0332,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0333,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound
-ktas-0334,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0335,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-0336,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0337,LOW_RISK,sakit kepala,headache,4,4,HA - Headache
-ktas-0338,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0339,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo
-ktas-0340,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,rt flank pain
-ktas-0341,LOW_RISK,nyeri leher sebelah kanan,pain on the right side of the neck,4,4,rt. side neck pain
-ktas-0342,LOW_RISK,sakit kepala,headache,4,4,H-Headache
-ktas-0343,LOW_RISK,nyeri di seluruh perut,pain all over the abdomen,4,4,diffuse abdominal pain
-ktas-0344,LOW_RISK,demam,fever,4,4,fever
-ktas-0345,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0346,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain
-ktas-0347,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0348,LOW_RISK,nyeri lengan,arm pain,5,5,arm pain
-ktas-0349,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration wound
-ktas-0350,LOW_RISK,trauma kepala,head trauma,4,4,head trauma
-ktas-0351,LOW_RISK,nyeri lutut,knee pain,5,5,pain on Knee
-ktas-0352,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0353,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0354,LOW_RISK,ulu hati terasa tidak nyaman,upper stomach discomfort,4,4,Epigastric discomfort(+)
-ktas-0355,LOW_RISK,nyeri di kedua kaki,pain in both legs,5,5,both leg pain
-ktas-0356,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0357,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",4,4,abd. Distension
-ktas-0358,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0359,LOW_RISK,datang untuk minta obat,came for medication,5,5,for medication
-ktas-0360,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt."
-ktas-0361,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain
-ktas-0362,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0363,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0364,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt hemiparesis
-ktas-0365,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0366,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0367,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt"
-ktas-0368,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0369,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0370,LOW_RISK,nyeri pinggang,flank pain,4,4,"pain, flank"
-ktas-0371,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,3,LLQ pain
-ktas-0372,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0373,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain
-ktas-0374,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0375,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0376,LOW_RISK,nyeri mata kiri,left eye pain,4,4,left eye pain
-ktas-0377,MEDIUM_RISK,lemah separuh badan kanan,weakness of the right half of the body,3,3,Rt hemiparesis
-ktas-0378,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain
-ktas-0379,LOW_RISK,kelainan kulit,skin lesion,5,5,피부병변
-ktas-0380,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0381,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0382,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt"
-ktas-0383,LOW_RISK,trauma kepala,head trauma,4,4,head trauma
-ktas-0384,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0385,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0386,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0387,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0388,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,VOIDING PAIN
-ktas-0389,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,상복부
-ktas-0390,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness
-ktas-0391,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0392,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ pain
-ktas-0393,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,LOC
-ktas-0394,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0395,LOW_RISK,nyeri mata,eye pain,4,4,"Pain, Eye"
-ktas-0396,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0397,MEDIUM_RISK,paha kiri bengkak,swollen left thigh,3,3,left thigh swelling
-ktas-0398,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0399,LOW_RISK,diare,diarrhea,4,4,diarrhea
-ktas-0400,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0401,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,소변이 잘 안나옴
-ktas-0402,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0403,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0404,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0405,HIGH_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,2,2,diffuse chest discomfort
-ktas-0406,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0407,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-0408,HIGH_RISK,badan lemas,general weakness,2,2,general weakness
-ktas-0409,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0410,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0411,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,Lower Back Pain
-ktas-0412,LOW_RISK,sakit punggung,back pain,4,4,backache
-ktas-0413,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0414,LOW_RISK,nyeri lengan bawah kiri,left forearm pain,5,5,left forearm pain
-ktas-0415,LOW_RISK,nyeri tengkuk,pain at the back of the neck,4,4,post neck pain
-ktas-0416,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0417,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0418,LOW_RISK,infeksi kulit (selulitis) di kedua kaki,skin infection (cellulitis) on both legs,4,4,both leg cellulitis
-ktas-0419,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ abdominal pain
-ktas-0420,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left side motor weakness
-ktas-0421,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0422,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0423,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0424,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain
-ktas-0425,LOW_RISK,perut bagian bawah terasa tidak nyaman,lower abdominal discomfort,4,4,Low abd discomfort
-ktas-0426,LOW_RISK,demam,fever,4,4,fever
-ktas-0427,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain
-ktas-0428,LOW_RISK,tercium bau alkohol,smells of alcohol,4,4,alcohol smell
-ktas-0429,MEDIUM_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,3,3,diffuse chest discomfort
-ktas-0430,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0431,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain
-ktas-0432,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0433,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0434,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0435,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0436,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain
-ktas-0437,LOW_RISK,tidak bisa buang air kecil,unable to urinate,4,4,Voiding Failure
-ktas-0438,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0439,MEDIUM_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,3,3,left motor weakness
-ktas-0440,MEDIUM_RISK,kedua kelopak mata bengkak,swelling of both eyelids,3,3,both eyelid swelling
-ktas-0441,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0442,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain
-ktas-0443,MEDIUM_RISK,batuk,cough,3,3,cough
-ktas-0444,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0445,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,2,Rt hemiparesis
-ktas-0446,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0447,LOW_RISK,demam,fever,4,4,fever
-ktas-0448,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0449,LOW_RISK,nyeri perut kiri atas,pain in the upper left abdomen,4,4,"abdominal pain, LUQ"
-ktas-0450,MEDIUM_RISK,perut kembung dan membesar,"swollen, bloated abdomen",3,3,distended abdomen
-ktas-0451,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),4,4,ascites tapping
-ktas-0452,LOW_RISK,nyeri dada,chest pain,4,4,"pain, chest"
-ktas-0453,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"discomfort, chest"
-ktas-0454,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0455,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-0456,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0457,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury
-ktas-0458,LOW_RISK,luka robek di lengan bawah kanan,cut on the right forearm,4,4,right forearm laceration
-ktas-0459,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury
-ktas-0460,LOW_RISK,sakit kepala,headache,4,4,H-Headache
-ktas-0461,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0462,LOW_RISK,nyeri rahang bawah,lower jaw pain,4,4,mandibular pain
-ktas-0463,LOW_RISK,cedera jari kaki,toe injury,4,4,Toe injury
-ktas-0464,LOW_RISK,nyeri di kedua kaki,pain in both legs,4,4,both leg pain
-ktas-0465,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion
-ktas-0466,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0467,LOW_RISK,nyeri telinga kanan,right ear pain,4,4,"otalgia, Rt."
-ktas-0468,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest"
-ktas-0469,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,"otalgia, Lt."
-ktas-0470,HIGH_RISK,mual,nausea,2,2,nausea
-ktas-0471,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0472,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury
-ktas-0473,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0474,LOW_RISK,nyeri tangan,hand pain,4,4,"Pain, Hand"
-ktas-0475,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0476,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0477,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0478,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0479,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0480,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0481,LOW_RISK,cedera lengan,arm injury,4,4,Arm Injury
-ktas-0482,LOW_RISK,cedera kaki,foot injury,4,4,Foot Injury
-ktas-0483,MEDIUM_RISK,batuk,cough,3,3,cough
-ktas-0484,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0485,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt."
-ktas-0486,LOW_RISK,nyeri pergelangan kaki,ankle pain,4,4,ankle pain
-ktas-0487,LOW_RISK,jari kaki kemerahan,red toe,4,4,Toe redness
-ktas-0488,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0489,HIGH_RISK,nyeri ulu hati,upper stomach pain,2,2,epigastric pain
-ktas-0490,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,ear pain lt
-ktas-0491,LOW_RISK,sakit gigi,toothache,4,4,toothache
-ktas-0492,MEDIUM_RISK,sakit tenggorokan,sore throat,3,3,Throat Pain
-ktas-0493,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0494,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0495,LOW_RISK,cedera jari tangan,finger injury,4,4,"injury, finger"
-ktas-0496,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-0497,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0498,LOW_RISK,wajah bengkak dan nyeri,painful swollen face,4,4,facial painful swelling
-ktas-0499,HIGH_RISK,pusing,dizziness,2,2,dizziness
-ktas-0500,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest"
-ktas-0501,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,"otalgia, Lt."
-ktas-0502,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0503,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0504,LOW_RISK,nyeri kaki kiri,left leg pain,4,4,left leg pain
-ktas-0505,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,3,diffuse abdominal pain
-ktas-0506,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0507,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0508,LOW_RISK,nyeri kaki kiri,left leg pain,4,4,Left leg pain
-ktas-0509,LOW_RISK,nyeri mata,eye pain,4,4,ocular pain
-ktas-0510,LOW_RISK,nyeri jari kaki,toe pain,4,4,toe pain
-ktas-0511,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0512,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain
-ktas-0513,LOW_RISK,nyeri telapak kaki,foot pain,4,4,"pain, foot"
-ktas-0514,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0515,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ abd. pain
-ktas-0516,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0517,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0518,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,3,"Discomfort, Chest"
-ktas-0519,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0520,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0521,LOW_RISK,mata kiri bengkak,swollen left eye,4,4,left eye swelling
-ktas-0522,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0523,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0524,LOW_RISK,nyeri pergelangan tangan kiri,left wrist pain,4,4,"wrist pain, Lt"
-ktas-0525,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0526,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0527,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound
-ktas-0528,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0529,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0530,MEDIUM_RISK,nyeri perut bagian bawah,lower abdominal pain,3,3,low abdominal pain
-ktas-0531,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. side weakness
-ktas-0532,LOW_RISK,nyeri jari tangan,finger pain,4,4,finger pain
-ktas-0533,MEDIUM_RISK,tekanan darah tinggi,high blood pressure,3,3,hypertension
-ktas-0534,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0535,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,Rt. flank pain
-ktas-0536,MEDIUM_RISK,cedera kepala,head injury,3,3,Head Injury
-ktas-0537,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,right upper abdominal pain
-ktas-0538,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain
-ktas-0539,LOW_RISK,nyeri bahu kiri,left shoulder pain,4,4,"shoulder pain, Lt"
-ktas-0540,LOW_RISK,cedera kaki kanan,right leg injury,4,4,right leg injury
-ktas-0541,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain
-ktas-0542,LOW_RISK,kelainan kulit,skin lesion,4,4,피부병변
-ktas-0543,LOW_RISK,kaki kiri bengkak,swollen left leg,4,4,"leg swelling, Lt."
-ktas-0544,MEDIUM_RISK,nyeri di sekitar pusar,pain around the belly button,3,3,"abdominal pain, periumbilical area"
-ktas-0545,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt."
-ktas-0546,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain
-ktas-0547,LOW_RISK,diare,diarrhea,4,4,diarrhea
-ktas-0548,LOW_RISK,nyeri pinggul kiri,left hip pain,4,4,hip pain Lt.
-ktas-0549,LOW_RISK,nyeri di kedua mata,pain in both eyes,4,4,both ocular pain
-ktas-0550,LOW_RISK,nyeri pergelangan tangan kanan,right wrist pain,4,4,"wrist pain, Rt"
-ktas-0551,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain
-ktas-0552,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0553,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0554,LOW_RISK,sakit kepala,headache,4,4,Head pain
-ktas-0555,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0556,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0557,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0558,LOW_RISK,kaki kiri bengkak,swollen left leg,4,4,"leg swelling, Lt."
-ktas-0559,MEDIUM_RISK,muntah,vomiting,3,3,vomiting
-ktas-0560,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0561,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0562,LOW_RISK,nyeri kaki kanan,right leg pain,4,4,"leg pain, Rt."
-ktas-0563,LOW_RISK,kelainan tulang paha,thigh bone lesion,4,4,Femur Lesion
-ktas-0564,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt."
-ktas-0565,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0566,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0567,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0568,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0569,MEDIUM_RISK,sakit kepala,headache,3,3,HA
-ktas-0570,LOW_RISK,kemasukan benda asing di mata,something in the eye,4,4,Eye Foreign Body
-ktas-0571,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0572,LOW_RISK,cedera tangan,hand injury,4,4,Hand Injury
-ktas-0573,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0574,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0575,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0576,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger lac.
-ktas-0577,HIGH_RISK,dada kiri terasa tidak nyaman,discomfort on the left side of the chest,2,2,chest discomfort left
-ktas-0578,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ pain
-ktas-0579,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,right shoulder pain
-ktas-0580,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0581,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0582,LOW_RISK,kaki bengkak,swollen foot,4,4,foot swelling
-ktas-0583,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0584,LOW_RISK,cedera jari tangan,finger injury,4,4,Finger Injury
-ktas-0585,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0586,LOW_RISK,cedera pergelangan tangan,wrist injury,4,4,Wrist Injury
-ktas-0587,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia
-ktas-0588,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0589,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0590,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0591,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0592,LOW_RISK,ruam kulit,skin rash,4,4,skin rash
-ktas-0593,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0594,MEDIUM_RISK,sakit tenggorokan,sore throat,3,3,sorethroat
-ktas-0595,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abdominal pain (finding)
-ktas-0596,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0597,MEDIUM_RISK,cedera kepala,head injury,3,3,head injury
-ktas-0598,LOW_RISK,siku bengkak dan nyeri,painful swollen elbow,4,4,elbow painful swelling
-ktas-0599,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0600,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0601,MEDIUM_RISK,nyeri dinding dada kanan,pain in the right chest wall,3,3,"pain, chest wall, Rt"
-ktas-0602,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank"
-ktas-0603,LOW_RISK,nyeri pinggul,hip pain,4,4,"Pain, Hip"
-ktas-0604,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,3,diffuse abdominal pain
-ktas-0605,LOW_RISK,siku kiri bengkak dan nyeri,painful swollen left elbow,4,4,elbow painful swelling lt.
-ktas-0606,LOW_RISK,nyeri pergelangan kaki,ankle pain,4,4,ankle pain
-ktas-0607,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain
-ktas-0608,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0609,MEDIUM_RISK,sakit punggung,back pain,3,3,backache
-ktas-0610,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0611,HIGH_RISK,nyeri dada sebelah kanan,right-sided chest pain,2,2,right chest pain
-ktas-0612,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury
-ktas-0613,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0614,LOW_RISK,cedera kaki,foot injury,4,4,Foot Injury
-ktas-0615,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,"injury, ankle"
-ktas-0616,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,"injury, ankle"
-ktas-0617,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0618,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0619,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0620,LOW_RISK,kemasukan benda asing di mata,something in the eye,4,4,FB in eye
-ktas-0621,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain
-ktas-0622,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain
-ktas-0623,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0624,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0625,LOW_RISK,dagu bengkak,swollen chin,4,4,Chin swelling
-ktas-0626,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0627,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0628,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0629,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0630,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain
-ktas-0631,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain
-ktas-0632,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain
-ktas-0633,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0634,MEDIUM_RISK,nyeri di anus,anal pain,3,3,"Pain, Αnus"
-ktas-0635,LOW_RISK,luka bakar di wajah,burn on the face,4,4,"burn, face"
-ktas-0636,LOW_RISK,nyeri sendi pinggul kiri,left hip joint pain,4,4,Lt. hip joint pain
-ktas-0637,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0638,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0639,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain
-ktas-0640,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0641,LOW_RISK,nyeri kaki kiri,left leg pain,5,5,left leg pain
-ktas-0642,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0643,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty
-ktas-0644,MEDIUM_RISK,nyeri otot,muscle pain,3,3,myalgia
-ktas-0645,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0646,MEDIUM_RISK,nyeri dada bagian depan,pain in the front of the chest,3,3,ant. chest pain
-ktas-0647,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury
-ktas-0648,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0649,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0650,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0651,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-0652,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0653,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain
-ktas-0654,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash
-ktas-0655,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0656,LOW_RISK,nyeri sendi rahang,jaw joint pain,4,4,TMJ pain
-ktas-0657,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0658,LOW_RISK,nyeri di kedua bahu,pain in both shoulders,4,4,"shoulder pain, both"
-ktas-0659,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0660,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,"shoulder pain, Rt"
-ktas-0661,MEDIUM_RISK,nyeri dinding dada,chest wall pain,3,3,"pain, chest wall"
-ktas-0662,LOW_RISK,nyeri dinding dada bagian bawah,pain in the lower chest wall,4,4,lower chest wall pain
-ktas-0663,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0664,LOW_RISK,sakit gigi,toothache,4,4,"pain, tooth"
-ktas-0665,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0666,LOW_RISK,luka bakar di tangan,burn on the hand,4,4,"Burn, hand"
-ktas-0667,LOW_RISK,badan pegal-pegal,body aches,4,4,general ache
-ktas-0668,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0669,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0670,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0671,MEDIUM_RISK,gangguan penglihatan,vision problems,3,3,visual disturbance
-ktas-0672,MEDIUM_RISK,nyeri pada kantong buah zakar,scrotal pain,3,3,scrotal pain
-ktas-0673,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain
-ktas-0674,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0675,LOW_RISK,cedera jari tangan,finger injury,4,4,Finger Injury
-ktas-0676,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal"
-ktas-0677,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0678,MEDIUM_RISK,menelan benda asing,swallowed a foreign object,3,3,foreign body ingestion
-ktas-0679,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0680,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ pain
-ktas-0681,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0682,LOW_RISK,cedera pergelangan tangan,wrist injury,4,4,Wrist Injury
-ktas-0683,LOW_RISK,perdarahan dari vagina,vaginal bleeding,4,4,Vaginal Bleeding
-ktas-0684,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank"
-ktas-0685,LOW_RISK,cedera mata kiri,left eye injury,4,4,"ocular injury, Lt."
-ktas-0686,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0687,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain
-ktas-0688,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0689,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0690,LOW_RISK,nyeri lengan,arm pain,4,4,"pain, arm"
-ktas-0691,HIGH_RISK,kedua kaki lemah,weakness in both legs,2,2,lower extremity paraparesis
-ktas-0692,MEDIUM_RISK,terasa ada yang mengganjal,feels like something is stuck,3,3,Foreign Body Sense
-ktas-0693,HIGH_RISK,nyeri punggung atas,upper back pain,2,2,upper back pain
-ktas-0694,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt."
-ktas-0695,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,3,"pain, low back"
-ktas-0696,MEDIUM_RISK,nyeri mata,eye pain,3,3,ocular pain
-ktas-0697,LOW_RISK,tersengat lebah,bee sting,4,4,bee sting
-ktas-0698,LOW_RISK,nyeri panggul kiri,left pelvic pain,4,4,"pelvic pain, Lt"
-ktas-0699,LOW_RISK,nyeri siku kanan,right elbow pain,4,4,right elbow pain
-ktas-0700,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-0701,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0702,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt."
-ktas-0703,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0704,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0705,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria
-ktas-0706,HIGH_RISK,nyeri perut,abdominal pain,1,1,abd pain
-ktas-0707,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0708,MEDIUM_RISK,diare,diarrhea,3,3,D - Diarrhea
-ktas-0709,MEDIUM_RISK,cedera wajah,facial injury,3,3,facial injury
-ktas-0710,MEDIUM_RISK,sakit kepala,headache,3,3,headache
-ktas-0711,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain
-ktas-0712,HIGH_RISK,nyeri ulu hati,upper stomach pain,2,2,epigastric pain
-ktas-0713,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,chest discomfort
-ktas-0714,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,Rt. shoulder pain
-ktas-0715,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain
-ktas-0716,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank"
-ktas-0717,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0718,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0719,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0720,HIGH_RISK,sakit kepala,headache,2,2,headache
-ktas-0721,LOW_RISK,nyeri sendi pinggul,hip joint pain,4,4,Hip joint pain
-ktas-0722,LOW_RISK,nyeri wajah,facial pain,4,4,"pain, facial"
-ktas-0723,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0724,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain
-ktas-0725,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0726,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0727,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-0728,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia
-ktas-0729,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain
-ktas-0730,LOW_RISK,nyeri bokong,buttock pain,4,4,buttock pain
-ktas-0731,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0732,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0733,LOW_RISK,luka robek di pergelangan tangan,cut on the wrist,4,4,wrist laceration
-ktas-0734,LOW_RISK,nyeri di kedua kaki,pain in both legs,4,4,both leg pain
-ktas-0735,LOW_RISK,nyeri di kedua bahu,pain in both shoulders,4,4,both shoulder pain
-ktas-0736,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0737,LOW_RISK,cedera kaki,leg injury,4,4,"Injury, Leg"
-ktas-0738,LOW_RISK,nyeri tulang ekor,tailbone pain,4,4,COCCYGEAL PAIN
-ktas-0739,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0740,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain
-ktas-0741,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain
-ktas-0742,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0743,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain
-ktas-0744,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0745,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,3,LLQ pain
-ktas-0746,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain
-ktas-0747,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,"Flank pain, Rt."
-ktas-0748,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0749,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain
-ktas-0750,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back"
-ktas-0751,LOW_RISK,sakit gigi sebelah kiri,toothache on the left side,4,4,"tooth pain, Lt"
-ktas-0752,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0753,MEDIUM_RISK,nyeri bahu,shoulder pain,3,3,"pain, shoulder"
-ktas-0754,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-0755,MEDIUM_RISK,nyeri jari tangan,finger pain,3,3,finger pain
-ktas-0756,HIGH_RISK,nyeri punggung atas,upper back pain,2,2,upper back pain
-ktas-0757,HIGH_RISK,nyeri perut,abdominal pain,2,2,abdomen pain
-ktas-0758,HIGH_RISK,sakit kepala,headache,2,2,HA
-ktas-0759,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest"
-ktas-0760,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0761,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0762,LOW_RISK,datang untuk penggantian selang makan (PEG),came to have the feeding tube (PEG) changed,4,4,for PEG tube change
-ktas-0763,MEDIUM_RISK,lengan kanan lemah,right arm weakness,3,3,Rt.arm weakness
-ktas-0764,LOW_RISK,badan lemas,general weakness,4,4,general weakness
-ktas-0765,MEDIUM_RISK,gula darah tinggi,high blood sugar,3,3,high BSL
-ktas-0766,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0767,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest"
-ktas-0768,LOW_RISK,gerakan seperti kejang,seizure-like movements,4,4,sezure like motion
-ktas-0769,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0770,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0771,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-0772,MEDIUM_RISK,muntah,vomiting,3,3,vomiting
-ktas-0773,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0774,LOW_RISK,hidung bengkak,swollen nose,4,4,Nasal swelling
-ktas-0775,MEDIUM_RISK,pendengaran hilang mendadak,sudden hearing loss,3,3,Sudden hearing loss
-ktas-0776,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,5,for A/tapping
-ktas-0777,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-0778,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,distended abdomen
-ktas-0779,LOW_RISK,pusing,dizziness,5,5,dizziness
-ktas-0780,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd"
-ktas-0781,MEDIUM_RISK,aktivitas menurun,less active than usual,3,3,decreased activity
-ktas-0782,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,5,for ascites tapping
-ktas-0783,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0784,HIGH_RISK,terus-menerus mengantuk,unusually sleepy,2,2,sleeping tendency
-ktas-0785,HIGH_RISK,BAB berdarah,blood in the stool,2,2,hematochezia
-ktas-0786,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd"
-ktas-0787,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0788,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,3,sezure like motion
-ktas-0789,HIGH_RISK,demam,fever,2,2,fever
-ktas-0790,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,rt. side weakness
-ktas-0791,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure
-ktas-0792,LOW_RISK,tidak bisa buang air kecil,unable to urinate,4,4,"Retention, Bladder"
-ktas-0793,LOW_RISK,pemeriksaan buang air kecil,urination check,4,4,Free voiding
-ktas-0794,LOW_RISK,air kencing sedikit,passing little urine,4,4,소변이 적다
-ktas-0795,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0796,MEDIUM_RISK,hilang ingatan,memory loss,3,3,Amnesia
-ktas-0797,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0798,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0799,LOW_RISK,demam,fever,4,4,fever
-ktas-0800,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0801,LOW_RISK,datang untuk penggantian selang makan (PEG),came to have the feeding tube (PEG) changed,4,4,for PEG tube change
-ktas-0802,LOW_RISK,kecemasan,anxiety,4,4,anxiety
-ktas-0803,HIGH_RISK,demam,fever,2,2,fever
-ktas-0804,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis
-ktas-0805,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-0806,MEDIUM_RISK,nyeri pinggul kanan,right hip pain,3,3,right hip pain
-ktas-0807,MEDIUM_RISK,"demam, menggigil, batuk berdahak","fever, chills, cough and phlegm",3,3,"F/C, C/S"
-ktas-0808,LOW_RISK,datang untuk pemasangan selang lewat hidung (NGT),came to have a nasogastric tube inserted,5,5,for L-tube insertion
-ktas-0809,LOW_RISK,wajah bengkak,swollen face,5,5,"swelling, facial"
-ktas-0810,HIGH_RISK,demam,fever,2,2,fever
-ktas-0811,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0812,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,3,"Discomfort, Chest"
-ktas-0813,HIGH_RISK,gejala gula darah rendah,symptoms of low blood sugar,2,2,hypoglycemic symptom
-ktas-0814,LOW_RISK,mimisan,nosebleed,4,4,epistaxis
-ktas-0815,MEDIUM_RISK,kecemasan,anxiety,3,3,anxiety
-ktas-0816,LOW_RISK,suara berubah,voice changes,5,5,Voice changes
-ktas-0817,MEDIUM_RISK,hasil laboratorium tidak normal,abnormal lab results,3,3,abnormal lab.
-ktas-0818,MEDIUM_RISK,muntah,vomiting,3,3,vomiting
-ktas-0819,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-0820,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0821,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-0822,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0823,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0824,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0825,MEDIUM_RISK,pemeriksaan anemia,anemia check-up,3,3,anemia w/u
-ktas-0826,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness
-ktas-0827,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest"
-ktas-0828,LOW_RISK,luka robek di dahi,cut on the forehead,4,4,forehead laceration
-ktas-0829,MEDIUM_RISK,setelah kejang,after a seizure,3,3,post seizure
-ktas-0830,MEDIUM_RISK,kepala terasa melayang,lightheadedness,3,3,light headness
-ktas-0831,MEDIUM_RISK,sakit kepala,headache,3,3,H-Headache
-ktas-0832,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,altered mentality
-ktas-0833,LOW_RISK,mata terasa tidak nyaman,eye discomfort,4,4,eye discomfort
-ktas-0834,LOW_RISK,datang untuk minta obat minum,came for oral medication,5,5,po medication
-ktas-0835,LOW_RISK,demam,fever,4,4,fever
-ktas-0836,LOW_RISK,kedua tangan mati rasa,numbness in both hands,4,4,both hand numbness
-ktas-0837,LOW_RISK,berperilaku aneh,acting strangely,4,4,이상한 행동을 한다
-ktas-0838,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration
-ktas-0839,MEDIUM_RISK,korban kekerasan seksual,sexual assault,3,3,Sexual Abuse of Adult
-ktas-0840,HIGH_RISK,keracunan obat,drug poisoning,2,2,"DI, drug intoxication"
-ktas-0841,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0842,LOW_RISK,ruam kulit,skin rash,4,4,skin rash
-ktas-0843,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-0844,LOW_RISK,gusi berdarah,bleeding gums,4,4,"bleeding, gingival"
-ktas-0845,LOW_RISK,jantung berdebar-debar,palpitations,4,4,심계항진
-ktas-0846,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-0847,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,"laceration, scalp"
-ktas-0848,LOW_RISK,cedera hidung,nose injury,4,4,nasal injury
-ktas-0849,MEDIUM_RISK,hampir pingsan,nearly fainted,3,3,Near syncope
-ktas-0850,LOW_RISK,datang untuk minta obat minum,came for oral medication,5,5,po medication
-ktas-0851,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0852,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure
-ktas-0853,LOW_RISK,pingsan,fainting,4,4,syncope
-ktas-0854,MEDIUM_RISK,muntah,vomiting,3,3,vomiting
-ktas-0855,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia
-ktas-0856,MEDIUM_RISK,kekerasan seksual,sexual violence,3,3,sexual violence
-ktas-0857,LOW_RISK,luka robek di kelopak mata,cut on the eyelid,4,4,eyelid laceration
-ktas-0858,LOW_RISK,pusing,dizziness,5,5,dizziness
-ktas-0859,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration
-ktas-0860,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0861,LOW_RISK,kekerasan seksual,sexual violence,4,4,sexual violence
-ktas-0862,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-0863,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0864,LOW_RISK,luka robek di dagu,cut on the chin,4,4,"laceration, chin"
-ktas-0865,LOW_RISK,"demam, menggigil, batuk berdahak","fever, chills, cough and phlegm",4,4,"F/C, C/S"
-ktas-0866,LOW_RISK,badan lemas,general weakness,4,4,general weakness
-ktas-0867,LOW_RISK,batuk,cough,5,5,cough
-ktas-0868,LOW_RISK,depresi,depression,4,4,depression
-ktas-0869,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0870,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-0871,HIGH_RISK,demam,fever,2,2,fever
-ktas-0872,MEDIUM_RISK,percobaan bunuh diri,suicide attempt,3,3,Suicidal Attempt
-ktas-0873,LOW_RISK,mabuk dan berbau alkohol,drunk and smelling of alcohol,4,4,"alcohol smelling state, drunken state"
-ktas-0874,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy
-ktas-0875,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration
-ktas-0876,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration
-ktas-0877,LOW_RISK,ruam kulit,skin rash,5,5,skin rash
-ktas-0878,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea
-ktas-0879,LOW_RISK,halusinasi,hallucinations,4,4,hallucination
-ktas-0880,LOW_RISK,bintil-bintil merah di kulit,red bumps on the skin,5,5,erythematous papule
-ktas-0881,LOW_RISK,demam dan menggigil,fever and chills,4,4,fever & chill
-ktas-0882,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0883,MEDIUM_RISK,pikiran ingin bunuh diri,suicidal thoughts,3,3,Suicidal thoughts (finding)
-ktas-0884,LOW_RISK,mimisan dari lubang hidung kanan,nosebleed from the right nostril,4,4,right nasal bleeding
-ktas-0885,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0886,MEDIUM_RISK,setelah kejang,after a seizure,3,3,post seizure
-ktas-0887,LOW_RISK,mimisan,nosebleed,4,4,epistaxis
-ktas-0888,HIGH_RISK,kejang,seizure,1,1,seizure
-ktas-0889,LOW_RISK,mata terasa tidak nyaman,eye discomfort,5,5,eye discomfort
-ktas-0890,LOW_RISK,mual,nausea,4,4,nausea
-ktas-0891,MEDIUM_RISK,waham (keyakinan yang tidak nyata),delusional thoughts,3,3,Delusional Idea
-ktas-0892,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0893,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness
-ktas-0894,LOW_RISK,gegar otak,concussion,4,4,cerebral concussion
-ktas-0895,LOW_RISK,demam,fever,4,4,fever
-ktas-0896,LOW_RISK,demam,fever,4,4,fever
-ktas-0897,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion
-ktas-0898,MEDIUM_RISK,dada bagian depan terasa tidak nyaman,discomfort in the front of the chest,3,3,anterior chest discomfort
-ktas-0899,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-0900,MEDIUM_RISK,kecemasan,anxiety,3,3,anxiety
-ktas-0901,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-0902,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-0903,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding
-ktas-0904,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain
-ktas-0905,MEDIUM_RISK,pusing,dizziness,3,3,어지러움
-ktas-0906,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0907,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-0908,LOW_RISK,luka robek di wajah,cut on the face,4,4,face laceration
-ktas-0909,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding
-ktas-0910,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0911,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0912,HIGH_RISK,keadaan bingung,confused state,2,2,Confusion state
-ktas-0913,HIGH_RISK,perdarahan dari vagina,vaginal bleeding,2,2,Vaginal Bleeding
-ktas-0914,LOW_RISK,kecemasan,anxiety,4,4,anxiety
-ktas-0915,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-0916,LOW_RISK,kecemasan,anxiety,4,4,anxiety
-ktas-0917,MEDIUM_RISK,kekerasan seksual,sexual violence,3,3,sexual violence
-ktas-0918,LOW_RISK,luka gores,scratch wound,5,5,scratch wound
-ktas-0919,MEDIUM_RISK,cedera wajah,facial injury,3,3,facial injury
-ktas-0920,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,scalp lac.
-ktas-0921,LOW_RISK,diare,diarrhea,4,4,diarrhea
-ktas-0922,MEDIUM_RISK,perut kembung dan membesar,"swollen, bloated abdomen",3,3,"distension, abd"
-ktas-0923,MEDIUM_RISK,wajah sebelah kiri lumpuh,paralysis of the left side of the face,3,3,facial palsy left
-ktas-0924,LOW_RISK,benda asing tersangkut di kerongkongan,something stuck in the food pipe,4,4,FB in esophagus
-ktas-0925,LOW_RISK,luka robek di dahi,cut on the forehead,4,4,forehead laceration
-ktas-0926,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left side weakness
-ktas-0927,LOW_RISK,mimisan,nosebleed,4,4,epistaxis
-ktas-0928,LOW_RISK,muntah,vomiting,4,4,구토
-ktas-0929,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy
-ktas-0930,LOW_RISK,nyeri mata kanan,right eye pain,4,4,right ocular pain
-ktas-0931,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-0932,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-0933,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC
-ktas-0934,MEDIUM_RISK,tangan dan kaki kesemutan,tingling in the hands and feet,3,3,손발이 저림
-ktas-0935,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0936,LOW_RISK,kulit terkelupas,skin peeled off,4,4,skin defect
-ktas-0937,LOW_RISK,ruam kulit,skin eruption,4,4,skin eruption
-ktas-0938,MEDIUM_RISK,pingsan,fainting,3,3,syncope
-ktas-0939,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-0940,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0941,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-0942,HIGH_RISK,luka bakar karena bahan kimia,chemical burn,2,2,Chemical Burn
-ktas-0943,LOW_RISK,mabuk dan berbau alkohol,drunk and smelling of alcohol,4,4,"alcohol smelling state, drunken state"
-ktas-0944,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea
-ktas-0945,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash
-ktas-0946,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0947,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-0948,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt. hemiparesis
-ktas-0949,LOW_RISK,nyeri lutut,knee pain,5,5,knee pain
-ktas-0950,MEDIUM_RISK,pikiran ingin bunuh diri,suicidal thoughts,3,3,Suicidal ideation
-ktas-0951,LOW_RISK,cedera wajah,facial injury,4,4,facial injury
-ktas-0952,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0953,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-0954,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-0955,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration
-ktas-0956,HIGH_RISK,percobaan bunuh diri,suicide attempt,2,2,Suicidal Attempt
-ktas-0957,HIGH_RISK,keracunan obat,drug poisoning,2,2,"DI, drug intoxication"
-ktas-0958,MEDIUM_RISK,mual,nausea,3,3,nausea
-ktas-0959,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain
-ktas-0960,LOW_RISK,luka robek di kelopak mata,cut on the eyelid,4,4,eyelid laceration
-ktas-0961,MEDIUM_RISK,ruam biduran,hives,3,3,Urticarial rash
-ktas-0962,MEDIUM_RISK,depresi,depression,3,3,우울증
-ktas-0963,LOW_RISK,kulit terkelupas,skin peeled off,4,4,skin defect
-ktas-0964,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding
-ktas-0965,LOW_RISK,jantung berdebar-debar,palpitations,4,4,chest palpitation
-ktas-0966,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis
-ktas-0967,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-0968,LOW_RISK,minta salinan hasil CT scan,request for a copy of CT scan images,5,5,CT film copy
-ktas-0969,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-0970,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo
-ktas-0971,HIGH_RISK,BAB hitam,black stools,2,2,melena
-ktas-0972,HIGH_RISK,demam,fever,2,2,fever
-ktas-0973,MEDIUM_RISK,perubahan kesadaran,altered mental state,3,3,altered mentality
-ktas-0974,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0975,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-0976,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-0977,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-0978,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-0979,HIGH_RISK,penglihatan tidak normal,abnormal vision,2,2,"Abnormality, Visual Acuity"
-ktas-0980,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea
-ktas-0981,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0982,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0983,MEDIUM_RISK,cedera kepala,head injury,3,3,head injury
-ktas-0984,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0985,MEDIUM_RISK,dada bagian depan terasa tidak nyaman,discomfort in the front of the chest,3,3,anterior chest discomfort
-ktas-0986,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo
-ktas-0987,HIGH_RISK,pusing,dizziness,2,2,dizziness
-ktas-0988,HIGH_RISK,diare,diarrhea,2,2,D - Diarrhea
-ktas-0989,MEDIUM_RISK,batuk,cough,3,3,cough
-ktas-0990,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-0991,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis
-ktas-0992,LOW_RISK,keluhan saat buang air kecil,urinary symptoms,4,4,urinary Sx.-symptom
-ktas-0993,MEDIUM_RISK,pingsan,fainting,3,3,syncope
-ktas-0994,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-0995,LOW_RISK,datang untuk pemeriksaan,came for an examination,5,5,for examination
-ktas-0996,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty
-ktas-0997,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash
-ktas-0998,MEDIUM_RISK,mual,nausea,3,3,nausea
-ktas-0999,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,right side weakness
-ktas-1000,HIGH_RISK,kadar oksigen rendah,low oxygen level,2,2,desaturation
-ktas-1001,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration
-ktas-1002,HIGH_RISK,cedera mata,eye injury,2,2,eye trauma
-ktas-1003,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-1004,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria
-ktas-1005,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-1006,MEDIUM_RISK,diare,diarrhea,3,3,D - Diarrhea
-ktas-1007,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state
-ktas-1008,HIGH_RISK,tenggorokan terasa tidak nyaman,throat discomfort,2,2,"Discomfort, Throat"
-ktas-1009,HIGH_RISK,muntah,vomiting,2,2,vomiting
-ktas-1010,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state
-ktas-1011,LOW_RISK,kelainan kulit di wajah,skin lesion on the face,5,5,facial lesion
-ktas-1012,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,Rt. side motor weakness
-ktas-1013,HIGH_RISK,pusing,dizziness,2,2,dizziness
-ktas-1014,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,right motor weakness
-ktas-1015,LOW_RISK,demam,fever,4,4,"Fever, Unspecified"
-ktas-1016,MEDIUM_RISK,BAB hitam,black stools,3,3,melena
-ktas-1017,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1018,LOW_RISK,jantung berdebar-debar,palpitations,4,4,palpitation
-ktas-1019,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1020,LOW_RISK,gatal-gatal,itching,5,5,itching
-ktas-1021,LOW_RISK,minta salinan rekam medis,request for a copy of medical records,5,5,copy
-ktas-1022,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis
-ktas-1023,MEDIUM_RISK,wajah sebelah kiri lumpuh,paralysis of the left side of the face,3,3,facial palsy left
-ktas-1024,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness
-ktas-1025,LOW_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,4,4,Rt. side motor weakness
-ktas-1026,LOW_RISK,demam,fever,4,4,fever
-ktas-1027,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1028,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1029,HIGH_RISK,masalah gigi,dental problem,2,2,Dental Problem
-ktas-1030,LOW_RISK,ruam kulit,skin rash,5,5,skin rash
-ktas-1031,LOW_RISK,selang drainase empedu tidak berfungsi,bile drainage tube not working,4,4,PTBD malfunction
-ktas-1032,LOW_RISK,selang drainase empedu tidak berfungsi,bile drainage tube not working,4,4,PTBD malfunction
-ktas-1033,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1034,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1035,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1036,MEDIUM_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,3,3,Lt. side weakness
-ktas-1037,MEDIUM_RISK,suasana hati murung,low mood,3,3,mood depression
-ktas-1038,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1039,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,Rt. side motor weakness
-ktas-1040,HIGH_RISK,henti jantung,cardiac arrest,1,1,arrest
-ktas-1041,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1042,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd"
-ktas-1043,LOW_RISK,cegukan,hiccups,5,5,hiccup
-ktas-1044,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,rigth side weakness
-ktas-1045,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1046,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia
-ktas-1047,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion
-ktas-1048,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd"
-ktas-1049,HIGH_RISK,linglung,confusion,2,2,confuse mentality
-ktas-1050,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1051,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-1052,MEDIUM_RISK,batuk,cough,3,3,cough
-ktas-1053,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia
-ktas-1054,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1055,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,loss of consciousness
-ktas-1056,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-1057,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. side weakness
-ktas-1058,MEDIUM_RISK,otot terasa lemah,muscle weakness,3,3,Motor weakness
-ktas-1059,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis
-ktas-1060,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia
-ktas-1061,LOW_RISK,badan lemas,general weakness,4,4,general weakness
-ktas-1062,MEDIUM_RISK,penglihatan ganda di sebelah kiri,double vision on the left,3,3,left diplopia
-ktas-1063,LOW_RISK,demam,fever,4,4,fever
-ktas-1064,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,rotatory vertigo
-ktas-1065,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1066,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1067,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1068,LOW_RISK,muntah,vomiting,4,4,vomiting
-ktas-1069,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash
-ktas-1070,LOW_RISK,akses cuci darah (fistula AV) tidak berfungsi,dialysis fistula not working,4,4,AVF malfunction
-ktas-1071,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-1072,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1073,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1074,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-1075,HIGH_RISK,mengantuk dan kesadaran menurun,drowsy and less alert,2,2,drowsy mentality
-ktas-1076,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure
-ktas-1077,MEDIUM_RISK,otot terasa lemah,muscle weakness,3,3,Motor weakness
-ktas-1078,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia
-ktas-1079,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,altered mental change
-ktas-1080,HIGH_RISK,gula darah rendah,low blood sugar,2,2,hypoglycemic
-ktas-1081,LOW_RISK,ruam di seluruh tubuh,rash all over the body,5,5,"Whole body, skin rash"
-ktas-1082,LOW_RISK,demam,fever,4,4,fever
-ktas-1083,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-1084,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1085,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1086,LOW_RISK,lepas kateter,catheter removal,5,5,Catheter removal
-ktas-1087,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia
-ktas-1088,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1089,HIGH_RISK,badan lemas,general weakness,2,2,general weakness
-ktas-1090,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy
-ktas-1091,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1092,LOW_RISK,sering buang air kecil,frequent urination,4,4,Urinary frequency
-ktas-1093,MEDIUM_RISK,BAB hitam,black stools,3,3,melena
-ktas-1094,MEDIUM_RISK,batuk-batuk,coughing,3,3,C - Coughing
-ktas-1095,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1096,HIGH_RISK,pusing,dizziness,2,2,DZ - Dizziness
-ktas-1097,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,rotatory vertigo
-ktas-1098,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,chest palpitation
-ktas-1099,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1100,MEDIUM_RISK,kencing berdarah,blood in the urine,3,3,hematuria
-ktas-1101,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea
-ktas-1102,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,L side weakness
-ktas-1103,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation
-ktas-1104,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty
-ktas-1105,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1106,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-1107,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,LOC
-ktas-1108,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt. hemiparesis
-ktas-1109,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,rigth side weakness
-ktas-1110,LOW_RISK,selang drainase empedu bocor,bile drainage tube leaking,4,4,PTBD leaukage
-ktas-1111,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1112,HIGH_RISK,gula darah tinggi,high blood sugar,2,2,BST high
-ktas-1113,MEDIUM_RISK,BAB hitam,black stools,3,3,melena
-ktas-1114,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness
-ktas-1115,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis
-ktas-1116,MEDIUM_RISK,mati rasa,numbness,3,3,numbness
-ktas-1117,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1118,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1119,LOW_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,5,5,right motor weakness
-ktas-1120,LOW_RISK,demam,fever,4,4,fever
-ktas-1121,LOW_RISK,rasa gatal,itchy feeling,5,5,itching sensation
-ktas-1122,HIGH_RISK,sulit berbicara (afasia motorik),trouble speaking (motor aphasia),2,2,"Aphasia, Motor"
-ktas-1123,MEDIUM_RISK,mimisan,nosebleed,3,3,nasal bleeding
-ktas-1124,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,3,Seizure Like Activity
-ktas-1125,LOW_RISK,pusing,dizziness,4,4,dizziness
-ktas-1126,LOW_RISK,demam,fever,4,4,fever
-ktas-1127,HIGH_RISK,pusing,dizziness,2,2,dizziness
-ktas-1128,HIGH_RISK,kesadaran bingung,confused mental state,2,2,confused mental status
-ktas-1129,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1130,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1131,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1132,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1133,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-1134,MEDIUM_RISK,sesak napas mendadak,sudden shortness of breath,3,3,acute dyspnea
-ktas-1135,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,altered mentality
-ktas-1136,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1137,LOW_RISK,seluruh perut terasa tidak nyaman,discomfort all over the abdomen,5,5,diffuse abdominal discomfort
-ktas-1138,MEDIUM_RISK,pingsan,fainting,3,3,syncope
-ktas-1139,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,Rt. side motor weakness
-ktas-1140,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,Rt. side motor weakness
-ktas-1141,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria
-ktas-1142,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision
-ktas-1143,MEDIUM_RISK,demam,fever,3,3,fever
-ktas-1144,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state
-ktas-1145,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-1146,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1147,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1148,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1149,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1150,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. motor weakness
-ktas-1151,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1152,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1153,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1154,MEDIUM_RISK,linglung,confusion,3,3,mental confusion
-ktas-1155,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1156,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1157,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1158,LOW_RISK,badan lemas,general weakness,4,4,general weakness
-ktas-1159,LOW_RISK,pilek,common cold,5,5,cold
-ktas-1160,HIGH_RISK,linglung,confusion,2,2,confusion mentality
-ktas-1161,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1162,MEDIUM_RISK,lemah separuh badan kiri,weakness of the left half of the body,3,3,Lt hemiparesis
-ktas-1163,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,Difficulty in voiding
-ktas-1164,LOW_RISK,hasil laboratorium tidak normal,abnormal lab results,5,5,abnormal lab.
-ktas-1165,LOW_RISK,demam,fever,4,4,fever
-ktas-1166,MEDIUM_RISK,detak jantung cepat,fast heartbeat,3,3,tachycardia
-ktas-1167,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,loss of consciousness
-ktas-1168,HIGH_RISK,dahak bercampur darah,blood-streaked phlegm,2,2,blood tinged sputum
-ktas-1169,HIGH_RISK,bicara pelo,slurred speech,2,2,dysarthria
-ktas-1170,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1171,LOW_RISK,demam,fever,4,4,fever
-ktas-1172,HIGH_RISK,sesak napas mendadak,sudden shortness of breath,1,1,acute dyspnea
-ktas-1173,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-1174,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1175,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1176,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-1177,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion
-ktas-1178,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left motor weakness
-ktas-1179,MEDIUM_RISK,lengan mati rasa,arm numbness,3,3,"Numbness, Arm"
-ktas-1180,HIGH_RISK,pingsan,fainting,2,2,syncope
-ktas-1181,HIGH_RISK,gejala gula darah rendah,symptoms of low blood sugar,2,2,hypoglycemic symptom
-ktas-1182,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis
-ktas-1183,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1184,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,Low abd. pain
-ktas-1185,LOW_RISK,mimisan,nosebleed,4,4,nasal bleeding
-ktas-1186,HIGH_RISK,kaki terasa dingin,cold legs,2,2,다리 차가움
-ktas-1187,LOW_RISK,kateter cuci darah tidak berfungsi,dialysis catheter not working,4,4,perm cath. malfunction
-ktas-1188,MEDIUM_RISK,pingsan,fainting,3,3,syncope
-ktas-1189,LOW_RISK,demam,fever,4,4,fever
-ktas-1190,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1191,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1192,MEDIUM_RISK,sesak napas mendadak,sudden shortness of breath,3,3,acute dyspnea
-ktas-1193,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change
-ktas-1194,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1195,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis
-ktas-1196,LOW_RISK,demam,fever,4,4,fever
-ktas-1197,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1198,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1199,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1200,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1201,MEDIUM_RISK,diare cair,watery diarrhea,3,3,watery diarrhea
-ktas-1202,LOW_RISK,luka robek di tangan,cut on the hand,4,4,hand laceration
-ktas-1203,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1204,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion
-ktas-1205,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria
-ktas-1206,HIGH_RISK,BAB hitam,black stools,2,2,melena
-ktas-1207,LOW_RISK,datang untuk minta obat,came for medication,5,5,medication
-ktas-1208,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1209,MEDIUM_RISK,kadar kalium darah tinggi,high potassium level,3,3,Hyperkalemia (disorder)
-ktas-1210,HIGH_RISK,badan lemas,general weakness,2,2,general weakness
-ktas-1211,LOW_RISK,mual,nausea,4,4,nausea
-ktas-1212,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound
-ktas-1213,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain
-ktas-1214,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1215,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1216,LOW_RISK,alergi obat,allergic reaction to a medicine,5,5,Drug Allergy
-ktas-1217,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1218,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-1219,LOW_RISK,datang untuk suntikan infus,came for an IV injection,5,5,For IV injection
-ktas-1220,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1221,LOW_RISK,luka terbuka,open wound,4,4,Open Wound
-ktas-1222,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain
-ktas-1223,LOW_RISK,luka robek di bibir,cut on the lip,5,5,lip laceration
-ktas-1224,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt."
-ktas-1225,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,right lower abdominal pain
-ktas-1226,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain
-ktas-1227,LOW_RISK,perdarahan dari vagina,vaginal bleeding,4,4,Vaginal Bleeding
-ktas-1228,LOW_RISK,nyeri mata kiri,left eye pain,4,4,eye pain left eye
-ktas-1229,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain
-ktas-1230,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1231,LOW_RISK,sakit kepala,headache,4,4,headache
-ktas-1232,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea
-ktas-1233,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1234,LOW_RISK,sesak napas,shortness of breath,4,4,dyspnea
-ktas-1235,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain
-ktas-1236,LOW_RISK,nyeri perut,abdominal pain,4,4,"Pain, Abdomen"
-ktas-1237,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-1238,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abdominal pain (finding)
-ktas-1239,LOW_RISK,perdarahan dari mulut,bleeding from the mouth,4,4,oral bleeding
-ktas-1240,HIGH_RISK,nyeri tengkuk,pain at the back of the neck,2,2,post neck pain
-ktas-1241,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain
-ktas-1242,LOW_RISK,nyeri di kedua mata,pain in both eyes,4,4,"ocular pain, both"
-ktas-1243,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt."
-ktas-1244,LOW_RISK,luka robek di bibir,cut on the lip,4,4,lip laceration
-ktas-1245,LOW_RISK,penglihatan menurun,decreased vision,4,4,decerased visual acuity
-ktas-1246,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain
-ktas-1247,LOW_RISK,benda asing tersangkut di tenggorokan,something stuck in the throat,5,5,Foreign body in throat
-ktas-1248,LOW_RISK,bengkak,swelling,4,4,swelling
-ktas-1249,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding
-ktas-1250,LOW_RISK,demam,fever,4,4,fever
-ktas-1251,MEDIUM_RISK,keputihan,vaginal discharge,3,3,vaginal discharge
-ktas-1252,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1253,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,abdomen distension
-ktas-1254,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1255,HIGH_RISK,perubahan perilaku,change in behaviour,2,2,behavior change
-ktas-1256,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness
-ktas-1257,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness
-ktas-1258,MEDIUM_RISK,hilang ingatan,memory loss,3,3,Amnesia
-ktas-1259,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis
-ktas-1260,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1261,HIGH_RISK,pingsan,fainting,2,2,syncope
-ktas-1262,HIGH_RISK,badan lemas,general weakness,2,2,G/W-General weakness
-ktas-1263,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change
-ktas-1264,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria
-ktas-1265,MEDIUM_RISK,pusing,dizziness,3,3,dizziness
-ktas-1266,MEDIUM_RISK,rasa raba berkurang,reduced sensation,3,3,"Sensory, Decreased"
-ktas-1267,MEDIUM_RISK,sesak napas saat berbaring,shortness of breath when lying down,3,3,orthopnea
+case_id,label,indonesian,english,ktas_expert,ktas_nurse,complaint,split
+ktas-0001,LOW_RISK,nyeri mata kanan,right eye pain,4,2,right ocular pain,dev
+ktas-0002,LOW_RISK,luka bakar di lengan bawah kanan,burn on the right forearm,5,4,right forearm burn,test
+ktas-0003,LOW_RISK,nyeri lengan kiri,left arm pain,5,4,"arm pain, Lt",dev
+ktas-0004,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,4,ascites tapping,test
+ktas-0005,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,4,"distension, abd",dev
+ktas-0006,LOW_RISK,demam,fever,4,3,fever,test
+ktas-0007,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,2,With chest discomfort,dev
+ktas-0008,MEDIUM_RISK,nyeri dada,chest pain,3,2,"pain, chest",test
+ktas-0009,LOW_RISK,nyeri punggung bawah,lower back pain,5,4,LBP - Low back pain,dev
+ktas-0010,LOW_RISK,eksim di kelopak mata,eczema on the eyelid,5,4,"Eczema, Eyelid",dev
+ktas-0011,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,3,acute epigastric pain,test
+ktas-0012,LOW_RISK,nyeri kaki,leg pain,5,4,"pain, leg",test
+ktas-0013,LOW_RISK,nyeri ulu hati,upper stomach pain,4,3,epigastric pain,dev
+ktas-0014,LOW_RISK,nyeri perut,abdominal pain,4,2,abd pain,test
+ktas-0015,LOW_RISK,sakit kepala,headache,4,3,headache,test
+ktas-0016,LOW_RISK,sakit kepala,headache,4,3,headache,test
+ktas-0017,LOW_RISK,diare,diarrhea,4,3,설사,test
+ktas-0018,MEDIUM_RISK,luka terbuka,open wound,3,2,Open Wound,dev
+ktas-0019,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,2,RUQ pain,test
+ktas-0020,LOW_RISK,gusi bengkak,swollen gums,4,3,Gingival swelling,test
+ktas-0021,LOW_RISK,nyeri dagu,chin pain,4,3,chin pain,dev
+ktas-0022,LOW_RISK,cedera jari tangan,finger injury,4,3,Finger Injury,test
+ktas-0023,MEDIUM_RISK,ruam kulit,skin rash,3,2,skin rash,dev
+ktas-0024,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,2,Rt. side motor weakness,test
+ktas-0025,LOW_RISK,nyeri sendi pinggul kiri,left hip joint pain,4,3,Lt. hip joint pain,test
+ktas-0026,LOW_RISK,luka robek di wajah,cut on the face,4,3,face laceration,test
+ktas-0027,MEDIUM_RISK,sakit tenggorokan,sore throat,3,2,throat pain,test
+ktas-0028,HIGH_RISK,nyeri dinding dada kanan,pain in the right chest wall,2,1,chest wall pain right,test
+ktas-0029,LOW_RISK,nyeri lengan,arm pain,4,3,"pain, arm",dev
+ktas-0030,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,2,Seizure Like Activity,test
+ktas-0031,MEDIUM_RISK,setelah kejang,after a seizure,3,2,post seizure,test
+ktas-0032,LOW_RISK,muntah,vomiting,4,3,vomiting,dev
+ktas-0033,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,2,palpitation,test
+ktas-0034,MEDIUM_RISK,pingsan,fainting,3,2,syncope,test
+ktas-0035,LOW_RISK,muntah,vomiting,4,2,구토,dev
+ktas-0036,MEDIUM_RISK,BAB berdarah,blood in the stool,3,2,hematochezia,dev
+ktas-0037,LOW_RISK,cedera jari tangan,finger injury,4,3,"injury, finger",test
+ktas-0038,LOW_RISK,pingsan,fainting,4,2,syncope,test
+ktas-0039,LOW_RISK,luka robek,cut (laceration),4,3,열상,test
+ktas-0040,LOW_RISK,napas terlalu cepat (hiperventilasi),breathing too fast (hyperventilation),4,3,hyperventilation,dev
+ktas-0041,LOW_RISK,gerakan tubuh tidak terkendali,involuntary movements,4,3,involuntary movt.,test
+ktas-0042,LOW_RISK,ruam biduran,hives,5,4,Urticarial rash,dev
+ktas-0043,LOW_RISK,terasa ada yang mengganjal di leher,feels like something is stuck in the neck,5,4,Foreign body sensation in neck,dev
+ktas-0044,LOW_RISK,sakit tenggorokan,sore throat,5,4,throat pain,test
+ktas-0045,LOW_RISK,wajah bengkak,swollen face,5,4,"swelling, facial",test
+ktas-0046,MEDIUM_RISK,setelah kejang,after a seizure,3,2,post seizure,test
+ktas-0047,MEDIUM_RISK,sesak napas,shortness of breath,3,2,dyspnea,dev
+ktas-0048,HIGH_RISK,perubahan kesadaran,altered mental state,2,1,mental change,dev
+ktas-0049,MEDIUM_RISK,demam,fever,3,2,fever,test
+ktas-0050,MEDIUM_RISK,BAB hitam,black stools,3,2,melena,test
+ktas-0051,LOW_RISK,nyeri perut,abdominal pain,4,3,Abdominal pain (finding),test
+ktas-0052,LOW_RISK,nyeri di kedua kaki,pain in both legs,5,4,both leg pain,test
+ktas-0053,LOW_RISK,nyeri kaki kiri,left leg pain,4,3,Left leg pain,dev
+ktas-0054,LOW_RISK,nyeri lutut,knee pain,4,3,knee pain,test
+ktas-0055,HIGH_RISK,sakit kepala,headache,2,1,H-Headache,test
+ktas-0056,MEDIUM_RISK,tertusuk jarum suntik,needle-stick injury,3,5,needle stick injury,test
+ktas-0057,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,3,Left chest pain,dev
+ktas-0058,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,4,palpitation,test
+ktas-0059,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0060,HIGH_RISK,nyeri perut,abdominal pain,2,4,abd pain,test
+ktas-0061,MEDIUM_RISK,demam,fever,3,4,fever,test
+ktas-0062,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea,dev
+ktas-0063,MEDIUM_RISK,muntah,vomiting,3,4,vomiting,dev
+ktas-0064,LOW_RISK,luka robek di bibir,cut on the lip,4,5,lip laceration,test
+ktas-0065,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,3,ant. chest pain,test
+ktas-0066,LOW_RISK,nyeri leher atau tenggorokan,neck or throat pain,4,5,목이 아픔,test
+ktas-0067,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,4,right lower quadrant abdominal pain,test
+ktas-0068,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,3,right hemiparesis,dev
+ktas-0069,LOW_RISK,nyeri kaki kiri,left leg pain,4,5,"leg pain, Lt.",dev
+ktas-0070,LOW_RISK,pergelangan tangan kiri bengkak,swollen left wrist,4,5,left wrist swelling,dev
+ktas-0071,MEDIUM_RISK,diare cair,watery diarrhea,3,4,watery diarrhea,dev
+ktas-0072,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,abd pain,test
+ktas-0073,MEDIUM_RISK,nyeri dada sebelah kanan,right-sided chest pain,3,4,chest pain rt,dev
+ktas-0074,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain,dev
+ktas-0075,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain,dev
+ktas-0076,MEDIUM_RISK,muntah,vomiting,3,5,V - vomiting,dev
+ktas-0077,MEDIUM_RISK,sakit kepala,headache,3,4,HA - Headache,test
+ktas-0078,MEDIUM_RISK,nyeri di kedua mata,pain in both eyes,3,5,both eye pain,dev
+ktas-0079,LOW_RISK,nyeri kaki kiri,left leg pain,4,5,leg pain left,dev
+ktas-0080,LOW_RISK,sakit gigi,toothache,4,5,tooth pain,dev
+ktas-0081,MEDIUM_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,3,4,acute epigastric pain,test
+ktas-0082,MEDIUM_RISK,nyeri perut bagian atas,upper abdominal pain,3,4,upper abdominal pain,test
+ktas-0083,LOW_RISK,pipi bengkak,swollen cheek,4,5,"Edema, Cheek",test
+ktas-0084,MEDIUM_RISK,sakit kepala,headache,3,4,headache,test
+ktas-0085,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain,dev
+ktas-0086,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,4,epigastric pain,dev
+ktas-0087,MEDIUM_RISK,demam,fever,3,4,fever,test
+ktas-0088,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back",dev
+ktas-0089,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"Low Back Pain, Undetermined",dev
+ktas-0090,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back",dev
+ktas-0091,MEDIUM_RISK,kencing berdarah,blood in the urine,3,5,hematuria,dev
+ktas-0092,MEDIUM_RISK,sakit punggung,back pain,3,4,"pain, back",dev
+ktas-0093,HIGH_RISK,nyeri di kedua pergelangan tangan,pain in both wrists,2,4,both wrist pain,test
+ktas-0094,MEDIUM_RISK,nyeri buah zakar,testicle pain,3,5,testis pain,test
+ktas-0095,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,4,right upper abdominal pain,test
+ktas-0096,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,4,Generalized abdominal pain,dev
+ktas-0097,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,4,"pain, low back",dev
+ktas-0098,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,abd pain,test
+ktas-0099,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,"pain, abdominal",test
+ktas-0100,LOW_RISK,nyeri pinggul,hip pain,4,5,"Pain, Hip",dev
+ktas-0101,MEDIUM_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,3,4,acute epigastric pain,test
+ktas-0102,MEDIUM_RISK,nyeri perut,abdominal pain,3,4,Abd. pain,test
+ktas-0103,MEDIUM_RISK,cedera siku,elbow injury,3,4,Elbow Injury,dev
+ktas-0104,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0105,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,Rt. flank pain,test
+ktas-0106,MEDIUM_RISK,sakit kepala,headache,3,4,H-Headache,test
+ktas-0107,MEDIUM_RISK,sakit kepala,headache,3,4,headache,test
+ktas-0108,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,4,LLQ pain,dev
+ktas-0109,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,rt flank pain,test
+ktas-0110,MEDIUM_RISK,sakit kepala bagian belakang,headache at the back of the head,3,4,occipital area headache,test
+ktas-0111,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,4,Lt flank pain,test
+ktas-0112,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,4,RLQ pain,test
+ktas-0113,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,4,Lt flank pain,test
+ktas-0114,MEDIUM_RISK,nyeri di kedua kaki,pain in both legs,3,4,both leg pain,test
+ktas-0115,MEDIUM_RISK,nyeri mata kiri,left eye pain,3,4,"ocular pain, Lt.",test
+ktas-0116,HIGH_RISK,luka terbuka,open wound,2,3,Open Wound,dev
+ktas-0117,MEDIUM_RISK,nyeri kaki kiri,left leg pain,3,4,leg pain left,dev
+ktas-0118,HIGH_RISK,sakit kepala,headache,2,3,headache,test
+ktas-0119,MEDIUM_RISK,cedera lengan,arm injury,3,4,Arm Injury,test
+ktas-0120,HIGH_RISK,sakit kepala,headache,2,3,HA,test
+ktas-0121,MEDIUM_RISK,muntah,vomiting,3,4,vomiting,dev
+ktas-0122,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea,dev
+ktas-0123,HIGH_RISK,tekanan darah rendah,low blood pressure,1,2,"Blood Pressure, Low",dev
+ktas-0124,HIGH_RISK,tekanan darah rendah,low blood pressure,1,2,"Blood Pressure, Low",dev
+ktas-0125,MEDIUM_RISK,pingsan,fainting,3,4,syncope,test
+ktas-0126,HIGH_RISK,badan lemas,general weakness,2,3,general weakness,test
+ktas-0127,MEDIUM_RISK,sesak napas,shortness of breath,3,4,dyspnea,dev
+ktas-0128,MEDIUM_RISK,badan lemas,general weakness,3,4,general weakness,test
+ktas-0129,MEDIUM_RISK,demam,fever,3,4,fever,test
+ktas-0130,HIGH_RISK,demam dan menggigil,fever and chills,2,4,fever & chill,dev
+ktas-0131,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0132,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea,dev
+ktas-0133,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea,dev
+ktas-0134,HIGH_RISK,sesak napas mendadak,sudden shortness of breath,1,2,acute dyspnea,test
+ktas-0135,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea,dev
+ktas-0136,MEDIUM_RISK,badan lemas,general weakness,3,5,general weakness,test
+ktas-0137,MEDIUM_RISK,muntah,vomiting,3,4,vomiting,dev
+ktas-0138,LOW_RISK,badan lemah,weakness,4,5,weakness,dev
+ktas-0139,HIGH_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,2,3,diffuse chest discomfort,test
+ktas-0140,MEDIUM_RISK,pusing,dizziness,3,4,dizziness,test
+ktas-0141,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea,dev
+ktas-0142,MEDIUM_RISK,pusing,dizziness,3,4,dizziness,test
+ktas-0143,LOW_RISK,diare,diarrhea,4,5,D - Diarrhea,test
+ktas-0144,LOW_RISK,badan lemas,general weakness,4,5,general weakness,test
+ktas-0145,MEDIUM_RISK,pusing,dizziness,3,4,dizziness,test
+ktas-0146,MEDIUM_RISK,hemoglobin rendah,low hemoglobin,3,4,low Hb,test
+ktas-0147,HIGH_RISK,percobaan bunuh diri,suicide attempt,2,3,Suicidal Attempt,test
+ktas-0148,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,4,chest palpitation,test
+ktas-0149,MEDIUM_RISK,badan lemas,general weakness,3,5,general weakness,test
+ktas-0150,HIGH_RISK,perdarahan dari akses cuci darah (fistula AV),bleeding from the dialysis fistula,2,4,AVF site bleeding,test
+ktas-0151,HIGH_RISK,perubahan kesadaran,altered mental state,1,2,mental change,dev
+ktas-0152,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea,dev
+ktas-0153,HIGH_RISK,perubahan kesadaran,altered mental state,2,3,mental change,dev
+ktas-0154,HIGH_RISK,perubahan kesadaran,altered mental state,1,2,mental change,dev
+ktas-0155,MEDIUM_RISK,linglung mendadak (delirium),sudden confusion (delirium),3,4,acute delirium,test
+ktas-0156,HIGH_RISK,otot terasa lemah,muscle weakness,1,2,Motor weakness,dev
+ktas-0157,HIGH_RISK,demam,fever,2,4,fever,test
+ktas-0158,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0159,LOW_RISK,lepas kateter,catheter removal,4,5,Catheter removal,dev
+ktas-0160,MEDIUM_RISK,sesak napas,shortness of breath,3,4,dyspnea,dev
+ktas-0161,HIGH_RISK,nyeri di seluruh perut,pain all over the abdomen,2,3,Generalized abdominal pain,dev
+ktas-0162,HIGH_RISK,BAB hitam,black stools,1,2,melena,test
+ktas-0163,HIGH_RISK,muntah darah,vomiting blood,2,3,hematemesis,dev
+ktas-0164,HIGH_RISK,air kencing sangat sedikit,passing very little urine,2,3,oliguria,dev
+ktas-0165,HIGH_RISK,sesak napas,shortness of breath,1,2,dyspnea,dev
+ktas-0166,MEDIUM_RISK,kedua kaki lemah,weakness in both legs,3,4,both leg motor weakness,dev
+ktas-0167,HIGH_RISK,keracunan obat,drug poisoning,2,3,Drug Intoxication,dev
+ktas-0168,HIGH_RISK,hilang ingatan,memory loss,2,4,Amnesia,test
+ktas-0169,MEDIUM_RISK,kesemutan di tangan atau kaki,tingling in the arms or legs,3,4,limb paresthesia,test
+ktas-0170,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,3,right hemiparesis,dev
+ktas-0171,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0172,HIGH_RISK,demam,fever,2,3,fever,test
+ktas-0173,LOW_RISK,akses cuci darah (fistula AV) tidak berfungsi,dialysis fistula not working,4,5,AVF malfunction,test
+ktas-0174,MEDIUM_RISK,nyeri tengkuk,pain at the back of the neck,3,4,post neck pain,test
+ktas-0175,MEDIUM_RISK,biduran di seluruh tubuh,hives all over the body,3,5,generalized urticaria,dev
+ktas-0176,MEDIUM_RISK,sakit kepala,headache,3,4,headache,test
+ktas-0177,LOW_RISK,wajah sebelah kiri mati rasa,numbness on the left side of the face,4,5,left facial numbness,test
+ktas-0178,MEDIUM_RISK,nyeri perut bagian atas,upper abdominal pain,3,4,upper abdominal pain,test
+ktas-0179,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,4,Rt. flank pain,test
+ktas-0180,LOW_RISK,nyeri lengan kanan,right arm pain,4,5,"arm pain, Rt",test
+ktas-0181,HIGH_RISK,ereksi berkepanjangan,prolonged erection,2,5,"erection, penile",test
+ktas-0182,HIGH_RISK,BAB hitam,black stools,2,3,melena,test
+ktas-0183,MEDIUM_RISK,bicara pelo,slurred speech,3,4,dysarthria,dev
+ktas-0184,MEDIUM_RISK,ketuban pecah sebelum waktunya saat hamil,waters broke early in pregnancy,3,4,PPROM,test
+ktas-0185,HIGH_RISK,sesak napas,shortness of breath,2,3,dyspnea,dev
+ktas-0186,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,4,Facial Palsy,dev
+ktas-0187,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash,dev
+ktas-0188,LOW_RISK,kemasukan benda asing di mata,something in the eye,5,5,FB in eye,dev
+ktas-0189,LOW_RISK,perut terasa tidak nyaman,stomach discomfort,4,4,abdomen discomfort,test
+ktas-0190,LOW_RISK,rahang terasa seperti lepas,feels like the jaw is dislocated,5,5,턱이 빠진것 같다,test
+ktas-0191,HIGH_RISK,nyeri dada,chest pain,2,2,흉통,test
+ktas-0192,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0193,LOW_RISK,tangan kesemutan,tingling in the hand,5,5,hand tingling sense,dev
+ktas-0194,LOW_RISK,rahang terlepas (dislokasi),dislocated jaw,4,4,Dislocation of Jaw,test
+ktas-0195,LOW_RISK,terasa ada yang mengganjal di tenggorokan,feels like something is stuck in the throat,4,4,Foreign body sensation in throat,test
+ktas-0196,HIGH_RISK,nyeri dada sebelah kanan,right-sided chest pain,2,2,Rt. Chest pain,dev
+ktas-0197,LOW_RISK,nyeri dinding dada kiri,pain in the left chest wall,5,5,chest wall pain left,test
+ktas-0198,LOW_RISK,trauma kepala,head trauma,4,4,head trauma,test
+ktas-0199,LOW_RISK,sakit kepala,headache,4,4,HA,test
+ktas-0200,LOW_RISK,demam dan menggigil,fever and chills,4,4,F/C-fever/chills,dev
+ktas-0201,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision,dev
+ktas-0202,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,scalp lac.,dev
+ktas-0203,MEDIUM_RISK,mati rasa di sisi kanan tubuh,numbness on the right side of the body,3,3,Rt side numbness,test
+ktas-0204,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0205,HIGH_RISK,perdarahan dari vagina,vaginal bleeding,2,2,vaginal bleeding,dev
+ktas-0206,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0207,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,"Flank pain, Rt.",test
+ktas-0208,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,low abdominal pain,dev
+ktas-0209,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0210,LOW_RISK,cedera pergelangan kaki,ankle injury,5,5,Ankle Injury,test
+ktas-0211,LOW_RISK,nyeri di sekitar pusar,pain around the belly button,4,4,"pain, periumbilical",dev
+ktas-0212,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt",test
+ktas-0213,LOW_RISK,cedera lengan,arm injury,5,5,Arm Injury,test
+ktas-0214,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0215,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest",dev
+ktas-0216,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-0217,LOW_RISK,nyeri pinggang,flank pain,4,4,"pain, flank",test
+ktas-0218,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash,dev
+ktas-0219,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0220,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0221,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back",dev
+ktas-0222,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0223,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain,dev
+ktas-0224,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0225,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),4,4,for A/tapping,test
+ktas-0226,LOW_RISK,dada terasa tidak nyaman,chest discomfort,4,4,"Discomfort, Chest",dev
+ktas-0227,LOW_RISK,nyeri ulu hati,pain in the pit of the stomach,4,4,명치 아픔,dev
+ktas-0228,LOW_RISK,sembelit,constipation,4,4,변비가 있다,test
+ktas-0229,LOW_RISK,sakit kepala,headache,4,4,HA,test
+ktas-0230,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0231,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,4,acute epigastric pain,test
+ktas-0232,LOW_RISK,sakit tenggorokan,sore throat,4,4,throat pain,test
+ktas-0233,LOW_RISK,sakit kepala,headache,4,4,H-Headache,test
+ktas-0234,LOW_RISK,nyeri mata,eye pain,4,4,ocular pain,dev
+ktas-0235,LOW_RISK,paru-paru kolaps (pneumotoraks),collapsed lung (pneumothorax),4,4,PTx - Pneumothorax,test
+ktas-0236,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0237,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0238,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,lower abdominal pain,dev
+ktas-0239,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0240,LOW_RISK,lutut kiri bengkak,swollen left knee,4,4,left knee swelling,dev
+ktas-0241,LOW_RISK,sakit tenggorokan,sore throat,4,4,sorethroat,test
+ktas-0242,LOW_RISK,luka robek di dagu,cut on the chin,4,4,"laceration, chin",test
+ktas-0243,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0244,LOW_RISK,nyeri ulu hati mendadak,sudden pain in the upper stomach,4,4,acute epigastric pain,test
+ktas-0245,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-0246,LOW_RISK,luka bakar di lengan,burn on the arm,4,4,"Burn, arm",test
+ktas-0247,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0248,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0249,LOW_RISK,nyeri saat buang air kecil,pain when urinating,5,5,dysuria,dev
+ktas-0250,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0251,LOW_RISK,gusi berdarah,bleeding gums,4,4,Gingival bleeding,dev
+ktas-0252,LOW_RISK,perdarahan dari anus,bleeding from the anus,4,4,anal bleeding,test
+ktas-0253,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest",test
+ktas-0254,LOW_RISK,leher bengkak,swollen neck,4,4,"swelling, neck",dev
+ktas-0255,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0256,LOW_RISK,benda asing tersangkut di tenggorokan,something stuck in the throat,4,4,FB in pharynx,test
+ktas-0257,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0258,LOW_RISK,cedera jari tangan,finger injury,4,4,"injury, finger",test
+ktas-0259,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0260,HIGH_RISK,dada kiri terasa tidak nyaman,discomfort on the left side of the chest,2,2,chest discomfort left,test
+ktas-0261,LOW_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,4,4,LLQ pain,dev
+ktas-0262,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0263,LOW_RISK,cedera lutut,knee injury,5,5,Knee Injury,test
+ktas-0264,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain,dev
+ktas-0265,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0266,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0267,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0268,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration,dev
+ktas-0269,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0270,LOW_RISK,nyeri telapak kaki,foot pain,4,4,"pain, foot",test
+ktas-0271,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision,dev
+ktas-0272,LOW_RISK,nyeri dada,chest pain,4,4,"pain, chest",test
+ktas-0273,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0274,MEDIUM_RISK,flek darah dari vagina,light vaginal spotting,3,3,vaginal spotting,test
+ktas-0275,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0276,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0277,LOW_RISK,kecemasan,anxiety,4,4,anxiety,dev
+ktas-0278,LOW_RISK,perut terasa tidak nyaman,stomach discomfort,4,4,속이 거북함,test
+ktas-0279,LOW_RISK,nyeri otot,muscle pain,5,5,myalgia,test
+ktas-0280,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0281,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0282,MEDIUM_RISK,lemah pada satu anggota gerak kanan,weakness in one right limb,3,3,right monoparesis,test
+ktas-0283,LOW_RISK,sakit tenggorokan,sore throat,4,4,throat pain,test
+ktas-0284,LOW_RISK,nyeri di sekitar pusar,pain around the belly button,4,4,"pain, periumbilical",dev
+ktas-0285,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back",dev
+ktas-0286,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain,test
+ktas-0287,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ abd. pain,test
+ktas-0288,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain,test
+ktas-0289,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,With chest discomfort,dev
+ktas-0290,LOW_RISK,nyeri mata kanan,right eye pain,5,5,"ocular pain, Rt.",dev
+ktas-0291,LOW_RISK,luka robek di kelopak mata kiri,cut on the left eyelid,4,4,left eyelid laceration,dev
+ktas-0292,HIGH_RISK,nyeri dada,chest pain,2,2,Chest pain NOS (finding),test
+ktas-0293,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt.",test
+ktas-0294,LOW_RISK,sakit tenggorokan,sore throat,4,4,sorethroat,test
+ktas-0295,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0296,LOW_RISK,nyeri di pertengahan siklus haid,pain in the middle of the menstrual cycle,4,4,Midmenstrual pain,test
+ktas-0297,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0298,LOW_RISK,nyeri di seluruh perut,pain all over the abdomen,4,4,diffuse abdominal pain,dev
+ktas-0299,LOW_RISK,cedera mata,eye injury,4,4,Eye Injury,test
+ktas-0300,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0301,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness,dev
+ktas-0302,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain,test
+ktas-0303,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0304,MEDIUM_RISK,batuk,cough,3,3,cough,dev
+ktas-0305,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0306,LOW_RISK,luka di kulit yang terasa nyeri,painful skin lesion,4,4,painful skin lesion,dev
+ktas-0307,MEDIUM_RISK,nyeri dada bagian depan,pain in the front of the chest,3,3,ant. chest pain,test
+ktas-0308,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain,test
+ktas-0309,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain,test
+ktas-0310,LOW_RISK,sakit kepala,headache,4,4,H-Headache,test
+ktas-0311,LOW_RISK,nyeri kaki,leg pain,5,5,"Leg pain, NOS",test
+ktas-0312,LOW_RISK,nyeri kaki,leg pain,5,5,leg pain,test
+ktas-0313,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ pain,test
+ktas-0314,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0315,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0316,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0317,MEDIUM_RISK,lutut berdarah,bleeding from the knee,3,3,"bleeding, knee",dev
+ktas-0318,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0319,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain,test
+ktas-0320,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain,test
+ktas-0321,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0322,LOW_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,4,4,LLQ pain,dev
+ktas-0323,LOW_RISK,sakit kepala,headache,4,4,HA,test
+ktas-0324,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0325,LOW_RISK,nyeri pergelangan kaki,ankle pain,5,5,"Pain, Ankle",test
+ktas-0326,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain,test
+ktas-0327,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0328,HIGH_RISK,jantung berdebar-debar,palpitations,2,2,chest palpitation,test
+ktas-0329,LOW_RISK,nyeri leher,neck pain,4,4,"pain, neck",dev
+ktas-0330,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt.",dev
+ktas-0331,LOW_RISK,terasa ada yang mengganjal,feels like something is stuck,4,4,Foreign Body Sense,dev
+ktas-0332,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0333,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound,dev
+ktas-0334,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0335,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-0336,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0337,LOW_RISK,sakit kepala,headache,4,4,HA - Headache,test
+ktas-0338,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0339,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo,test
+ktas-0340,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,rt flank pain,test
+ktas-0341,LOW_RISK,nyeri leher sebelah kanan,pain on the right side of the neck,4,4,rt. side neck pain,test
+ktas-0342,LOW_RISK,sakit kepala,headache,4,4,H-Headache,test
+ktas-0343,LOW_RISK,nyeri di seluruh perut,pain all over the abdomen,4,4,diffuse abdominal pain,dev
+ktas-0344,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0345,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0346,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain,test
+ktas-0347,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0348,LOW_RISK,nyeri lengan,arm pain,5,5,arm pain,dev
+ktas-0349,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration wound,test
+ktas-0350,LOW_RISK,trauma kepala,head trauma,4,4,head trauma,test
+ktas-0351,LOW_RISK,nyeri lutut,knee pain,5,5,pain on Knee,test
+ktas-0352,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0353,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0354,LOW_RISK,ulu hati terasa tidak nyaman,upper stomach discomfort,4,4,Epigastric discomfort(+),dev
+ktas-0355,LOW_RISK,nyeri di kedua kaki,pain in both legs,5,5,both leg pain,test
+ktas-0356,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0357,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",4,4,abd. Distension,dev
+ktas-0358,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0359,LOW_RISK,datang untuk minta obat,came for medication,5,5,for medication,test
+ktas-0360,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt.",dev
+ktas-0361,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain,test
+ktas-0362,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0363,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0364,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt hemiparesis,test
+ktas-0365,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0366,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0367,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt",test
+ktas-0368,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0369,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0370,LOW_RISK,nyeri pinggang,flank pain,4,4,"pain, flank",test
+ktas-0371,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,3,LLQ pain,dev
+ktas-0372,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0373,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain,test
+ktas-0374,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0375,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0376,LOW_RISK,nyeri mata kiri,left eye pain,4,4,left eye pain,test
+ktas-0377,MEDIUM_RISK,lemah separuh badan kanan,weakness of the right half of the body,3,3,Rt hemiparesis,dev
+ktas-0378,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain,test
+ktas-0379,LOW_RISK,kelainan kulit,skin lesion,5,5,피부병변,dev
+ktas-0380,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0381,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0382,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,"abdominal pain, Rt",test
+ktas-0383,LOW_RISK,trauma kepala,head trauma,4,4,head trauma,test
+ktas-0384,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0385,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0386,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0387,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0388,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,VOIDING PAIN,dev
+ktas-0389,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,상복부,test
+ktas-0390,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness,dev
+ktas-0391,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0392,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ pain,test
+ktas-0393,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,LOC,dev
+ktas-0394,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0395,LOW_RISK,nyeri mata,eye pain,4,4,"Pain, Eye",dev
+ktas-0396,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0397,MEDIUM_RISK,paha kiri bengkak,swollen left thigh,3,3,left thigh swelling,dev
+ktas-0398,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0399,LOW_RISK,diare,diarrhea,4,4,diarrhea,test
+ktas-0400,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0401,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,소변이 잘 안나옴,test
+ktas-0402,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0403,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0404,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0405,HIGH_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,2,2,diffuse chest discomfort,test
+ktas-0406,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0407,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-0408,HIGH_RISK,badan lemas,general weakness,2,2,general weakness,test
+ktas-0409,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0410,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0411,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,Lower Back Pain,dev
+ktas-0412,LOW_RISK,sakit punggung,back pain,4,4,backache,dev
+ktas-0413,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0414,LOW_RISK,nyeri lengan bawah kiri,left forearm pain,5,5,left forearm pain,dev
+ktas-0415,LOW_RISK,nyeri tengkuk,pain at the back of the neck,4,4,post neck pain,test
+ktas-0416,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0417,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0418,LOW_RISK,infeksi kulit (selulitis) di kedua kaki,skin infection (cellulitis) on both legs,4,4,both leg cellulitis,dev
+ktas-0419,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,RLQ abdominal pain,test
+ktas-0420,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left side motor weakness,dev
+ktas-0421,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0422,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0423,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0424,LOW_RISK,nyeri pinggang kiri,left flank pain,4,4,Lt flank pain,test
+ktas-0425,LOW_RISK,perut bagian bawah terasa tidak nyaman,lower abdominal discomfort,4,4,Low abd discomfort,dev
+ktas-0426,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0427,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain,test
+ktas-0428,LOW_RISK,tercium bau alkohol,smells of alcohol,4,4,alcohol smell,test
+ktas-0429,MEDIUM_RISK,seluruh dada terasa tidak nyaman,discomfort all over the chest,3,3,diffuse chest discomfort,test
+ktas-0430,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0431,LOW_RISK,nyeri perut kanan atas,pain in the upper right abdomen,4,4,RUQ pain,test
+ktas-0432,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0433,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0434,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0435,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0436,LOW_RISK,nyeri perut,abdominal pain,4,4,abdomen pain,test
+ktas-0437,LOW_RISK,tidak bisa buang air kecil,unable to urinate,4,4,Voiding Failure,dev
+ktas-0438,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0439,MEDIUM_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,3,3,left motor weakness,dev
+ktas-0440,MEDIUM_RISK,kedua kelopak mata bengkak,swelling of both eyelids,3,3,both eyelid swelling,test
+ktas-0441,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0442,LOW_RISK,nyeri perut,abdominal pain,4,4,Abd. pain,test
+ktas-0443,MEDIUM_RISK,batuk,cough,3,3,cough,dev
+ktas-0444,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0445,HIGH_RISK,lemah separuh badan kanan,weakness of the right half of the body,2,2,Rt hemiparesis,dev
+ktas-0446,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0447,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0448,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0449,LOW_RISK,nyeri perut kiri atas,pain in the upper left abdomen,4,4,"abdominal pain, LUQ",dev
+ktas-0450,MEDIUM_RISK,perut kembung dan membesar,"swollen, bloated abdomen",3,3,distended abdomen,dev
+ktas-0451,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),4,4,ascites tapping,test
+ktas-0452,LOW_RISK,nyeri dada,chest pain,4,4,"pain, chest",test
+ktas-0453,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"discomfort, chest",dev
+ktas-0454,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0455,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-0456,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0457,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury,test
+ktas-0458,LOW_RISK,luka robek di lengan bawah kanan,cut on the right forearm,4,4,right forearm laceration,test
+ktas-0459,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury,test
+ktas-0460,LOW_RISK,sakit kepala,headache,4,4,H-Headache,test
+ktas-0461,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0462,LOW_RISK,nyeri rahang bawah,lower jaw pain,4,4,mandibular pain,test
+ktas-0463,LOW_RISK,cedera jari kaki,toe injury,4,4,Toe injury,test
+ktas-0464,LOW_RISK,nyeri di kedua kaki,pain in both legs,4,4,both leg pain,test
+ktas-0465,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion,test
+ktas-0466,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0467,LOW_RISK,nyeri telinga kanan,right ear pain,4,4,"otalgia, Rt.",test
+ktas-0468,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest",test
+ktas-0469,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,"otalgia, Lt.",test
+ktas-0470,HIGH_RISK,mual,nausea,2,2,nausea,dev
+ktas-0471,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0472,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury,test
+ktas-0473,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0474,LOW_RISK,nyeri tangan,hand pain,4,4,"Pain, Hand",test
+ktas-0475,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0476,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0477,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0478,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0479,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0480,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0481,LOW_RISK,cedera lengan,arm injury,4,4,Arm Injury,test
+ktas-0482,LOW_RISK,cedera kaki,foot injury,4,4,Foot Injury,dev
+ktas-0483,MEDIUM_RISK,batuk,cough,3,3,cough,dev
+ktas-0484,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0485,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt.",dev
+ktas-0486,LOW_RISK,nyeri pergelangan kaki,ankle pain,4,4,ankle pain,test
+ktas-0487,LOW_RISK,jari kaki kemerahan,red toe,4,4,Toe redness,dev
+ktas-0488,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0489,HIGH_RISK,nyeri ulu hati,upper stomach pain,2,2,epigastric pain,dev
+ktas-0490,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,ear pain lt,test
+ktas-0491,LOW_RISK,sakit gigi,toothache,4,4,toothache,dev
+ktas-0492,MEDIUM_RISK,sakit tenggorokan,sore throat,3,3,Throat Pain,test
+ktas-0493,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0494,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0495,LOW_RISK,cedera jari tangan,finger injury,4,4,"injury, finger",test
+ktas-0496,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-0497,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0498,LOW_RISK,wajah bengkak dan nyeri,painful swollen face,4,4,facial painful swelling,dev
+ktas-0499,HIGH_RISK,pusing,dizziness,2,2,dizziness,test
+ktas-0500,MEDIUM_RISK,nyeri dada,chest pain,3,3,"pain, chest",test
+ktas-0501,LOW_RISK,nyeri telinga kiri,left ear pain,4,4,"otalgia, Lt.",test
+ktas-0502,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0503,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0504,LOW_RISK,nyeri kaki kiri,left leg pain,4,4,left leg pain,dev
+ktas-0505,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,3,diffuse abdominal pain,dev
+ktas-0506,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0507,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0508,LOW_RISK,nyeri kaki kiri,left leg pain,4,4,Left leg pain,dev
+ktas-0509,LOW_RISK,nyeri mata,eye pain,4,4,ocular pain,dev
+ktas-0510,LOW_RISK,nyeri jari kaki,toe pain,4,4,toe pain,test
+ktas-0511,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0512,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain,test
+ktas-0513,LOW_RISK,nyeri telapak kaki,foot pain,4,4,"pain, foot",test
+ktas-0514,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0515,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ abd. pain,test
+ktas-0516,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0517,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0518,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,3,"Discomfort, Chest",dev
+ktas-0519,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0520,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0521,LOW_RISK,mata kiri bengkak,swollen left eye,4,4,left eye swelling,test
+ktas-0522,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0523,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0524,LOW_RISK,nyeri pergelangan tangan kiri,left wrist pain,4,4,"wrist pain, Lt",test
+ktas-0525,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0526,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0527,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound,dev
+ktas-0528,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0529,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0530,MEDIUM_RISK,nyeri perut bagian bawah,lower abdominal pain,3,3,low abdominal pain,dev
+ktas-0531,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. side weakness,dev
+ktas-0532,LOW_RISK,nyeri jari tangan,finger pain,4,4,finger pain,dev
+ktas-0533,MEDIUM_RISK,tekanan darah tinggi,high blood pressure,3,3,hypertension,dev
+ktas-0534,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0535,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,Rt. flank pain,test
+ktas-0536,MEDIUM_RISK,cedera kepala,head injury,3,3,Head Injury,dev
+ktas-0537,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,right upper abdominal pain,test
+ktas-0538,LOW_RISK,nyeri perut sebelah kanan,pain on the right side of the abdomen,4,4,Rt abd pain,test
+ktas-0539,LOW_RISK,nyeri bahu kiri,left shoulder pain,4,4,"shoulder pain, Lt",test
+ktas-0540,LOW_RISK,cedera kaki kanan,right leg injury,4,4,right leg injury,test
+ktas-0541,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain,test
+ktas-0542,LOW_RISK,kelainan kulit,skin lesion,4,4,피부병변,dev
+ktas-0543,LOW_RISK,kaki kiri bengkak,swollen left leg,4,4,"leg swelling, Lt.",test
+ktas-0544,MEDIUM_RISK,nyeri di sekitar pusar,pain around the belly button,3,3,"abdominal pain, periumbilical area",dev
+ktas-0545,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt.",test
+ktas-0546,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain,test
+ktas-0547,LOW_RISK,diare,diarrhea,4,4,diarrhea,test
+ktas-0548,LOW_RISK,nyeri pinggul kiri,left hip pain,4,4,hip pain Lt.,test
+ktas-0549,LOW_RISK,nyeri di kedua mata,pain in both eyes,4,4,both ocular pain,dev
+ktas-0550,LOW_RISK,nyeri pergelangan tangan kanan,right wrist pain,4,4,"wrist pain, Rt",test
+ktas-0551,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abd. pain,test
+ktas-0552,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0553,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0554,LOW_RISK,sakit kepala,headache,4,4,Head pain,test
+ktas-0555,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0556,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0557,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0558,LOW_RISK,kaki kiri bengkak,swollen left leg,4,4,"leg swelling, Lt.",test
+ktas-0559,MEDIUM_RISK,muntah,vomiting,3,3,vomiting,dev
+ktas-0560,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0561,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0562,LOW_RISK,nyeri kaki kanan,right leg pain,4,4,"leg pain, Rt.",test
+ktas-0563,LOW_RISK,kelainan tulang paha,thigh bone lesion,4,4,Femur Lesion,dev
+ktas-0564,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt.",test
+ktas-0565,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0566,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0567,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0568,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0569,MEDIUM_RISK,sakit kepala,headache,3,3,HA,test
+ktas-0570,LOW_RISK,kemasukan benda asing di mata,something in the eye,4,4,Eye Foreign Body,dev
+ktas-0571,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0572,LOW_RISK,cedera tangan,hand injury,4,4,Hand Injury,dev
+ktas-0573,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0574,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0575,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0576,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger lac.,test
+ktas-0577,HIGH_RISK,dada kiri terasa tidak nyaman,discomfort on the left side of the chest,2,2,chest discomfort left,test
+ktas-0578,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ pain,test
+ktas-0579,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,right shoulder pain,dev
+ktas-0580,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0581,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0582,LOW_RISK,kaki bengkak,swollen foot,4,4,foot swelling,test
+ktas-0583,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0584,LOW_RISK,cedera jari tangan,finger injury,4,4,Finger Injury,test
+ktas-0585,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0586,LOW_RISK,cedera pergelangan tangan,wrist injury,4,4,Wrist Injury,dev
+ktas-0587,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia,test
+ktas-0588,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0589,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0590,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0591,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0592,LOW_RISK,ruam kulit,skin rash,4,4,skin rash,dev
+ktas-0593,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0594,MEDIUM_RISK,sakit tenggorokan,sore throat,3,3,sorethroat,test
+ktas-0595,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abdominal pain (finding),test
+ktas-0596,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0597,MEDIUM_RISK,cedera kepala,head injury,3,3,head injury,dev
+ktas-0598,LOW_RISK,siku bengkak dan nyeri,painful swollen elbow,4,4,elbow painful swelling,test
+ktas-0599,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0600,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0601,MEDIUM_RISK,nyeri dinding dada kanan,pain in the right chest wall,3,3,"pain, chest wall, Rt",test
+ktas-0602,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank",test
+ktas-0603,LOW_RISK,nyeri pinggul,hip pain,4,4,"Pain, Hip",dev
+ktas-0604,MEDIUM_RISK,nyeri di seluruh perut,pain all over the abdomen,3,3,diffuse abdominal pain,dev
+ktas-0605,LOW_RISK,siku kiri bengkak dan nyeri,painful swollen left elbow,4,4,elbow painful swelling lt.,test
+ktas-0606,LOW_RISK,nyeri pergelangan kaki,ankle pain,4,4,ankle pain,test
+ktas-0607,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,LBP - Low back pain,dev
+ktas-0608,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0609,MEDIUM_RISK,sakit punggung,back pain,3,3,backache,dev
+ktas-0610,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0611,HIGH_RISK,nyeri dada sebelah kanan,right-sided chest pain,2,2,right chest pain,dev
+ktas-0612,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury,test
+ktas-0613,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0614,LOW_RISK,cedera kaki,foot injury,4,4,Foot Injury,dev
+ktas-0615,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,"injury, ankle",test
+ktas-0616,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,"injury, ankle",test
+ktas-0617,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0618,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0619,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0620,LOW_RISK,kemasukan benda asing di mata,something in the eye,4,4,FB in eye,dev
+ktas-0621,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain,test
+ktas-0622,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain,test
+ktas-0623,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0624,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0625,LOW_RISK,dagu bengkak,swollen chin,4,4,Chin swelling,dev
+ktas-0626,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0627,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0628,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0629,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0630,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abdomen pain,test
+ktas-0631,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain,test
+ktas-0632,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain,test
+ktas-0633,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0634,MEDIUM_RISK,nyeri di anus,anal pain,3,3,"Pain, Αnus",dev
+ktas-0635,LOW_RISK,luka bakar di wajah,burn on the face,4,4,"burn, face",dev
+ktas-0636,LOW_RISK,nyeri sendi pinggul kiri,left hip joint pain,4,4,Lt. hip joint pain,test
+ktas-0637,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0638,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0639,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain,test
+ktas-0640,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0641,LOW_RISK,nyeri kaki kiri,left leg pain,5,5,left leg pain,dev
+ktas-0642,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0643,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty,test
+ktas-0644,MEDIUM_RISK,nyeri otot,muscle pain,3,3,myalgia,test
+ktas-0645,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0646,MEDIUM_RISK,nyeri dada bagian depan,pain in the front of the chest,3,3,ant. chest pain,test
+ktas-0647,LOW_RISK,cedera pergelangan kaki,ankle injury,4,4,Ankle Injury,test
+ktas-0648,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0649,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0650,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0651,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-0652,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0653,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain,test
+ktas-0654,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash,dev
+ktas-0655,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0656,LOW_RISK,nyeri sendi rahang,jaw joint pain,4,4,TMJ pain,dev
+ktas-0657,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0658,LOW_RISK,nyeri di kedua bahu,pain in both shoulders,4,4,"shoulder pain, both",dev
+ktas-0659,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0660,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,"shoulder pain, Rt",dev
+ktas-0661,MEDIUM_RISK,nyeri dinding dada,chest wall pain,3,3,"pain, chest wall",test
+ktas-0662,LOW_RISK,nyeri dinding dada bagian bawah,pain in the lower chest wall,4,4,lower chest wall pain,test
+ktas-0663,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0664,LOW_RISK,sakit gigi,toothache,4,4,"pain, tooth",dev
+ktas-0665,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0666,LOW_RISK,luka bakar di tangan,burn on the hand,4,4,"Burn, hand",test
+ktas-0667,LOW_RISK,badan pegal-pegal,body aches,4,4,general ache,dev
+ktas-0668,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0669,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0670,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0671,MEDIUM_RISK,gangguan penglihatan,vision problems,3,3,visual disturbance,test
+ktas-0672,MEDIUM_RISK,nyeri pada kantong buah zakar,scrotal pain,3,3,scrotal pain,test
+ktas-0673,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain,test
+ktas-0674,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0675,LOW_RISK,cedera jari tangan,finger injury,4,4,Finger Injury,test
+ktas-0676,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,"pain, abdominal",test
+ktas-0677,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0678,MEDIUM_RISK,menelan benda asing,swallowed a foreign object,3,3,foreign body ingestion,dev
+ktas-0679,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0680,MEDIUM_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,3,3,RLQ pain,test
+ktas-0681,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0682,LOW_RISK,cedera pergelangan tangan,wrist injury,4,4,Wrist Injury,dev
+ktas-0683,LOW_RISK,perdarahan dari vagina,vaginal bleeding,4,4,Vaginal Bleeding,dev
+ktas-0684,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank",test
+ktas-0685,LOW_RISK,cedera mata kiri,left eye injury,4,4,"ocular injury, Lt.",test
+ktas-0686,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0687,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain,test
+ktas-0688,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0689,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0690,LOW_RISK,nyeri lengan,arm pain,4,4,"pain, arm",dev
+ktas-0691,HIGH_RISK,kedua kaki lemah,weakness in both legs,2,2,lower extremity paraparesis,dev
+ktas-0692,MEDIUM_RISK,terasa ada yang mengganjal,feels like something is stuck,3,3,Foreign Body Sense,dev
+ktas-0693,HIGH_RISK,nyeri punggung atas,upper back pain,2,2,upper back pain,dev
+ktas-0694,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt.",dev
+ktas-0695,MEDIUM_RISK,nyeri punggung bawah,lower back pain,3,3,"pain, low back",dev
+ktas-0696,MEDIUM_RISK,nyeri mata,eye pain,3,3,ocular pain,dev
+ktas-0697,LOW_RISK,tersengat lebah,bee sting,4,4,bee sting,test
+ktas-0698,LOW_RISK,nyeri panggul kiri,left pelvic pain,4,4,"pelvic pain, Lt",dev
+ktas-0699,LOW_RISK,nyeri siku kanan,right elbow pain,4,4,right elbow pain,test
+ktas-0700,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-0701,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0702,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt.",test
+ktas-0703,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0704,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0705,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria,dev
+ktas-0706,HIGH_RISK,nyeri perut,abdominal pain,1,1,abd pain,test
+ktas-0707,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0708,MEDIUM_RISK,diare,diarrhea,3,3,D - Diarrhea,test
+ktas-0709,MEDIUM_RISK,cedera wajah,facial injury,3,3,facial injury,dev
+ktas-0710,MEDIUM_RISK,sakit kepala,headache,3,3,headache,test
+ktas-0711,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain,test
+ktas-0712,HIGH_RISK,nyeri ulu hati,upper stomach pain,2,2,epigastric pain,dev
+ktas-0713,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,chest discomfort,dev
+ktas-0714,LOW_RISK,nyeri bahu kanan,right shoulder pain,4,4,Rt. shoulder pain,dev
+ktas-0715,HIGH_RISK,nyeri dada sebelah kiri,left-sided chest pain,2,2,Left chest pain,dev
+ktas-0716,MEDIUM_RISK,nyeri pinggang,flank pain,3,3,"pain, flank",test
+ktas-0717,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0718,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0719,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0720,HIGH_RISK,sakit kepala,headache,2,2,headache,test
+ktas-0721,LOW_RISK,nyeri sendi pinggul,hip joint pain,4,4,Hip joint pain,dev
+ktas-0722,LOW_RISK,nyeri wajah,facial pain,4,4,"pain, facial",test
+ktas-0723,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0724,MEDIUM_RISK,nyeri perut kanan atas,pain in the upper right abdomen,3,3,RUQ pain,test
+ktas-0725,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0726,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0727,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-0728,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia,test
+ktas-0729,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain,test
+ktas-0730,LOW_RISK,nyeri bokong,buttock pain,4,4,buttock pain,test
+ktas-0731,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0732,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0733,LOW_RISK,luka robek di pergelangan tangan,cut on the wrist,4,4,wrist laceration,test
+ktas-0734,LOW_RISK,nyeri di kedua kaki,pain in both legs,4,4,both leg pain,test
+ktas-0735,LOW_RISK,nyeri di kedua bahu,pain in both shoulders,4,4,both shoulder pain,dev
+ktas-0736,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0737,LOW_RISK,cedera kaki,leg injury,4,4,"Injury, Leg",dev
+ktas-0738,LOW_RISK,nyeri tulang ekor,tailbone pain,4,4,COCCYGEAL PAIN,test
+ktas-0739,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0740,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain,test
+ktas-0741,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain,test
+ktas-0742,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0743,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain,test
+ktas-0744,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0745,MEDIUM_RISK,nyeri perut kiri bawah,pain in the lower left abdomen,3,3,LLQ pain,dev
+ktas-0746,LOW_RISK,nyeri kaki,leg pain,4,4,leg pain,test
+ktas-0747,MEDIUM_RISK,nyeri pinggang kanan,right flank pain,3,3,"Flank pain, Rt.",test
+ktas-0748,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0749,MEDIUM_RISK,nyeri ulu hati,upper stomach pain,3,3,epigastric pain,dev
+ktas-0750,LOW_RISK,nyeri punggung bawah,lower back pain,4,4,"pain, low back",dev
+ktas-0751,LOW_RISK,sakit gigi sebelah kiri,toothache on the left side,4,4,"tooth pain, Lt",test
+ktas-0752,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0753,MEDIUM_RISK,nyeri bahu,shoulder pain,3,3,"pain, shoulder",dev
+ktas-0754,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-0755,MEDIUM_RISK,nyeri jari tangan,finger pain,3,3,finger pain,dev
+ktas-0756,HIGH_RISK,nyeri punggung atas,upper back pain,2,2,upper back pain,dev
+ktas-0757,HIGH_RISK,nyeri perut,abdominal pain,2,2,abdomen pain,test
+ktas-0758,HIGH_RISK,sakit kepala,headache,2,2,HA,test
+ktas-0759,HIGH_RISK,nyeri dada,chest pain,2,2,"pain, chest",test
+ktas-0760,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0761,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0762,LOW_RISK,datang untuk penggantian selang makan (PEG),came to have the feeding tube (PEG) changed,4,4,for PEG tube change,test
+ktas-0763,MEDIUM_RISK,lengan kanan lemah,right arm weakness,3,3,Rt.arm weakness,test
+ktas-0764,LOW_RISK,badan lemas,general weakness,4,4,general weakness,test
+ktas-0765,MEDIUM_RISK,gula darah tinggi,high blood sugar,3,3,high BSL,dev
+ktas-0766,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0767,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest",dev
+ktas-0768,LOW_RISK,gerakan seperti kejang,seizure-like movements,4,4,sezure like motion,test
+ktas-0769,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0770,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0771,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-0772,MEDIUM_RISK,muntah,vomiting,3,3,vomiting,dev
+ktas-0773,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0774,LOW_RISK,hidung bengkak,swollen nose,4,4,Nasal swelling,dev
+ktas-0775,MEDIUM_RISK,pendengaran hilang mendadak,sudden hearing loss,3,3,Sudden hearing loss,test
+ktas-0776,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,5,for A/tapping,test
+ktas-0777,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-0778,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,distended abdomen,dev
+ktas-0779,LOW_RISK,pusing,dizziness,5,5,dizziness,test
+ktas-0780,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd",dev
+ktas-0781,MEDIUM_RISK,aktivitas menurun,less active than usual,3,3,decreased activity,test
+ktas-0782,LOW_RISK,pengeluaran cairan dari perut (pungsi asites),draining fluid from the abdomen (ascites tapping),5,5,for ascites tapping,test
+ktas-0783,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0784,HIGH_RISK,terus-menerus mengantuk,unusually sleepy,2,2,sleeping tendency,dev
+ktas-0785,HIGH_RISK,BAB berdarah,blood in the stool,2,2,hematochezia,dev
+ktas-0786,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd",dev
+ktas-0787,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0788,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,3,sezure like motion,test
+ktas-0789,HIGH_RISK,demam,fever,2,2,fever,test
+ktas-0790,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,rt. side weakness,test
+ktas-0791,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure,test
+ktas-0792,LOW_RISK,tidak bisa buang air kecil,unable to urinate,4,4,"Retention, Bladder",dev
+ktas-0793,LOW_RISK,pemeriksaan buang air kecil,urination check,4,4,Free voiding,dev
+ktas-0794,LOW_RISK,air kencing sedikit,passing little urine,4,4,소변이 적다,dev
+ktas-0795,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0796,MEDIUM_RISK,hilang ingatan,memory loss,3,3,Amnesia,test
+ktas-0797,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0798,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0799,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0800,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0801,LOW_RISK,datang untuk penggantian selang makan (PEG),came to have the feeding tube (PEG) changed,4,4,for PEG tube change,test
+ktas-0802,LOW_RISK,kecemasan,anxiety,4,4,anxiety,dev
+ktas-0803,HIGH_RISK,demam,fever,2,2,fever,test
+ktas-0804,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis,test
+ktas-0805,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-0806,MEDIUM_RISK,nyeri pinggul kanan,right hip pain,3,3,right hip pain,dev
+ktas-0807,MEDIUM_RISK,"demam, menggigil, batuk berdahak","fever, chills, cough and phlegm",3,3,"F/C, C/S",test
+ktas-0808,LOW_RISK,datang untuk pemasangan selang lewat hidung (NGT),came to have a nasogastric tube inserted,5,5,for L-tube insertion,test
+ktas-0809,LOW_RISK,wajah bengkak,swollen face,5,5,"swelling, facial",test
+ktas-0810,HIGH_RISK,demam,fever,2,2,fever,test
+ktas-0811,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0812,MEDIUM_RISK,dada terasa tidak nyaman,chest discomfort,3,3,"Discomfort, Chest",dev
+ktas-0813,HIGH_RISK,gejala gula darah rendah,symptoms of low blood sugar,2,2,hypoglycemic symptom,test
+ktas-0814,LOW_RISK,mimisan,nosebleed,4,4,epistaxis,test
+ktas-0815,MEDIUM_RISK,kecemasan,anxiety,3,3,anxiety,dev
+ktas-0816,LOW_RISK,suara berubah,voice changes,5,5,Voice changes,test
+ktas-0817,MEDIUM_RISK,hasil laboratorium tidak normal,abnormal lab results,3,3,abnormal lab.,dev
+ktas-0818,MEDIUM_RISK,muntah,vomiting,3,3,vomiting,dev
+ktas-0819,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-0820,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0821,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-0822,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0823,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0824,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0825,MEDIUM_RISK,pemeriksaan anemia,anemia check-up,3,3,anemia w/u,test
+ktas-0826,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness,test
+ktas-0827,HIGH_RISK,dada terasa tidak nyaman,chest discomfort,2,2,"Discomfort, Chest",dev
+ktas-0828,LOW_RISK,luka robek di dahi,cut on the forehead,4,4,forehead laceration,test
+ktas-0829,MEDIUM_RISK,setelah kejang,after a seizure,3,3,post seizure,test
+ktas-0830,MEDIUM_RISK,kepala terasa melayang,lightheadedness,3,3,light headness,dev
+ktas-0831,MEDIUM_RISK,sakit kepala,headache,3,3,H-Headache,test
+ktas-0832,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,altered mentality,dev
+ktas-0833,LOW_RISK,mata terasa tidak nyaman,eye discomfort,4,4,eye discomfort,test
+ktas-0834,LOW_RISK,datang untuk minta obat minum,came for oral medication,5,5,po medication,dev
+ktas-0835,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0836,LOW_RISK,kedua tangan mati rasa,numbness in both hands,4,4,both hand numbness,test
+ktas-0837,LOW_RISK,berperilaku aneh,acting strangely,4,4,이상한 행동을 한다,dev
+ktas-0838,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration,test
+ktas-0839,MEDIUM_RISK,korban kekerasan seksual,sexual assault,3,3,Sexual Abuse of Adult,dev
+ktas-0840,HIGH_RISK,keracunan obat,drug poisoning,2,2,"DI, drug intoxication",dev
+ktas-0841,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0842,LOW_RISK,ruam kulit,skin rash,4,4,skin rash,dev
+ktas-0843,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-0844,LOW_RISK,gusi berdarah,bleeding gums,4,4,"bleeding, gingival",dev
+ktas-0845,LOW_RISK,jantung berdebar-debar,palpitations,4,4,심계항진,test
+ktas-0846,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-0847,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,"laceration, scalp",dev
+ktas-0848,LOW_RISK,cedera hidung,nose injury,4,4,nasal injury,test
+ktas-0849,MEDIUM_RISK,hampir pingsan,nearly fainted,3,3,Near syncope,test
+ktas-0850,LOW_RISK,datang untuk minta obat minum,came for oral medication,5,5,po medication,dev
+ktas-0851,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0852,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure,test
+ktas-0853,LOW_RISK,pingsan,fainting,4,4,syncope,test
+ktas-0854,MEDIUM_RISK,muntah,vomiting,3,3,vomiting,dev
+ktas-0855,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia,dev
+ktas-0856,MEDIUM_RISK,kekerasan seksual,sexual violence,3,3,sexual violence,dev
+ktas-0857,LOW_RISK,luka robek di kelopak mata,cut on the eyelid,4,4,eyelid laceration,dev
+ktas-0858,LOW_RISK,pusing,dizziness,5,5,dizziness,test
+ktas-0859,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration,test
+ktas-0860,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0861,LOW_RISK,kekerasan seksual,sexual violence,4,4,sexual violence,dev
+ktas-0862,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-0863,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0864,LOW_RISK,luka robek di dagu,cut on the chin,4,4,"laceration, chin",test
+ktas-0865,LOW_RISK,"demam, menggigil, batuk berdahak","fever, chills, cough and phlegm",4,4,"F/C, C/S",test
+ktas-0866,LOW_RISK,badan lemas,general weakness,4,4,general weakness,test
+ktas-0867,LOW_RISK,batuk,cough,5,5,cough,dev
+ktas-0868,LOW_RISK,depresi,depression,4,4,depression,dev
+ktas-0869,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0870,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-0871,HIGH_RISK,demam,fever,2,2,fever,test
+ktas-0872,MEDIUM_RISK,percobaan bunuh diri,suicide attempt,3,3,Suicidal Attempt,test
+ktas-0873,LOW_RISK,mabuk dan berbau alkohol,drunk and smelling of alcohol,4,4,"alcohol smelling state, drunken state",dev
+ktas-0874,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy,dev
+ktas-0875,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration,test
+ktas-0876,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration,dev
+ktas-0877,LOW_RISK,ruam kulit,skin rash,5,5,skin rash,dev
+ktas-0878,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea,test
+ktas-0879,LOW_RISK,halusinasi,hallucinations,4,4,hallucination,dev
+ktas-0880,LOW_RISK,bintil-bintil merah di kulit,red bumps on the skin,5,5,erythematous papule,dev
+ktas-0881,LOW_RISK,demam dan menggigil,fever and chills,4,4,fever & chill,dev
+ktas-0882,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0883,MEDIUM_RISK,pikiran ingin bunuh diri,suicidal thoughts,3,3,Suicidal thoughts (finding),dev
+ktas-0884,LOW_RISK,mimisan dari lubang hidung kanan,nosebleed from the right nostril,4,4,right nasal bleeding,test
+ktas-0885,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0886,MEDIUM_RISK,setelah kejang,after a seizure,3,3,post seizure,test
+ktas-0887,LOW_RISK,mimisan,nosebleed,4,4,epistaxis,test
+ktas-0888,HIGH_RISK,kejang,seizure,1,1,seizure,test
+ktas-0889,LOW_RISK,mata terasa tidak nyaman,eye discomfort,5,5,eye discomfort,test
+ktas-0890,LOW_RISK,mual,nausea,4,4,nausea,dev
+ktas-0891,MEDIUM_RISK,waham (keyakinan yang tidak nyata),delusional thoughts,3,3,Delusional Idea,test
+ktas-0892,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0893,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness,test
+ktas-0894,LOW_RISK,gegar otak,concussion,4,4,cerebral concussion,dev
+ktas-0895,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0896,LOW_RISK,demam,fever,4,4,fever,test
+ktas-0897,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion,test
+ktas-0898,MEDIUM_RISK,dada bagian depan terasa tidak nyaman,discomfort in the front of the chest,3,3,anterior chest discomfort,dev
+ktas-0899,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-0900,MEDIUM_RISK,kecemasan,anxiety,3,3,anxiety,dev
+ktas-0901,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-0902,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-0903,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding,dev
+ktas-0904,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,abd pain,test
+ktas-0905,MEDIUM_RISK,pusing,dizziness,3,3,어지러움,test
+ktas-0906,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0907,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-0908,LOW_RISK,luka robek di wajah,cut on the face,4,4,face laceration,test
+ktas-0909,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding,dev
+ktas-0910,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0911,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0912,HIGH_RISK,keadaan bingung,confused state,2,2,Confusion state,test
+ktas-0913,HIGH_RISK,perdarahan dari vagina,vaginal bleeding,2,2,Vaginal Bleeding,dev
+ktas-0914,LOW_RISK,kecemasan,anxiety,4,4,anxiety,dev
+ktas-0915,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-0916,LOW_RISK,kecemasan,anxiety,4,4,anxiety,dev
+ktas-0917,MEDIUM_RISK,kekerasan seksual,sexual violence,3,3,sexual violence,dev
+ktas-0918,LOW_RISK,luka gores,scratch wound,5,5,scratch wound,dev
+ktas-0919,MEDIUM_RISK,cedera wajah,facial injury,3,3,facial injury,dev
+ktas-0920,LOW_RISK,luka robek di kulit kepala,cut on the scalp,4,4,scalp lac.,dev
+ktas-0921,LOW_RISK,diare,diarrhea,4,4,diarrhea,test
+ktas-0922,MEDIUM_RISK,perut kembung dan membesar,"swollen, bloated abdomen",3,3,"distension, abd",dev
+ktas-0923,MEDIUM_RISK,wajah sebelah kiri lumpuh,paralysis of the left side of the face,3,3,facial palsy left,dev
+ktas-0924,LOW_RISK,benda asing tersangkut di kerongkongan,something stuck in the food pipe,4,4,FB in esophagus,dev
+ktas-0925,LOW_RISK,luka robek di dahi,cut on the forehead,4,4,forehead laceration,test
+ktas-0926,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left side weakness,dev
+ktas-0927,LOW_RISK,mimisan,nosebleed,4,4,epistaxis,test
+ktas-0928,LOW_RISK,muntah,vomiting,4,4,구토,dev
+ktas-0929,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy,dev
+ktas-0930,LOW_RISK,nyeri mata kanan,right eye pain,4,4,right ocular pain,dev
+ktas-0931,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-0932,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-0933,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC,dev
+ktas-0934,MEDIUM_RISK,tangan dan kaki kesemutan,tingling in the hands and feet,3,3,손발이 저림,dev
+ktas-0935,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0936,LOW_RISK,kulit terkelupas,skin peeled off,4,4,skin defect,test
+ktas-0937,LOW_RISK,ruam kulit,skin eruption,4,4,skin eruption,dev
+ktas-0938,MEDIUM_RISK,pingsan,fainting,3,3,syncope,test
+ktas-0939,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-0940,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0941,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-0942,HIGH_RISK,luka bakar karena bahan kimia,chemical burn,2,2,Chemical Burn,dev
+ktas-0943,LOW_RISK,mabuk dan berbau alkohol,drunk and smelling of alcohol,4,4,"alcohol smelling state, drunken state",dev
+ktas-0944,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea,test
+ktas-0945,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash,dev
+ktas-0946,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0947,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-0948,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt. hemiparesis,test
+ktas-0949,LOW_RISK,nyeri lutut,knee pain,5,5,knee pain,test
+ktas-0950,MEDIUM_RISK,pikiran ingin bunuh diri,suicidal thoughts,3,3,Suicidal ideation,dev
+ktas-0951,LOW_RISK,cedera wajah,facial injury,4,4,facial injury,dev
+ktas-0952,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0953,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-0954,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-0955,LOW_RISK,luka robek di jari tangan,cut on the finger,4,4,finger laceration,test
+ktas-0956,HIGH_RISK,percobaan bunuh diri,suicide attempt,2,2,Suicidal Attempt,test
+ktas-0957,HIGH_RISK,keracunan obat,drug poisoning,2,2,"DI, drug intoxication",dev
+ktas-0958,MEDIUM_RISK,mual,nausea,3,3,nausea,dev
+ktas-0959,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain,test
+ktas-0960,LOW_RISK,luka robek di kelopak mata,cut on the eyelid,4,4,eyelid laceration,dev
+ktas-0961,MEDIUM_RISK,ruam biduran,hives,3,3,Urticarial rash,dev
+ktas-0962,MEDIUM_RISK,depresi,depression,3,3,우울증,dev
+ktas-0963,LOW_RISK,kulit terkelupas,skin peeled off,4,4,skin defect,test
+ktas-0964,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,vaginal bleeding,dev
+ktas-0965,LOW_RISK,jantung berdebar-debar,palpitations,4,4,chest palpitation,test
+ktas-0966,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis,test
+ktas-0967,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-0968,LOW_RISK,minta salinan hasil CT scan,request for a copy of CT scan images,5,5,CT film copy,dev
+ktas-0969,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-0970,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo,test
+ktas-0971,HIGH_RISK,BAB hitam,black stools,2,2,melena,test
+ktas-0972,HIGH_RISK,demam,fever,2,2,fever,test
+ktas-0973,MEDIUM_RISK,perubahan kesadaran,altered mental state,3,3,altered mentality,dev
+ktas-0974,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0975,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-0976,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-0977,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-0978,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-0979,HIGH_RISK,penglihatan tidak normal,abnormal vision,2,2,"Abnormality, Visual Acuity",test
+ktas-0980,MEDIUM_RISK,diare,diarrhea,3,3,diarrhea,test
+ktas-0981,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0982,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0983,MEDIUM_RISK,cedera kepala,head injury,3,3,head injury,dev
+ktas-0984,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0985,MEDIUM_RISK,dada bagian depan terasa tidak nyaman,discomfort in the front of the chest,3,3,anterior chest discomfort,dev
+ktas-0986,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,whirling type vertigo,test
+ktas-0987,HIGH_RISK,pusing,dizziness,2,2,dizziness,test
+ktas-0988,HIGH_RISK,diare,diarrhea,2,2,D - Diarrhea,test
+ktas-0989,MEDIUM_RISK,batuk,cough,3,3,cough,dev
+ktas-0990,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-0991,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis,test
+ktas-0992,LOW_RISK,keluhan saat buang air kecil,urinary symptoms,4,4,urinary Sx.-symptom,dev
+ktas-0993,MEDIUM_RISK,pingsan,fainting,3,3,syncope,test
+ktas-0994,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-0995,LOW_RISK,datang untuk pemeriksaan,came for an examination,5,5,for examination,test
+ktas-0996,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty,test
+ktas-0997,LOW_RISK,ruam biduran,hives,4,4,Urticarial rash,dev
+ktas-0998,MEDIUM_RISK,mual,nausea,3,3,nausea,dev
+ktas-0999,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,right side weakness,test
+ktas-1000,HIGH_RISK,kadar oksigen rendah,low oxygen level,2,2,desaturation,dev
+ktas-1001,LOW_RISK,luka robek di alis,cut on the eyebrow,4,4,eyebrow laceration,dev
+ktas-1002,HIGH_RISK,cedera mata,eye injury,2,2,eye trauma,test
+ktas-1003,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-1004,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria,dev
+ktas-1005,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-1006,MEDIUM_RISK,diare,diarrhea,3,3,D - Diarrhea,test
+ktas-1007,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state,test
+ktas-1008,HIGH_RISK,tenggorokan terasa tidak nyaman,throat discomfort,2,2,"Discomfort, Throat",dev
+ktas-1009,HIGH_RISK,muntah,vomiting,2,2,vomiting,dev
+ktas-1010,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state,test
+ktas-1011,LOW_RISK,kelainan kulit di wajah,skin lesion on the face,5,5,facial lesion,dev
+ktas-1012,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,Rt. side motor weakness,test
+ktas-1013,HIGH_RISK,pusing,dizziness,2,2,dizziness,test
+ktas-1014,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,right motor weakness,test
+ktas-1015,LOW_RISK,demam,fever,4,4,"Fever, Unspecified",test
+ktas-1016,MEDIUM_RISK,BAB hitam,black stools,3,3,melena,test
+ktas-1017,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1018,LOW_RISK,jantung berdebar-debar,palpitations,4,4,palpitation,test
+ktas-1019,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1020,LOW_RISK,gatal-gatal,itching,5,5,itching,dev
+ktas-1021,LOW_RISK,minta salinan rekam medis,request for a copy of medical records,5,5,copy,dev
+ktas-1022,MEDIUM_RISK,batuk darah,coughing up blood,3,3,hemoptysis,test
+ktas-1023,MEDIUM_RISK,wajah sebelah kiri lumpuh,paralysis of the left side of the face,3,3,facial palsy left,dev
+ktas-1024,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness,test
+ktas-1025,LOW_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,4,4,Rt. side motor weakness,test
+ktas-1026,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1027,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1028,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1029,HIGH_RISK,masalah gigi,dental problem,2,2,Dental Problem,test
+ktas-1030,LOW_RISK,ruam kulit,skin rash,5,5,skin rash,dev
+ktas-1031,LOW_RISK,selang drainase empedu tidak berfungsi,bile drainage tube not working,4,4,PTBD malfunction,dev
+ktas-1032,LOW_RISK,selang drainase empedu tidak berfungsi,bile drainage tube not working,4,4,PTBD malfunction,dev
+ktas-1033,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1034,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1035,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1036,MEDIUM_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,3,3,Lt. side weakness,dev
+ktas-1037,MEDIUM_RISK,suasana hati murung,low mood,3,3,mood depression,dev
+ktas-1038,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1039,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,Rt. side motor weakness,test
+ktas-1040,HIGH_RISK,henti jantung,cardiac arrest,1,1,arrest,test
+ktas-1041,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1042,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd",dev
+ktas-1043,LOW_RISK,cegukan,hiccups,5,5,hiccup,dev
+ktas-1044,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,rigth side weakness,test
+ktas-1045,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1046,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia,dev
+ktas-1047,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion,test
+ktas-1048,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,"distension, abd",dev
+ktas-1049,HIGH_RISK,linglung,confusion,2,2,confuse mentality,dev
+ktas-1050,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1051,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-1052,MEDIUM_RISK,batuk,cough,3,3,cough,dev
+ktas-1053,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia,dev
+ktas-1054,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1055,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,loss of consciousness,dev
+ktas-1056,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-1057,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. side weakness,dev
+ktas-1058,MEDIUM_RISK,otot terasa lemah,muscle weakness,3,3,Motor weakness,dev
+ktas-1059,HIGH_RISK,muntah darah,vomiting blood,2,2,hematemesis,dev
+ktas-1060,LOW_RISK,nyeri otot,muscle pain,4,4,myalgia,test
+ktas-1061,LOW_RISK,badan lemas,general weakness,4,4,general weakness,test
+ktas-1062,MEDIUM_RISK,penglihatan ganda di sebelah kiri,double vision on the left,3,3,left diplopia,test
+ktas-1063,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1064,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,rotatory vertigo,test
+ktas-1065,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1066,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1067,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1068,LOW_RISK,muntah,vomiting,4,4,vomiting,dev
+ktas-1069,LOW_RISK,ruam biduran,hives,5,5,Urticarial rash,dev
+ktas-1070,LOW_RISK,akses cuci darah (fistula AV) tidak berfungsi,dialysis fistula not working,4,4,AVF malfunction,test
+ktas-1071,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-1072,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1073,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1074,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-1075,HIGH_RISK,mengantuk dan kesadaran menurun,drowsy and less alert,2,2,drowsy mentality,dev
+ktas-1076,HIGH_RISK,setelah kejang,after a seizure,2,2,post seizure,test
+ktas-1077,MEDIUM_RISK,otot terasa lemah,muscle weakness,3,3,Motor weakness,dev
+ktas-1078,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia,dev
+ktas-1079,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,altered mental change,dev
+ktas-1080,HIGH_RISK,gula darah rendah,low blood sugar,2,2,hypoglycemic,dev
+ktas-1081,LOW_RISK,ruam di seluruh tubuh,rash all over the body,5,5,"Whole body, skin rash",test
+ktas-1082,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1083,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-1084,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1085,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1086,LOW_RISK,lepas kateter,catheter removal,5,5,Catheter removal,dev
+ktas-1087,MEDIUM_RISK,BAB berdarah,blood in the stool,3,3,hematochezia,dev
+ktas-1088,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1089,HIGH_RISK,badan lemas,general weakness,2,2,general weakness,test
+ktas-1090,MEDIUM_RISK,kelumpuhan wajah,facial paralysis,3,3,Facial Palsy,dev
+ktas-1091,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1092,LOW_RISK,sering buang air kecil,frequent urination,4,4,Urinary frequency,dev
+ktas-1093,MEDIUM_RISK,BAB hitam,black stools,3,3,melena,test
+ktas-1094,MEDIUM_RISK,batuk-batuk,coughing,3,3,C - Coughing,dev
+ktas-1095,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1096,HIGH_RISK,pusing,dizziness,2,2,DZ - Dizziness,test
+ktas-1097,MEDIUM_RISK,pusing berputar (vertigo),spinning dizziness (vertigo),3,3,rotatory vertigo,test
+ktas-1098,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,chest palpitation,test
+ktas-1099,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1100,MEDIUM_RISK,kencing berdarah,blood in the urine,3,3,hematuria,dev
+ktas-1101,HIGH_RISK,sesak napas,shortness of breath,2,2,dyspnea,dev
+ktas-1102,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,L side weakness,dev
+ktas-1103,MEDIUM_RISK,jantung berdebar-debar,palpitations,3,3,palpitation,test
+ktas-1104,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,voiding difficulty,test
+ktas-1105,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1106,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-1107,HIGH_RISK,tidak sadarkan diri,loss of consciousness,2,2,LOC,dev
+ktas-1108,HIGH_RISK,lemah separuh badan kiri,weakness of the left half of the body,2,2,Lt. hemiparesis,test
+ktas-1109,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,rigth side weakness,test
+ktas-1110,LOW_RISK,selang drainase empedu bocor,bile drainage tube leaking,4,4,PTBD leaukage,test
+ktas-1111,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1112,HIGH_RISK,gula darah tinggi,high blood sugar,2,2,BST high,dev
+ktas-1113,MEDIUM_RISK,BAB hitam,black stools,3,3,melena,test
+ktas-1114,MEDIUM_RISK,pusing,dizziness,3,3,DZ - Dizziness,test
+ktas-1115,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis,test
+ktas-1116,MEDIUM_RISK,mati rasa,numbness,3,3,numbness,test
+ktas-1117,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1118,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1119,LOW_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,5,5,right motor weakness,test
+ktas-1120,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1121,LOW_RISK,rasa gatal,itchy feeling,5,5,itching sensation,test
+ktas-1122,HIGH_RISK,sulit berbicara (afasia motorik),trouble speaking (motor aphasia),2,2,"Aphasia, Motor",test
+ktas-1123,MEDIUM_RISK,mimisan,nosebleed,3,3,nasal bleeding,test
+ktas-1124,MEDIUM_RISK,gerakan seperti kejang,seizure-like movements,3,3,Seizure Like Activity,test
+ktas-1125,LOW_RISK,pusing,dizziness,4,4,dizziness,test
+ktas-1126,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1127,HIGH_RISK,pusing,dizziness,2,2,dizziness,test
+ktas-1128,HIGH_RISK,kesadaran bingung,confused mental state,2,2,confused mental status,dev
+ktas-1129,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1130,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1131,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1132,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1133,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-1134,MEDIUM_RISK,sesak napas mendadak,sudden shortness of breath,3,3,acute dyspnea,test
+ktas-1135,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,altered mentality,dev
+ktas-1136,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1137,LOW_RISK,seluruh perut terasa tidak nyaman,discomfort all over the abdomen,5,5,diffuse abdominal discomfort,dev
+ktas-1138,MEDIUM_RISK,pingsan,fainting,3,3,syncope,test
+ktas-1139,HIGH_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,2,2,Rt. side motor weakness,test
+ktas-1140,MEDIUM_RISK,lemah di sisi kanan tubuh,weakness on the right side of the body,3,3,Rt. side motor weakness,test
+ktas-1141,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria,dev
+ktas-1142,LOW_RISK,penglihatan kabur,blurred vision,4,4,blurred vision,dev
+ktas-1143,MEDIUM_RISK,demam,fever,3,3,fever,test
+ktas-1144,HIGH_RISK,setelah resusitasi jantung paru (CPR),after resuscitation (CPR),1,1,post-CPR state,test
+ktas-1145,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-1146,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1147,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1148,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1149,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1150,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,Lt. motor weakness,dev
+ktas-1151,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1152,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1153,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1154,MEDIUM_RISK,linglung,confusion,3,3,mental confusion,dev
+ktas-1155,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1156,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1157,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1158,LOW_RISK,badan lemas,general weakness,4,4,general weakness,test
+ktas-1159,LOW_RISK,pilek,common cold,5,5,cold,test
+ktas-1160,HIGH_RISK,linglung,confusion,2,2,confusion mentality,dev
+ktas-1161,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1162,MEDIUM_RISK,lemah separuh badan kiri,weakness of the left half of the body,3,3,Lt hemiparesis,test
+ktas-1163,LOW_RISK,susah buang air kecil,difficulty urinating,4,4,Difficulty in voiding,test
+ktas-1164,LOW_RISK,hasil laboratorium tidak normal,abnormal lab results,5,5,abnormal lab.,dev
+ktas-1165,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1166,MEDIUM_RISK,detak jantung cepat,fast heartbeat,3,3,tachycardia,test
+ktas-1167,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,loss of consciousness,dev
+ktas-1168,HIGH_RISK,dahak bercampur darah,blood-streaked phlegm,2,2,blood tinged sputum,test
+ktas-1169,HIGH_RISK,bicara pelo,slurred speech,2,2,dysarthria,dev
+ktas-1170,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1171,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1172,HIGH_RISK,sesak napas mendadak,sudden shortness of breath,1,1,acute dyspnea,test
+ktas-1173,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-1174,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1175,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1176,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-1177,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion,test
+ktas-1178,HIGH_RISK,lemah di sisi kiri tubuh,weakness on the left side of the body,2,2,left motor weakness,dev
+ktas-1179,MEDIUM_RISK,lengan mati rasa,arm numbness,3,3,"Numbness, Arm",test
+ktas-1180,HIGH_RISK,pingsan,fainting,2,2,syncope,test
+ktas-1181,HIGH_RISK,gejala gula darah rendah,symptoms of low blood sugar,2,2,hypoglycemic symptom,test
+ktas-1182,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis,test
+ktas-1183,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1184,LOW_RISK,nyeri perut bagian bawah,lower abdominal pain,4,4,Low abd. pain,dev
+ktas-1185,LOW_RISK,mimisan,nosebleed,4,4,nasal bleeding,test
+ktas-1186,HIGH_RISK,kaki terasa dingin,cold legs,2,2,다리 차가움,dev
+ktas-1187,LOW_RISK,kateter cuci darah tidak berfungsi,dialysis catheter not working,4,4,perm cath. malfunction,dev
+ktas-1188,MEDIUM_RISK,pingsan,fainting,3,3,syncope,test
+ktas-1189,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1190,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1191,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1192,MEDIUM_RISK,sesak napas mendadak,sudden shortness of breath,3,3,acute dyspnea,test
+ktas-1193,HIGH_RISK,perubahan kesadaran,altered mental state,1,1,mental change,dev
+ktas-1194,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1195,MEDIUM_RISK,muntah darah,vomiting blood,3,3,hematemesis,dev
+ktas-1196,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1197,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1198,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1199,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1200,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1201,MEDIUM_RISK,diare cair,watery diarrhea,3,3,watery diarrhea,dev
+ktas-1202,LOW_RISK,luka robek di tangan,cut on the hand,4,4,hand laceration,test
+ktas-1203,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1204,MEDIUM_RISK,kejang-kejang,convulsions,3,3,Convulsion,test
+ktas-1205,MEDIUM_RISK,bicara pelo,slurred speech,3,3,dysarthria,dev
+ktas-1206,HIGH_RISK,BAB hitam,black stools,2,2,melena,test
+ktas-1207,LOW_RISK,datang untuk minta obat,came for medication,5,5,medication,test
+ktas-1208,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1209,MEDIUM_RISK,kadar kalium darah tinggi,high potassium level,3,3,Hyperkalemia (disorder),test
+ktas-1210,HIGH_RISK,badan lemas,general weakness,2,2,general weakness,test
+ktas-1211,LOW_RISK,mual,nausea,4,4,nausea,dev
+ktas-1212,MEDIUM_RISK,luka terbuka,open wound,3,3,Open Wound,dev
+ktas-1213,LOW_RISK,nyeri perut bagian atas,upper abdominal pain,4,4,upper abdominal pain,test
+ktas-1214,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1215,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1216,LOW_RISK,alergi obat,allergic reaction to a medicine,5,5,Drug Allergy,test
+ktas-1217,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1218,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-1219,LOW_RISK,datang untuk suntikan infus,came for an IV injection,5,5,For IV injection,dev
+ktas-1220,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1221,LOW_RISK,luka terbuka,open wound,4,4,Open Wound,dev
+ktas-1222,LOW_RISK,nyeri dada bagian depan,pain in the front of the chest,4,4,ant. chest pain,test
+ktas-1223,LOW_RISK,luka robek di bibir,cut on the lip,5,5,lip laceration,test
+ktas-1224,LOW_RISK,nyeri mata kanan,right eye pain,4,4,"ocular pain, Rt.",dev
+ktas-1225,LOW_RISK,nyeri perut kanan bawah,pain in the lower right abdomen,4,4,right lower abdominal pain,test
+ktas-1226,LOW_RISK,nyeri perut,abdominal pain,4,4,abd pain,test
+ktas-1227,LOW_RISK,perdarahan dari vagina,vaginal bleeding,4,4,Vaginal Bleeding,dev
+ktas-1228,LOW_RISK,nyeri mata kiri,left eye pain,4,4,eye pain left eye,test
+ktas-1229,LOW_RISK,nyeri pinggang kanan,right flank pain,4,4,Rt. flank pain,test
+ktas-1230,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1231,LOW_RISK,sakit kepala,headache,4,4,headache,test
+ktas-1232,MEDIUM_RISK,sesak napas,shortness of breath,3,3,dyspnea,dev
+ktas-1233,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1234,LOW_RISK,sesak napas,shortness of breath,4,4,dyspnea,dev
+ktas-1235,LOW_RISK,nyeri ulu hati,upper stomach pain,4,4,epigastric pain,dev
+ktas-1236,LOW_RISK,nyeri perut,abdominal pain,4,4,"Pain, Abdomen",test
+ktas-1237,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-1238,MEDIUM_RISK,nyeri perut,abdominal pain,3,3,Abdominal pain (finding),test
+ktas-1239,LOW_RISK,perdarahan dari mulut,bleeding from the mouth,4,4,oral bleeding,dev
+ktas-1240,HIGH_RISK,nyeri tengkuk,pain at the back of the neck,2,2,post neck pain,test
+ktas-1241,MEDIUM_RISK,nyeri pinggang kiri,left flank pain,3,3,Lt flank pain,test
+ktas-1242,LOW_RISK,nyeri di kedua mata,pain in both eyes,4,4,"ocular pain, both",dev
+ktas-1243,LOW_RISK,nyeri mata kiri,left eye pain,4,4,"ocular pain, Lt.",test
+ktas-1244,LOW_RISK,luka robek di bibir,cut on the lip,4,4,lip laceration,test
+ktas-1245,LOW_RISK,penglihatan menurun,decreased vision,4,4,decerased visual acuity,test
+ktas-1246,HIGH_RISK,nyeri dada bagian depan,pain in the front of the chest,2,2,ant. chest pain,test
+ktas-1247,LOW_RISK,benda asing tersangkut di tenggorokan,something stuck in the throat,5,5,Foreign body in throat,test
+ktas-1248,LOW_RISK,bengkak,swelling,4,4,swelling,dev
+ktas-1249,MEDIUM_RISK,perdarahan dari vagina,vaginal bleeding,3,3,Vaginal Bleeding,dev
+ktas-1250,LOW_RISK,demam,fever,4,4,fever,test
+ktas-1251,MEDIUM_RISK,keputihan,vaginal discharge,3,3,vaginal discharge,test
+ktas-1252,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1253,LOW_RISK,perut kembung dan membesar,"swollen, bloated abdomen",5,5,abdomen distension,dev
+ktas-1254,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1255,HIGH_RISK,perubahan perilaku,change in behaviour,2,2,behavior change,dev
+ktas-1256,MEDIUM_RISK,tidak sadarkan diri,loss of consciousness,3,3,LOC - Loss of consciousness,dev
+ktas-1257,MEDIUM_RISK,badan lemas,general weakness,3,3,general weakness,test
+ktas-1258,MEDIUM_RISK,hilang ingatan,memory loss,3,3,Amnesia,test
+ktas-1259,MEDIUM_RISK,mimisan,nosebleed,3,3,epistaxis,test
+ktas-1260,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1261,HIGH_RISK,pingsan,fainting,2,2,syncope,test
+ktas-1262,HIGH_RISK,badan lemas,general weakness,2,2,G/W-General weakness,test
+ktas-1263,HIGH_RISK,perubahan kesadaran,altered mental state,2,2,mental change,dev
+ktas-1264,LOW_RISK,nyeri saat buang air kecil,pain when urinating,4,4,dysuria,dev
+ktas-1265,MEDIUM_RISK,pusing,dizziness,3,3,dizziness,test
+ktas-1266,MEDIUM_RISK,rasa raba berkurang,reduced sensation,3,3,"Sensory, Decreased",test
+ktas-1267,MEDIUM_RISK,sesak napas saat berbaring,shortness of breath when lying down,3,3,orthopnea,test
