@@ -306,8 +306,9 @@ def code_version() -> str:
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=ROOT, capture_output=True, text=True, check=True,
         ).stdout.strip()
+        # Earlier results waiting to be committed do not change the code.
         dirty = subprocess.run(
-            ["git", "status", "--porcelain"],
+            ["git", "status", "--porcelain", "--", ".", ":(exclude)evaluation/results"],
             cwd=ROOT, capture_output=True, text=True, check=True,
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
