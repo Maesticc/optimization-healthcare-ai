@@ -1,6 +1,7 @@
 import pytest
 
 from triage.safety import (
+    ANAPHYLAXIS,
     CONFIDENCE_THRESHOLD,
     HIGH,
     HIGH_ALERT_THRESHOLD,
@@ -228,6 +229,7 @@ def test_small_high_probability_does_not_escalate():
     )
     assert a.risk == MEDIUM
     assert not a.escalated
+
 
 
 def test_low_confidence_requires_review():
@@ -515,3 +517,49 @@ def test_long_standing_one_sided_weakness_is_caution():
 def test_confusion_needs_review(text):
     assert find_red_flags(text) == []
     assert "confusion / linglung" in find_caution_flags(text)
+
+
+# --------------------------------------------------------------------------
+# Anaphylaxis (gap found on the vignettes: shrimp allergy rated LOW)
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text, expected", [
+    ("my throat feels tight", ANAPHYLAXIS),
+    ("it feels like my throat is closing", ANAPHYLAXIS),
+    ("tightness in my throat", ANAPHYLAXIS),
+    ("lips and tongue are swollen", ANAPHYLAXIS),
+    ("tenggorokan terasa tercekik", ANAPHYLAXIS),
+    ("tenggorokan saya terasa sempit", ANAPHYLAXIS),
+    ("I can hardly breathe", NOT_BREATHING),
+    ("he is barely breathing", NOT_BREATHING),
+])
+def test_airway_symptoms_are_red(text, expected):
+    assert expected in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Habis makan udang badan saya biduran. Sekarang sesak napas.",
+    "hives all over and wheezing",
+    "after a bee sting she is short of breath",
+    "disengat tawon lalu sesak",
+    "setelah makan kacang, bibir bengkak dan mengi",
+])
+def test_allergic_reaction_with_trouble_breathing_is_anaphylaxis(text):
+    assert ANAPHYLAXIS in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "sakit tenggorokan",
+    "my throat feels itchy",
+    "tenggorokan terasa gatal",
+    "something stuck in the throat",
+    "ruam biduran",
+    "swollen face",
+    "allergic reaction to a medicine",
+    "I can hardly breathe through my nose",
+    "punya alergi debu, sering sesak kalau malam",
+    "itchy rash on my arm, no swelling of my face or lips, and no trouble breathing",
+    "ruam gatal di lengan, tidak ada bengkak di wajah atau bibir, dan saya tidak sesak",
+])
+def test_allergy_or_throat_words_alone_stay_below_red(text):
+    assert find_red_flags(text) == []

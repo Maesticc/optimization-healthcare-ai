@@ -58,6 +58,15 @@ _LIMB_ID = r"(?:tangan|kaki|lengan)"
 _PRONOUN_EN = r"(?:my\s+|his\s+|her\s+|their\s+|the\s+)?"
 _NOSE_EN = rf"(?!\s+(?:through|from|via)\s+{_PRONOUN_EN}nose)"
 _NOSE_ID = r"(?!\s+(?:lewat|melalui|dari|pakai)\s+hidung)"
+# Words allowed between "throat"/"tenggorokan" and how it feels.
+_THROAT_FILLER_ID = (
+    r"(?:saya|aku|dia|beliau|terasa|rasanya|rasa|seperti|kayak|kaya|mulai|jadi|"
+    r"makin|semakin|sudah|udah|tiba-tiba|langsung)"
+)
+_THROAT_FILLER_EN = (
+    r"(?:is|are|was|were|feels?|felt|seems?|keeps?|kept|getting|got|started|starting|"
+    r"has|had|been|becoming|became|to|so|very|really|like|it|it'?s|all)"
+)
 _MANY = r"[1-9]\d+"                             # 10 or more
 
 # RED: escalate to HIGH_RISK.
@@ -112,6 +121,9 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         rf"\b(?:not|no|stopped|isn'?t|can'?t|cannot|can\s+not|unable\s+to)\s+"
         rf"breath(?:e|ing)?\b{_NOSE_EN}",
         r"\bgasping\b",
+        # "I can hardly breathe" says the same as "hampir tidak bisa bernapas".
+        r"\b(?:hardly|barely|scarcely)\s+(?:able\s+to\s+)?(?:breathe|breathing|"
+        rf"catch\s+(?:my|his|her|their|a)\s+breath)\b{_NOSE_EN}",
         r"\bsevere\s+(?:shortness\s+of\s+breath|difficulty\s+breathing|breathlessness)",
         r"\b(?:can'?t|cannot|unable\s+to)\s+speak\s+in\s+full\s+sentences\b",
         r"\b(?:blue|bluish)\s+lips\b",
@@ -203,8 +215,16 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
     "anaphylaxis / alergi berat": [
         r"\banafilaksis\b",
         r"\banaphyla",
-        r"\b(?:tenggorokan|lidah)(?:nya)?\s+(?:bengkak|membengkak)",
-        r"\b(?:throat|tongue)\s+(?:swelling|swollen|closing)",
+        # A swollen, tight or closing throat or tongue: the airway may close.
+        rf"\b(?:tenggorokan|kerongkongan|lidah)(?:ku|nya)?\s+(?:{_THROAT_FILLER_ID}\s+)*"
+        r"(?:bengkak|membengkak|tercekik|tercekat|tertutup|menutup|menyempit|sempit|"
+        r"mengecil|sesak|tebal|menebal)\b",
+        rf"\b(?:throat|airway)\s+(?:{_THROAT_FILLER_EN}\s+)*"
+        r"(?:tight\w*|clos(?:e|es|ed|ing)|constrict\w*|narrow\w*|swell\w*|swollen)\b",
+        rf"\btongue\s+(?:{_THROAT_FILLER_EN}\s+)*(?:swell\w*|swollen|thick\w*)\b",
+        r"\b(?:tightness|tightening|closing|swelling|constriction)\s+(?:in|of)\s+"
+        r"(?:the\s+|my\s+|his\s+|her\s+|their\s+)?throat\b",
+        r"\btight\s+throat\b",
         r"\bswollen\s+(?:throat|tongue)\b",
     ],
     "poisoning / overdosis": [
@@ -259,6 +279,7 @@ CAUTION_PATTERNS: dict[str, list[str]] = {
         r"\b(?:hard|difficult)\s+to\s+breathe\b",
         r"\bbreathless",
         r"\bwheez",
+        r"\bmengi\b",
     ],
     "possible poisoning / dugaan keracunan": [
         r"\bkeracunan\s+makanan\b",
@@ -522,6 +543,50 @@ def _sick_infant(text: str) -> bool:
     return False
 
 
+# --------------------------------------------------------------------------
+# Allergic reaction with trouble breathing is anaphylaxis
+# --------------------------------------------------------------------------
+# Found by the evaluation: "After eating shrimp my face and lips swelled up,
+# my throat feels tight and I can hardly breathe" was rated LOW by the first
+# retrained model, and no rule caught it. Hives, a
+# swollen face, lips or tongue, a sting or a common food allergen, together
+# with any trouble breathing, meets the clinical definition of anaphylaxis.
+
+ANAPHYLAXIS = "anaphylaxis / alergi berat"
+BREATHING_DIFFICULTY = "breathing difficulty / sesak napas"
+
+_FACE_EN = r"(?:face|lips?|tongue|mouth)"
+_FACE_ID = r"(?:wajah|muka|bibir|lidah|mulut)"
+_ALLERGEN_FOOD = (
+    r"(?:shrimps?|prawns?|peanuts?|nuts|shellfish|seafood|crabs?|lobsters?|"
+    r"udang|kacang|kepiting|kerang|cumi(?:-cumi)?|makanan\s+laut)"
+)
+_ALLERGIC_SIGN = re.compile(
+    r"\b(?:hives|urticaria|welts|biduran|kaligata|bentol-bentol|bentol2)\b|"
+    rf"\b{_FACE_EN}\s+(?:(?:and\s+\w+|is|are|was|were|got|has|have|had|been|started|"
+    r"became|feels?|felt|getting|all|so|very)\s+)*(?:swollen|swelling|swell(?:ed|s)?|"
+    r"puff(?:y|ed|ing))\b|"
+    rf"\b(?:swollen|puffy)\s+{_FACE_EN}\b|"
+    rf"\bswelling\s+(?:of|in|on|around)\s+(?:the\s+|my\s+|his\s+|her\s+|their\s+)?{_FACE_EN}\b|"
+    rf"\b{_FACE_ID}(?:ku|nya)?\s+(?:(?:dan\s+\w+|saya|aku|dia|beliau|terasa|jadi|mulai|"
+    r"sudah|udah|tiba-tiba|langsung)\s+)*(?:bengkak|membengkak)\b|"
+    rf"\bbengkak\s+(?:di\s+|pada\s+)?{_FACE_ID}\b|"
+    r"\b(?:allergic\s+reaction|reaksi\s+alergi)\b|"
+    r"\b(?:bee|wasp|hornet)\s+stings?\b|\bstung\s+by\b|"
+    r"\b(?:disengat|tersengat|sengatan)\s+(?:\w+\s+)?(?:lebah|tawon|serangga)\b|"
+    r"\b(?:ate|eaten|eating|had|having|makan|memakan|termakan)\s+"
+    rf"(?:some\s+|a\s+|the\s+)?(?:\w+\s+)?{_ALLERGEN_FOOD}\b",
+    re.IGNORECASE,
+)
+
+
+def _allergic_breathing(text: str) -> bool:
+    """Signs of an allergic reaction together with trouble breathing."""
+    return _present(_ALLERGIC_SIGN, text) and _mentions(
+        text, _COMPILED_CAUTION[BREATHING_DIFFICULTY]
+    )
+
+
 def find_red_flags(text: str) -> list[str]:
     """Names of RED symptom groups mentioned (and not negated) in `text`."""
     found = _find(text, _COMPILED_RED)
@@ -529,6 +594,8 @@ def find_red_flags(text: str) -> list[str]:
         found.append(STROKE)
     if _sick_infant(text):
         found.append(SICK_INFANT)
+    if ANAPHYLAXIS not in found and _allergic_breathing(text):
+        found.append(ANAPHYLAXIS)
     return found
 
 
