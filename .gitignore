@@ -9,3 +9,8 @@ __pycache__/
 
 .streamlit/
 .pytest_cache/
+
+# Training: raw data without a licence, generated data and trained models
+training/data/yale/raw/
+training/data/generated/
+training/models/

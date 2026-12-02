@@ -1,0 +1,201 @@
+column,english,indonesian,use
+abdominalcramping,abdominal cramps,kram perut,yes
+abdominaldistention,"swollen, bloated abdomen",perut kembung dan membesar,yes
+abdominalpain,abdominal pain,nyeri perut,yes
+abdominalpainpregnant,abdominal pain during pregnancy,nyeri perut saat hamil,yes
+abnormallab,abnormal lab results,hasil lab tidak normal,yes
+abscess,a boil full of pus,bisul bernanah,yes
+addictionproblem,addiction problem,masalah kecanduan,yes
+agitation,severe agitation,sangat gelisah dan mengamuk,yes
+alcoholintoxication,drunk on alcohol,mabuk alkohol,yes
+alcoholproblem,alcohol problem,masalah alkohol,yes
+allergicreaction,allergic reaction,reaksi alergi,yes
+alteredmentalstatus,altered mental state,perubahan kesadaran,yes
+animalbite,animal bite,digigit hewan,yes
+ankleinjury,ankle injury,cedera pergelangan kaki,yes
+anklepain,ankle pain,nyeri pergelangan kaki,yes
+anxiety,anxiety,cemas,yes
+arminjury,arm injury,cedera lengan,yes
+armpain,arm pain,nyeri lengan,yes
+armswelling,swollen arm,lengan bengkak,yes
+assaultvictim,assaulted by someone,korban penganiayaan,yes
+asthma,asthma attack,asma kambuh,yes
+backpain,back pain,sakit punggung,yes
+bleeding/bruising,bleeding or bruising,perdarahan atau memar,yes
+blurredvision,blurred vision,penglihatan kabur,yes
+bodyfluidexposure,exposed to someone else's blood or body fluids,terpapar darah atau cairan tubuh orang lain,yes
+breastpain,breast pain,nyeri payudara,yes
+breathingdifficulty,difficulty breathing,susah bernapas,yes
+breathingproblem,breathing problem,masalah pernapasan,yes
+burn,burn,luka bakar,yes
+cardiacarrest,cardiac arrest,henti jantung,yes
+cellulitis,skin infection,infeksi kulit,yes
+chestpain,chest pain,nyeri dada,yes
+chesttightness,tight chest,dada terasa sesak,yes
+chills,chills,menggigil,yes
+coldlikesymptoms,cold symptoms,gejala pilek,yes
+confusion,confusion,linglung,yes
+conjunctivitis,pink eye,mata merah dan belekan,yes
+constipation,constipation,sembelit,yes
+cough,cough,batuk,yes
+cyst,lump under the skin,benjolan di bawah kulit,yes
+decreasedbloodsugar-symptomatic,low blood sugar with symptoms,gula darah rendah dengan gejala,yes
+dehydration,dehydration,dehidrasi,yes
+dentalpain,toothache,sakit gigi,yes
+depression,depression,depresi,yes
+detoxevaluation,detox evaluation,evaluasi detoksifikasi,yes
+diarrhea,diarrhea,diare,yes
+dizziness,dizziness,pusing,yes
+drug/alcoholassessment,drug or alcohol assessment,pemeriksaan narkoba atau alkohol,yes
+drugproblem,drug problem,masalah narkoba,yes
+dyspnea,shortness of breath,sesak napas,yes
+dysuria,pain when urinating,nyeri saat buang air kecil,yes
+earpain,ear pain,sakit telinga,yes
+earproblem,ear problem,masalah telinga,yes
+edema,swelling,bengkak,yes
+elbowpain,elbow pain,nyeri siku,yes
+elevatedbloodsugar-nosymptoms,high blood sugar without symptoms,gula darah tinggi tanpa gejala,yes
+elevatedbloodsugar-symptomatic,high blood sugar with symptoms,gula darah tinggi dengan gejala,yes
+emesis,vomiting,muntah,yes
+epigastricpain,upper stomach pain,nyeri ulu hati,yes
+epistaxis,nosebleed,mimisan,yes
+exposuretostd,possible exposure to a sexually transmitted disease,kemungkinan tertular penyakit menular seksual,yes
+extremitylaceration,cut on an arm or leg,luka robek di tangan atau kaki,yes
+extremityweakness,weakness in an arm or leg,tangan atau kaki lemas,yes
+eyeinjury,eye injury,cedera mata,yes
+eyepain,eye pain,nyeri mata,yes
+eyeproblem,eye problem,masalah mata,yes
+eyeredness,red eye,mata merah,yes
+facialinjury,facial injury,cedera wajah,yes
+faciallaceration,cut on the face,luka robek di wajah,yes
+facialpain,facial pain,nyeri wajah,yes
+facialswelling,swollen face,wajah bengkak,yes
+fall,fall,jatuh,yes
+fall>65,fall in an older adult,lansia jatuh,yes
+fatigue,tiredness,kelelahan,yes
+femaleguproblem,female genital or urinary problem,masalah kelamin atau saluran kemih wanita,yes
+fever,fever,demam,yes
+fever-75yearsorolder,fever in an elderly person over 75,demam pada lansia di atas 75 tahun,yes
+fever-9weeksto74years,fever,demam,yes
+feverimmunocompromised,fever with a weak immune system,demam dengan daya tahan tubuh lemah,yes
+fingerinjury,finger injury,cedera jari tangan,yes
+fingerpain,finger pain,nyeri jari tangan,yes
+fingerswelling,swollen finger,jari tangan bengkak,yes
+flankpain,flank pain,nyeri pinggang,yes
+follow-upcellulitis,follow-up for a skin infection,kontrol infeksi kulit,yes
+footinjury,foot injury,cedera telapak kaki,yes
+footpain,foot pain,nyeri telapak kaki,yes
+footswelling,swollen foot,telapak kaki bengkak,yes
+foreignbodyineye,something in the eye,kemasukan benda asing di mata,yes
+fulltrauma,major trauma,trauma berat,yes
+generalizedbodyaches,body aches,badan pegal-pegal,yes
+gibleeding,bleeding from the digestive tract,perdarahan saluran cerna,yes
+giproblem,digestive problem,masalah pencernaan,yes
+groinpain,groin pain,nyeri selangkangan,yes
+hallucinations,hallucinations,halusinasi,yes
+handinjury,hand injury,cedera tangan,yes
+handpain,hand pain,nyeri tangan,yes
+headache,headache,sakit kepala,yes
+headache-newonsetornewsymptoms,new headache,sakit kepala yang baru muncul,yes
+headache-recurrentorknowndxmigraines,recurring headache or known migraine,sakit kepala berulang atau migrain,yes
+headachere-evaluation,"headache, back for a re-check","sakit kepala, kontrol ulang",yes
+headinjury,head injury,cedera kepala,yes
+headlaceration,cut on the head,luka robek di kepala,yes
+hematuria,blood in the urine,kencing berdarah,yes
+hemoptysis,coughing up blood,batuk darah,yes
+hippain,hip pain,nyeri pinggul,yes
+homicidal,thoughts of hurting or killing someone,keinginan menyakiti atau membunuh orang lain,yes
+hyperglycemia,high blood sugar,gula darah tinggi,yes
+hypertension,high blood pressure,tekanan darah tinggi,yes
+hypotension,low blood pressure,tekanan darah rendah,yes
+influenza,flu,flu,yes
+ingestion,swallowed something harmful,menelan zat berbahaya,yes
+insectbite,insect bite,gigitan serangga,yes
+irregularheartbeat,irregular heartbeat,detak jantung tidak teratur,yes
+jawpain,jaw pain,nyeri rahang,yes
+jointswelling,swollen joint,sendi bengkak,yes
+kneeinjury,knee injury,cedera lutut,yes
+kneepain,knee pain,nyeri lutut,yes
+laceration,cut,luka robek,yes
+leginjury,leg injury,cedera kaki,yes
+legpain,leg pain,nyeri kaki,yes
+legswelling,swollen leg,kaki bengkak,yes
+lethargy,very drowsy and sluggish,sangat lemas dan mengantuk,yes
+lossofconsciousness,loss of consciousness,tidak sadarkan diri,yes
+maleguproblem,male genital or urinary problem,masalah kelamin atau saluran kemih pria,yes
+mass,lump,benjolan,yes
+medicalproblem,medical problem,masalah kesehatan,no
+medicalscreening,medical check-up,pemeriksaan kesehatan,yes
+medicationproblem,problem with medication,masalah dengan obat,yes
+medicationrefill,medication refill,minta resep ulang obat,yes
+migraine,migraine,migrain,yes
+modifiedtrauma,significant injury,cedera cukup berat,yes
+motorcyclecrash,motorcycle crash,kecelakaan motor,yes
+motorvehiclecrash,car crash,kecelakaan mobil,yes
+multiplefalls,repeated falls,sering jatuh,yes
+nasalcongestion,blocked nose,hidung tersumbat,yes
+nausea,nausea,mual,yes
+nearsyncope,nearly fainted,hampir pingsan,yes
+neckpain,neck pain,nyeri leher,yes
+neurologicproblem,neurological problem,masalah saraf,yes
+numbness,numbness,mati rasa,yes
+oralswelling,swelling in the mouth,mulut bengkak,yes
+otalgia,ear pain,sakit telinga,yes
+other,other,lainnya,no
+overdose-accidental,accidental overdose,overdosis tidak sengaja,yes
+overdose-intentional,intentional overdose,overdosis disengaja,yes
+pain,pain,nyeri,yes
+palpitations,palpitations,jantung berdebar-debar,yes
+panicattack,panic attack,serangan panik,yes
+pelvicpain,pelvic pain,nyeri panggul,yes
+poisoning,poisoning,keracunan,yes
+post-opproblem,problem after surgery,masalah setelah operasi,yes
+psychiatricevaluation,psychiatric evaluation,pemeriksaan kejiwaan,yes
+psychoticsymptoms,psychotic symptoms,gejala psikotik,yes
+rapidheartrate,fast heart rate,detak jantung cepat,yes
+rash,rash,ruam kulit,yes
+rectalbleeding,bleeding from the anus,perdarahan dari anus,yes
+rectalpain,anal pain,nyeri anus,yes
+respiratorydistress,severe difficulty breathing,sesak napas berat,yes
+ribinjury,rib injury,cedera tulang rusuk,yes
+ribpain,rib pain,nyeri tulang rusuk,yes
+seizure-newonset,first seizure,kejang pertama kali,yes
+seizure-priorhxof,seizure in someone with epilepsy,kejang pada penderita epilepsi,yes
+seizures,seizures,kejang,yes
+shortnessofbreath,shortness of breath,sesak napas,yes
+shoulderinjury,shoulder injury,cedera bahu,yes
+shoulderpain,shoulder pain,nyeri bahu,yes
+sicklecellpain,sickle cell pain crisis,nyeri krisis sel sabit,yes
+sinusproblem,sinus problem,masalah sinus,yes
+skinirritation,skin irritation,iritasi kulit,yes
+skinproblem,skin problem,masalah kulit,yes
+sorethroat,sore throat,sakit tenggorokan,yes
+stdcheck,check for sexually transmitted disease,pemeriksaan penyakit menular seksual,yes
+strokealert,possible stroke,dugaan stroke,yes
+suicidal,suicidal thoughts,pikiran ingin bunuh diri,yes
+suture/stapleremoval,stitch or staple removal,lepas jahitan,yes
+swallowedforeignbody,swallowed a foreign object,menelan benda asing,yes
+syncope,fainting,pingsan,yes
+tachycardia,fast heartbeat,detak jantung cepat,yes
+testiclepain,testicle pain,nyeri buah zakar,yes
+thumbinjury,thumb injury,cedera ibu jari,yes
+tickremoval,tick removal,lepas kutu caplak,yes
+toeinjury,toe injury,cedera jari kaki,yes
+toepain,toe pain,nyeri jari kaki,yes
+trauma,injury from an accident,cedera akibat kecelakaan,yes
+unresponsive,unresponsive,tidak merespons,yes
+uri,upper respiratory infection,infeksi saluran napas atas,yes
+urinaryfrequency,frequent urination,sering buang air kecil,yes
+urinaryretention,unable to urinate,tidak bisa buang air kecil,yes
+urinarytractinfection,urinary tract infection,infeksi saluran kemih,yes
+vaginalbleeding,vaginal bleeding,perdarahan dari vagina,yes
+vaginaldischarge,vaginal discharge,keputihan,yes
+vaginalpain,vaginal pain,nyeri vagina,yes
+weakness,weakness,badan lemah,yes
+wheezing,wheezing,napas berbunyi (mengi),yes
+withdrawal-alcohol,alcohol withdrawal,gejala putus alkohol,yes
+woundcheck,wound check,kontrol luka,yes
+woundinfection,infected wound,luka infeksi,yes
+woundre-evaluation,wound re-check,kontrol ulang luka,yes
+wristinjury,wrist injury,cedera pergelangan tangan,yes
+wristpain,wrist pain,nyeri pergelangan tangan,yes

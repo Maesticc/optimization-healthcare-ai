@@ -1,0 +1,204 @@
+"""Build bilingual training sentences from the Yale emergency-department data.
+
+Source: Hong WS, Haimovich AD, Taylor RA (2018). Predicting hospital admission
+at emergency department triage using machine learning. PLOS ONE 13(7):
+e0201016. https://doi.org/10.1371/journal.pone.0201016. The de-identified data
+comes from https://github.com/yaleemmlc/admissionprediction, re-hosted as
+parquet on Hugging Face (kondratevakate/hospital-triage-and-patient-history-data).
+It has no licence file and the authors ask that all use cites the paper, so
+the raw file is downloaded locally and never committed.
+
+Every visit has an ESI triage level and up to 200 chief-complaint categories.
+`data/yale/complaints.csv` turns each category into English and Indonesian.
+Each sampled visit becomes one English and one Indonesian sentence with the
+same template, so the two languages learn the same answer. The same templates
+are used at every risk level, short and long, so text length cannot predict
+the level. ESI 1-2 is HIGH_RISK, 3 is MEDIUM_RISK and 4-5 is LOW_RISK, as for
+KTAS in evaluation/. The evaluation sets are never used here.
+
+Run from the repository root:
+
+    python -m training.build_dataset                  # downloads the data once
+    python -m training.build_dataset --per-label 4000
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+from evaluation.datasets import read_csv, write_csv
+from triage.safety import HIGH, LOW, MEDIUM, RISK_LEVELS
+
+HERE = Path(__file__).resolve().parent
+YALE_DIR = HERE / "data" / "yale"
+RAW = YALE_DIR / "raw" / "full_data.parquet"
+RAW_URL = (
+    "https://huggingface.co/datasets/kondratevakate/"
+    "hospital-triage-and-patient-history-data/resolve/main/full_data.parquet"
+)
+COMPLAINTS = YALE_DIR / "complaints.csv"
+OUT_DIR = HERE / "data" / "generated"
+
+ESI_TO_RISK = {"1": HIGH, "2": HIGH, "3": MEDIUM, "4": LOW, "5": LOW}
+SEED = 2026
+COLUMNS = ["visit_id", "label", "language", "template", "text"]
+
+# (English, Indonesian) pairs. {c}: the complaints, {C}: the same, capitalised,
+# {who}/{Who}: a relative, {He}: the matching pronoun.
+TEMPLATES = [
+    ("{c}", "{c}"),
+    ("{C}.", "{C}."),
+    ("Patient with {c}.", "Pasien dengan keluhan {c}."),
+    ("Patient complains of {c}.", "Pasien mengeluh {c}."),
+    ("Reason for visit: {c}.", "Alasan datang: {c}."),
+    ("I have {c}.", "Saya mengalami {c}."),
+    ("{Who} has {c}.", "{Who_id} mengalami {c}."),
+    ("Please help, {who} has {c}.", "Tolong, {who_id} mengalami {c}."),
+    ("Hi, {c}. Is this serious?", "Halo, {c}. Apakah ini berbahaya?"),
+    (
+        "Hello, I need some advice. I have {c}. What should I do?",
+        "Halo, saya mau tanya. Saya mengalami {c}. Apa yang harus saya lakukan?",
+    ),
+    (
+        "{C}. I am worried and would like to know whether I need to go to the hospital.",
+        "{C}. Saya khawatir dan ingin tahu apakah saya perlu ke rumah sakit.",
+    ),
+    (
+        "Good evening. I am asking on behalf of {who}. {He} has {c}, and we are not "
+        "sure what to do. Please help.",
+        "Selamat malam. Saya bertanya untuk {who_id}. Beliau mengalami {c}, dan kami "
+        "tidak tahu harus berbuat apa. Mohon bantuannya.",
+    ),
+]
+
+# (English, pronoun, Indonesian)
+RELATIVES = [
+    ("my father", "He", "bapak saya"),
+    ("my mother", "She", "ibu saya"),
+    ("my husband", "He", "suami saya"),
+    ("my wife", "She", "istri saya"),
+    ("my grandfather", "He", "kakek saya"),
+    ("my grandmother", "She", "nenek saya"),
+    ("my son", "He", "anak laki-laki saya"),
+    ("my daughter", "She", "anak perempuan saya"),
+]
+
+
+def read_complaints() -> dict[str, tuple[str, str]]:
+    """Category column -> (English, Indonesian), for the categories marked use=yes."""
+    return {
+        row["column"]: (row["english"], row["indonesian"])
+        for row in read_csv(COMPLAINTS)
+        if row["use"] == "yes"
+    }
+
+
+def join(phrases: list[str], word: str) -> str:
+    if len(phrases) == 1:
+        return phrases[0]
+    return ", ".join(phrases[:-1]) + f" {word} " + phrases[-1]
+
+
+def capitalise(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def render(english: list[str], indonesian: list[str], template: int, relative: int) -> tuple[str, str]:
+    """The same visit as an English and an Indonesian sentence."""
+    en_template, id_template = TEMPLATES[template]
+    who, pronoun, who_id = RELATIVES[relative]
+    en_c, id_c = join(english, "and"), join(indonesian, "dan")
+    en = en_template.format(c=en_c, C=capitalise(en_c), who=who, Who=capitalise(who), He=pronoun)
+    idn = id_template.format(c=id_c, C=capitalise(id_c), who_id=who_id, Who_id=capitalise(who_id))
+    return en, idn
+
+
+def load_visits():
+    """Labels and usable complaint flags for every visit (pandas, numpy)."""
+    import pyarrow.parquet as pq
+
+    if not RAW.exists():
+        RAW.parent.mkdir(parents=True, exist_ok=True)
+        print(f"Downloading the Yale data (65 MB) to {RAW} ...")
+        urllib.request.urlretrieve(RAW_URL, RAW)
+
+    complaints = read_complaints()
+    all_columns = [
+        name for name in pq.ParquetFile(RAW).schema_arrow.names if name.startswith("cc_")
+    ]
+    listed = {row["column"] for row in read_csv(COMPLAINTS)}
+    unknown = sorted({name[3:] for name in all_columns} - listed)
+    if unknown:
+        raise SystemExit(f"complaints.csv is missing: {', '.join(unknown)}")
+
+    usable = [name for name in all_columns if name[3:] in complaints]
+    frame = pq.read_table(RAW, columns=["esi", *usable]).to_pandas()
+    flags = frame[usable].fillna(0).to_numpy(dtype="int8")
+    labels = frame["esi"].map(ESI_TO_RISK)
+    return [name[3:] for name in usable], flags, labels, complaints
+
+
+def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list[dict], dict]:
+    import numpy as np
+
+    names, flags, labels, complaints = load_visits()
+    usable = (flags.sum(axis=1) > 0) & labels.notna().to_numpy()
+    rng = random.Random(seed)
+
+    sampled = []
+    for label in RISK_LEVELS:
+        pool = np.flatnonzero(usable & (labels == label).to_numpy()).tolist()
+        sampled += [(index, label) for index in rng.sample(pool, min(per_label, len(pool)))]
+    rng.shuffle(sampled)
+
+    val_count = round(len(sampled) * val_share)
+    train, val = [], []
+    for position, (index, label) in enumerate(sampled):
+        columns = [names[j] for j in np.flatnonzero(flags[index])]
+        rng.shuffle(columns)
+        english = [complaints[c][0] for c in columns]
+        indonesian = [complaints[c][1] for c in columns]
+        template = rng.randrange(len(TEMPLATES))
+        en, idn = render(english, indonesian, template, rng.randrange(len(RELATIVES)))
+        target = val if position < val_count else train
+        for language, text in (("english", en), ("indonesian", idn)):
+            target.append({
+                "visit_id": int(index), "label": label, "language": language,
+                "template": template, "text": text,
+            })
+
+    summary = {
+        "visits_available": int(usable.sum()),
+        "visits_sampled": len(sampled),
+        "per_label": dict(Counter(label for _, label in sampled)),
+        "train_rows": len(train),
+        "val_rows": len(val),
+        "seed": seed,
+    }
+    return train, val, summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--per-label", type=int, default=8000,
+                        help="visits sampled per risk level (each gives 2 sentences)")
+    parser.add_argument("--val-share", type=float, default=0.05)
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+
+    train, val, summary = build(args.per_label, args.val_share, args.seed)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    write_csv(OUT_DIR / "train.csv", train, COLUMNS)
+    write_csv(OUT_DIR / "val.csv", val, COLUMNS)
+    (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+    print(f"Wrote {OUT_DIR / 'train.csv'} and {OUT_DIR / 'val.csv'}")
+
+
+if __name__ == "__main__":
+    main()
