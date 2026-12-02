@@ -59,6 +59,12 @@ _LIMB_ID = r"(?:tangan|kaki|lengan)"
 _PRONOUN_EN = r"(?:my\s+|his\s+|her\s+|their\s+|the\s+)?"
 _NOSE_EN = rf"(?!\s+(?:through|from|via)\s+{_PRONOUN_EN}nose)"
 _NOSE_ID = r"(?!\s+(?:lewat|melalui|dari|pakai)\s+hidung)"
+# Words allowed between "dada" and how it feels: "dada kiri saya rasanya seperti ditindih".
+_CHEST_SIDE_ID = r"(?:kiri|kanan|sebelah\s+(?:kiri|kanan)|bagian\s+(?:tengah|depan|kiri|kanan))"
+_CHEST_FILLER_ID = (
+    r"(?:terasa|rasanya|rasa|seperti|kayak|kaya|bagai|bagaikan|sedang|lagi|sangat|sekali|"
+    r"amat|tiba-tiba|mendadak|jadi|makin|semakin|mulai|ada|yang)"
+)
 # Words allowed between "throat"/"tenggorokan" and how it feels.
 _THROAT_FILLER_ID = (
     r"(?:saya|aku|dia|beliau|terasa|rasanya|rasa|seperti|kayak|kaya|mulai|jadi|"
@@ -74,9 +80,28 @@ _MANY = r"[1-9]\d+"                             # 10 or more
 RED_FLAG_PATTERNS: dict[str, list[str]] = {
     "chest pain / nyeri dada": [
         r"\b(?:nyeri|sakit|ngilu|perih)\s+(?:di\s+|pada\s+|bagian\s+)?dada\b",
-        r"\bdada(?:nya)?\s+(?:kiri\s+|kanan\s+)?(?:terasa\s+|seperti\s+|rasanya\s+)?"
-        r"(?:nyeri|sakit|berat|tertekan|tertindih|diremas|ditekan|ditusuk)",
+        # "dada saya sakit", "dadaku rasanya seperti ditindih benda berat": an
+        # owner and a few filler words may sit between "dada" and the feeling.
+        rf"\bdada(?:ku|nya)?\s+(?:{_CHEST_SIDE_ID}\s+)?(?:saya\s+|aku\s+|dia\s+|beliau\s+)?"
+        rf"(?:{_CHEST_SIDE_ID}\s+)?(?:{_CHEST_FILLER_ID}\s+){{0,3}}"
+        r"(?:nyeri|sakit|berat|tertekan|tertindih|ditindih|ditimpa|dihimpit|terhimpit|diremas|"
+        r"ditekan|ditusuk|diikat|terikat)",
+        r"\b(?:benda|beban|batu|barang)\s+berat\s+(?:yang\s+)?"
+        r"(?:menekan|menindih|menimpa|menghimpit|di\s+atas)\s+dada",
         r"\bchest\s+(?:pain|tightness|pressure|discomfort)",
+        # "my chest feels tight", "chest has felt like something heavy is
+        # pressing on it", "an elephant sitting on my chest"
+        r"\bchest\s+(?:has\s+|had\s+|is\s+|was\s+)?(?:been\s+)?(?:feels?|felt|feeling|getting|gets)\s+"
+        r"(?:so\s+|very\s+|really\s+|a\s+bit\s+|kind\s+of\s+)?"
+        r"(?:tight|heavy|squeezed|crushed|pressed|constricted)\b",
+        r"\bchest\b[^.;!?\n]{0,40}?\b(?:something|someone|somebody|a\s+(?:heavy\s+)?weight|"
+        r"an?\s+(?:elephant|brick|rock|stone|band|vice))\s+(?:heavy\s+)?(?:is\s+|was\s+)?"
+        r"(?:pressing|sitting|squeezing|crushing|lying|standing|tightening)\b",
+        r"\b(?:something|someone|somebody|a\s+(?:heavy\s+)?weight|an?\s+(?:elephant|brick|rock|stone))"
+        r"\s+(?:heavy\s+)?(?:is\s+|was\s+)?(?:pressing|sitting|lying|standing)\s+on\s+"
+        r"(?:my|his|her|their|the)\s+chest\b",
+        r"\b(?:tight|heavy|crushing|squeezing|pressing)\s+(?:feeling|sensation)\s+(?:in|on|across)\s+"
+        r"(?:the\s+|my\s+|his\s+|her\s+)?chest\b",
         r"\bpain\s+in\s+(?:the\s+|my\s+|his\s+|her\s+)?chest\b",
         # "pain in the front of the chest", "discomfort on the left side of
         # my chest"; chest WALL pain stays out, as "nyeri dinding dada" does.

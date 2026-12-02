@@ -572,3 +572,35 @@ def test_allergic_reaction_with_trouble_breathing_is_anaphylaxis(text):
 ])
 def test_allergy_or_throat_words_alone_stay_below_red(text):
     assert find_red_flags(text) == []
+
+
+# --------------------------------------------------------------------------
+# Chest pain in everyday words (gap found on the vignettes: a heart attack
+# described as "dada rasanya seperti ditindih benda berat" matched no rule)
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "dada saya sakit",
+    "dadaku sakit banget",
+    "dada kiri saya seperti diremas",
+    "dada saya rasanya seperti ditindih benda berat",
+    "seperti ada beban berat yang menekan dada",
+    "my chest feels tight",
+    "my chest feels heavy",
+    "it feels like an elephant is sitting on my chest",
+    "my chest has felt like something heavy is pressing on it",
+    "a crushing feeling in my chest",
+])
+def test_everyday_chest_pain_wording_is_red(text):
+    assert CHEST in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "dada saya tidak sakit",
+    "dada kiri saya ada tahi lalat",
+    "beban kerja berat membuat saya stres",
+    "my chest feels fine",
+    "something heavy fell on my foot",
+])
+def test_chest_words_without_chest_pain_stay_below_red(text):
+    assert CHEST not in find_red_flags(text)
