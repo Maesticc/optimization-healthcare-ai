@@ -32,6 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 from evaluation.datasets import read_csv, write_csv
+from training.arguments import open_fraction, positive_int
 from triage.safety import HIGH, LOW, MEDIUM, RISK_LEVELS
 
 HERE = Path(__file__).resolve().parent
@@ -143,6 +144,17 @@ def load_visits():
     return [name[3:] for name in usable], flags, labels, complaints
 
 
+def validation_count(visits: int, val_share: float) -> int:
+    """How many visits go to validation; both sets must keep at least one."""
+    count = round(visits * val_share)
+    if not 0 < count < visits:
+        raise SystemExit(
+            f"A validation share of {val_share} of {visits} visits leaves the training "
+            "or validation set empty. Use more visits or another --val-share."
+        )
+    return count
+
+
 def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list[dict], dict]:
     import numpy as np
 
@@ -156,7 +168,7 @@ def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list
         sampled += [(index, label) for index in rng.sample(pool, min(per_label, len(pool)))]
     rng.shuffle(sampled)
 
-    val_count = round(len(sampled) * val_share)
+    val_count = validation_count(len(sampled), val_share)
     train, val = [], []
     for position, (index, label) in enumerate(sampled):
         columns = [names[j] for j in np.flatnonzero(flags[index])]
@@ -183,14 +195,18 @@ def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list
     return train, val, summary
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--per-label", type=int, default=8000,
+    parser.add_argument("--per-label", type=positive_int, default=8000,
                         help="visits sampled per risk level (each gives 2 sentences)")
-    parser.add_argument("--val-share", type=float, default=0.05)
+    parser.add_argument("--val-share", type=open_fraction, default=0.05,
+                        help="share of the visits kept for validation")
     parser.add_argument("--seed", type=int, default=SEED)
-    args = parser.parse_args()
+    return parser.parse_args(argv)
 
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
     train, val, summary = build(args.per_label, args.val_share, args.seed)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     write_csv(OUT_DIR / "train.csv", train, COLUMNS)

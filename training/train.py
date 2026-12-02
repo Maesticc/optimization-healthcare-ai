@@ -10,6 +10,7 @@ same three labels as the current model, so the app and
 `python -m evaluation.evaluate --model training/models/<name>` load it as is.
 Run `python -m training.tune_threshold --model training/models/<name>` before
 evaluating it: the default HIGH alert threshold suits only the original model.
+An existing model folder is only replaced with --overwrite.
 
 Word embeddings are frozen by default. That keeps the pretrained alignment
 between Indonesian and English, which the model needs to give both languages
@@ -22,6 +23,7 @@ import argparse
 import json
 import math
 import random
+import shutil
 import time
 from pathlib import Path
 
@@ -29,6 +31,8 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from evaluation.datasets import read_csv
+from training.arguments import folder_name, int_between, new_model_dir, open_fraction, positive_int
+from triage.model import MAX_TOKENS
 from triage.safety import HIGH, LOW, MEDIUM
 
 HERE = Path(__file__).resolve().parent
@@ -82,19 +86,31 @@ def evaluate(model, tokenizer, rows, batch_size: int, max_length: int) -> dict:
     }
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--name", required=True, help="folder name under training/models/")
+    parser.add_argument("--name", required=True, type=folder_name,
+                        help="folder name under training/models/")
     parser.add_argument("--base", default=DEFAULT_BASE, help="Hugging Face model to start from")
-    parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr", type=float, default=5e-5)
-    parser.add_argument("--max-length", type=int, default=128)
-    parser.add_argument("--limit", type=int, help="train on a random subset, for a quick check")
+    parser.add_argument("--epochs", type=positive_int, default=2)
+    parser.add_argument("--batch-size", type=positive_int, default=32)
+    parser.add_argument("--lr", type=open_fraction, default=5e-5)
+    parser.add_argument("--max-length", type=int_between(16, MAX_TOKENS), default=128)
+    parser.add_argument("--limit", type=positive_int,
+                        help="train on a random subset, for a quick check")
     parser.add_argument("--train-embeddings", action="store_true",
                         help="also update the word embeddings (slower, may weaken bilingual alignment)")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="replace an existing model with the same name")
     parser.add_argument("--seed", type=int, default=2026)
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    out_dir = new_model_dir(MODELS_DIR, args.name, args.overwrite)
+    for path in (DATA_DIR / "train.csv", DATA_DIR / "val.csv"):
+        if not path.is_file():
+            raise SystemExit(f"{path} is missing. Run `python -m training.build_dataset` first.")
 
     torch.manual_seed(args.seed)
     rng = random.Random(args.seed)
@@ -117,10 +133,9 @@ def main() -> None:
         lambda step: min((step + 1) / warmup, max(0.0, (steps - step) / max(1, steps - warmup))),
     )
 
-    out_dir = MODELS_DIR / args.name
     print(f"Training {args.base} on {len(train_rows)} sentences, "
           f"{args.epochs} epochs, {steps} steps -> {out_dir}", flush=True)
-    history, best_loss, start, step = [], math.inf, time.time(), 0
+    history, best_loss, start, step, saved = [], math.inf, time.time(), 0, False
     model.train()
     for epoch in range(1, args.epochs + 1):
         rng.shuffle(train_rows)
@@ -145,10 +160,18 @@ def main() -> None:
               f"HIGH recall {scores['high_recall']:.1%}", flush=True)
         if scores["loss"] < best_loss:
             best_loss = scores["loss"]
+            if not saved and out_dir.exists():
+                # --overwrite: drop the old model only now that a new one is ready,
+                # including its tuned threshold, which belongs to the old weights.
+                shutil.rmtree(out_dir)
             model.save_pretrained(out_dir)
             tokenizer.save_pretrained(out_dir)
+            saved = True
             print(f"  saved to {out_dir}", flush=True)
 
+    if not saved:
+        raise SystemExit("The validation loss was never a finite number, so nothing was saved. "
+                         "Try a lower --lr.")
     info = {
         "base": args.base,
         "train_sentences": len(train_rows),

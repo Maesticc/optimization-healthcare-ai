@@ -28,6 +28,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation.datasets import LANGUAGES, Case, load_dataset
+from training.arguments import fraction_up_to_one
 from triage import model_settings
 from triage.safety import HIGH, assess
 
@@ -86,13 +87,20 @@ def choose_threshold(
     return max(meeting) if meeting else None
 
 
-def main(argv: list[str] | None = None) -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", type=Path, required=True, help="trained model folder")
-    parser.add_argument("--target", type=float, default=DEFAULT_TARGET,
+    parser.add_argument("--target", type=fraction_up_to_one, default=DEFAULT_TARGET,
                         help="share of ktas-dev HIGH cases to rate HIGH, in each language")
     parser.add_argument("--dry-run", action="store_true", help="show the choice without saving it")
     args = parser.parse_args(argv)
+    if not args.model.is_dir():
+        parser.error(f"--model: no model folder at {args.model}")
+    return args
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
 
     from triage.model import TriageModel  # loads PyTorch, so only import when running
 

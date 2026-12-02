@@ -1,12 +1,14 @@
-"""Training-data preparation and threshold tuning. No PyTorch or downloaded data needed."""
+"""Training-data preparation, threshold tuning and command-line checks.
+No downloaded data needed; only the train.py checks need PyTorch."""
 
+import argparse
 import math
 
 import pytest
 
 from evaluation.build.ktas import KTAS_TO_RISK
 from evaluation.datasets import read_csv
-from training import build_dataset, tune_threshold
+from training import arguments, build_dataset, tune_threshold
 from triage.safety import HIGH, LOW, MEDIUM, assess
 
 
@@ -93,3 +95,96 @@ def test_cases_the_rules_rate_high_count_at_any_threshold():
 def test_no_threshold_when_the_target_cannot_be_met():
     data = {"english": rows([0.001, 0.9])}
     assert tune_threshold.choose_threshold(data, target=1.0) is None
+
+
+# --------------------------------------------------------------------------
+# Command-line checks: a wrong value fails at once, before any work is done
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("argv", [
+    ["--per-label", "0"],
+    ["--per-label", "abc"],
+    ["--val-share", "0"],
+    ["--val-share", "1"],
+    ["--val-share", "nan"],
+])
+def test_build_dataset_rejects_bad_values(argv):
+    with pytest.raises(SystemExit):
+        build_dataset.parse_args(argv)
+
+
+def test_build_dataset_defaults_are_valid():
+    args = build_dataset.parse_args([])
+    assert (args.per_label, args.val_share) == (8000, 0.05)
+
+
+def test_validation_split_keeps_both_sets():
+    assert build_dataset.validation_count(24000, 0.05) == 1200
+    for visits, share in [(3, 0.05), (10, 0.99)]:
+        with pytest.raises(SystemExit):
+            build_dataset.validation_count(visits, share)
+
+
+@pytest.mark.parametrize("check, text", [
+    (arguments.positive_int, "0"),
+    (arguments.positive_int, "1.5"),
+    (arguments.open_fraction, "1"),
+    (arguments.open_fraction, "inf"),
+    (arguments.fraction_up_to_one, "0"),
+    (arguments.fraction_up_to_one, "1.01"),
+    (arguments.int_between(16, 512), "8"),
+    (arguments.int_between(16, 512), "600"),
+])
+def test_out_of_range_values_are_refused(check, text):
+    with pytest.raises(argparse.ArgumentTypeError):
+        check(text)
+
+
+@pytest.mark.parametrize("name", ["e5-small-yale-v2", "run_1.2"])
+def test_plain_model_names_are_accepted(name):
+    assert arguments.folder_name(name) == name
+
+
+@pytest.mark.parametrize("name", [
+    "", "..", "../v2", "a/b", "a\\b", "C:v2", "/tmp/v2", "v2.", " v2", "x" * 101,
+])
+def test_model_names_that_are_paths_are_refused(name):
+    with pytest.raises(argparse.ArgumentTypeError):
+        arguments.folder_name(name)
+
+
+def test_an_existing_model_is_only_replaced_when_asked(tmp_path):
+    (tmp_path / "v2").mkdir()
+    with pytest.raises(SystemExit):
+        arguments.new_model_dir(tmp_path, "v2", overwrite=False)
+    assert arguments.new_model_dir(tmp_path, "v2", overwrite=True) == tmp_path / "v2"
+    assert arguments.new_model_dir(tmp_path, "v3", overwrite=False) == tmp_path / "v3"
+
+
+@pytest.mark.parametrize("target", ["0", "1.5", "abc"])
+def test_tune_threshold_rejects_a_bad_target(tmp_path, target):
+    with pytest.raises(SystemExit):
+        tune_threshold.parse_args(["--model", str(tmp_path), "--target", target])
+
+
+def test_tune_threshold_needs_an_existing_model(tmp_path):
+    with pytest.raises(SystemExit):
+        tune_threshold.parse_args(["--model", str(tmp_path / "missing")])
+    assert tune_threshold.parse_args(["--model", str(tmp_path), "--target", "1"]).target == 1.0
+
+
+@pytest.mark.parametrize("argv", [
+    ["--name", "v2", "--epochs", "0"],
+    ["--name", "v2", "--batch-size", "0"],
+    ["--name", "v2", "--lr", "0"],
+    ["--name", "v2", "--max-length", "1000"],
+    ["--name", "v2", "--limit", "0"],
+    ["--name", "../v2"],
+])
+def test_train_rejects_bad_values(argv):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    from training import train
+
+    with pytest.raises(SystemExit):
+        train.parse_args(argv)
