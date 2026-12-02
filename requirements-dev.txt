@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest>=8
+# Only needed to rebuild evaluation/data/ktas from its source spreadsheet
+openpyxl>=3.1
