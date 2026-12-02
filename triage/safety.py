@@ -33,7 +33,8 @@ SEVERITY = {LOW: 0, MEDIUM: 1, HIGH: 2}
 CONFIDENCE_THRESHOLD = 0.70
 
 # If the model gives HIGH_RISK at least this probability, escalate to HIGH
-# even when another label wins the argmax.
+# even when another label wins the argmax. This default suits the original
+# model; a retrained model carries its own tuned value (triage/model_settings.py).
 HIGH_ALERT_THRESHOLD = 0.15
 
 # Descriptions shorter than this (in words) need clinician review unless a
@@ -666,11 +667,13 @@ def assess(
     text: str,
     probabilities: dict[str, float] | None,
     was_truncated: bool = False,
+    high_alert_threshold: float = HIGH_ALERT_THRESHOLD,
 ) -> Assessment:
     """Apply the safety rules to the model's class probabilities.
 
     Pass `probabilities=None` when the model is unavailable: RED symptoms still
-    escalate to HIGH, otherwise the case is left for manual triage.
+    escalate to HIGH, otherwise the case is left for manual triage. Pass the
+    model's own `high_alert_threshold` (TriageModel.high_alert_threshold).
     """
     red_flags = find_red_flags(text)
     caution_flags = find_caution_flags(text)
@@ -699,12 +702,12 @@ def assess(
     if (
         risk != HIGH
         and probabilities is not None
-        and probabilities[HIGH] >= HIGH_ALERT_THRESHOLD
+        and probabilities[HIGH] >= high_alert_threshold
     ):
         risk = HIGH
         escalation_reasons.append(
             f"model gives HIGH_RISK a {probabilities[HIGH]:.0%} probability "
-            f"(alert threshold {HIGH_ALERT_THRESHOLD:.0%})"
+            f"(alert threshold {high_alert_threshold:.0%})"
         )
 
     # Review only matters when the final risk is below HIGH.

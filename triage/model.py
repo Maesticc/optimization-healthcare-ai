@@ -8,6 +8,7 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+from triage.model_settings import high_alert_threshold
 from triage.safety import RISK_LEVELS
 
 # Maximum sequence length supported by the underlying BERT model.
@@ -33,6 +34,9 @@ class TriageModel:
                 f"Model labels {self.labels} do not match the expected "
                 f"risk levels {RISK_LEVELS}"
             )
+
+        # Pass to triage.safety.assess: tuned for this model, or the default.
+        self.high_alert_threshold = high_alert_threshold(model_path)
 
     def predict(self, text: str) -> Prediction:
         """Return the probability of every risk level for `text`.

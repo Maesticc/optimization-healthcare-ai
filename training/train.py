@@ -8,6 +8,8 @@ Run from the repository root after `python -m training.build_dataset`:
 The model is saved to training/models/<name>/ in Hugging Face format with the
 same three labels as the current model, so the app and
 `python -m evaluation.evaluate --model training/models/<name>` load it as is.
+Run `python -m training.tune_threshold --model training/models/<name>` before
+evaluating it: the default HIGH alert threshold suits only the original model.
 
 Word embeddings are frozen by default. That keeps the pretrained alignment
 between Indonesian and English, which the model needs to give both languages

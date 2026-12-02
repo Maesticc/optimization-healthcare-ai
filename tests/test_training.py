@@ -1,8 +1,13 @@
-"""Training-data preparation. No PyTorch or downloaded data needed."""
+"""Training-data preparation and threshold tuning. No PyTorch or downloaded data needed."""
+
+import math
+
+import pytest
 
 from evaluation.build.ktas import KTAS_TO_RISK
 from evaluation.datasets import read_csv
-from training import build_dataset
+from training import build_dataset, tune_threshold
+from triage.safety import HIGH, LOW, MEDIUM, assess
 
 
 def test_complaint_table_has_both_languages_for_every_used_category():
@@ -45,3 +50,46 @@ def test_templates_mix_short_and_long_sentences():
 
 def test_esi_levels_map_like_ktas_levels_in_the_evaluation():
     assert build_dataset.ESI_TO_RISK == {str(level): risk for level, risk in KTAS_TO_RISK.items()}
+
+
+# --------------------------------------------------------------------------
+# Threshold tuning
+# --------------------------------------------------------------------------
+
+@pytest.mark.parametrize("text", ["batuk dan pilek", "nyeri dada sejak tadi"])
+@pytest.mark.parametrize("probabilities", [
+    {HIGH: 0.30, MEDIUM: 0.60, LOW: 0.10},
+    {HIGH: 0.10, MEDIUM: 0.20, LOW: 0.70},
+    {HIGH: 0.60, MEDIUM: 0.30, LOW: 0.10},
+])
+@pytest.mark.parametrize("threshold", [0.05, 0.25, 0.5])
+def test_tuning_shortcut_matches_the_safety_layer(text, probabilities, threshold):
+    without_alert = assess(text, probabilities, high_alert_threshold=math.inf).risk == HIGH
+    final = assess(text, probabilities, high_alert_threshold=threshold).risk == HIGH
+    assert tune_threshold.rated_high(without_alert, probabilities[HIGH], threshold) == final
+
+
+def rows(high_cases, other_cases=(0.0,)):
+    """Rows for cases the rules do not already rate HIGH, by p(HIGH)."""
+    return [(True, False, p) for p in high_cases] + [(False, False, p) for p in other_cases]
+
+
+def test_chosen_threshold_meets_the_target_in_every_language():
+    data = {
+        "indonesian": rows([0.9, 0.4, 0.3, 0.2, 0.1]),
+        "english": rows([0.9, 0.4, 0.35, 0.3, 0.1]),
+    }
+    # 4 of 5 HIGH cases: Indonesian needs 20% or lower, English 30% or lower.
+    assert tune_threshold.choose_threshold(data, target=0.8) == 0.2
+
+
+def test_cases_the_rules_rate_high_count_at_any_threshold():
+    data = {"indonesian": [(True, True, 0.0), (True, False, 0.3), (False, False, 0.2)]}
+    assert tune_threshold.choose_threshold(data, target=1.0) == 0.3
+    assert tune_threshold.rates(data["indonesian"], 0.5) == (0.5, 0.0)
+    assert tune_threshold.rates(data["indonesian"], 0.2) == (1.0, 1.0)
+
+
+def test_no_threshold_when_the_target_cannot_be_met():
+    data = {"english": rows([0.001, 0.9])}
+    assert tune_threshold.choose_threshold(data, target=1.0) is None

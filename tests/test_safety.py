@@ -231,6 +231,15 @@ def test_small_high_probability_does_not_escalate():
     assert not a.escalated
 
 
+def test_each_model_can_have_its_own_alert_threshold():
+    assert assess("demam tinggi", probs(medium=0.70, high=0.30)).risk == HIGH
+    a = assess("demam tinggi", probs(medium=0.70, high=0.30), high_alert_threshold=0.35)
+    assert a.risk == MEDIUM
+    assert not a.escalated
+    a = assess("demam tinggi", probs(medium=0.60, high=0.40), high_alert_threshold=0.35)
+    assert a.risk == HIGH
+    assert "alert threshold 35%" in a.escalation_reasons[0]
+
 
 def test_low_confidence_requires_review():
     a = assess("mild headache", probs(low=0.68, medium=0.29, high=0.03))

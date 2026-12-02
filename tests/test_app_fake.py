@@ -12,7 +12,7 @@ st = pytest.importorskip("streamlit")
 pytest.importorskip("streamlit.testing.v1")
 
 from app_helpers import acknowledge, assess, button, click, log_text, start, texts  # noqa: E402
-from triage.safety import HIGH, LOW, MEDIUM  # noqa: E402
+from triage.safety import HIGH, HIGH_ALERT_THRESHOLD, LOW, MEDIUM  # noqa: E402
 
 
 def fake_probabilities(text):
@@ -22,10 +22,12 @@ def fake_probabilities(text):
     if "chest" in t or "dada" in t:
         # Mimics the real model's known miss on cardiac symptoms.
         return {MEDIUM: 1.0, HIGH: 0.0, LOW: 0.0}
+    if "demam" in t:
+        return {MEDIUM: 0.7, HIGH: 0.3, LOW: 0.0}
     return {LOW: 0.99, MEDIUM: 0.01, HIGH: 0.0}
 
 
-def make_fake_model_module(fail_load):
+def make_fake_model_module(fail_load, high_alert_threshold):
     module = types.ModuleType("triage.model")
     module.load_attempts = 0
 
@@ -34,6 +36,7 @@ def make_fake_model_module(fail_load):
             module.load_attempts += 1
             if fail_load:
                 raise OSError("simulated missing model weights")
+            self.high_alert_threshold = high_alert_threshold
 
         def predict(self, text):
             return types.SimpleNamespace(
@@ -49,9 +52,11 @@ def make_fake_model_module(fail_load):
 def use_fake_model(monkeypatch):
     """Install the fake model. Call again with fail_load=True to break loading."""
 
-    def install(fail_load=False):
+    def install(fail_load=False, high_alert_threshold=HIGH_ALERT_THRESHOLD):
         monkeypatch.setitem(
-            sys.modules, "triage.model", make_fake_model_module(fail_load)
+            sys.modules,
+            "triage.model",
+            make_fake_model_module(fail_load, high_alert_threshold),
         )
         st.cache_resource.clear()
 
@@ -91,6 +96,14 @@ def test_caution_sign_blocks_dispatch_until_clinician_confirms(use_fake_model):
     assert at.session_state["risk_source"] == "clinician"
     acknowledge(at)
     assert not button(at, "Dispatch Patient").disabled
+
+
+@pytest.mark.parametrize("threshold, expected", [(0.15, "🔴 HIGH"), (0.5, "🟠 MEDIUM")])
+def test_the_alert_threshold_comes_from_the_model(use_fake_model, threshold, expected):
+    # The fake model gives "demam" a 30% HIGH_RISK probability.
+    use_fake_model(high_alert_threshold=threshold)
+    at = assess(start(), "demam dan menggigil sejak kemarin")
+    assert at.metric[0].value == expected
 
 
 def test_lowering_the_risk_requires_a_reason(use_fake_model):

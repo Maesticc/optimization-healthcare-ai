@@ -62,13 +62,16 @@ def group_of(case: Case) -> str:
 
 
 def assess_texts(model, texts: list[str], progress: bool = True) -> dict[str, Assessment]:
-    """Assess every distinct text once."""
+    """Assess every distinct text once, with the model's own HIGH alert threshold."""
     unique = list(dict.fromkeys(texts))
     assessments = {}
     start = time.time()
     for done, text in enumerate(unique, start=1):
         prediction = model.predict(text)
-        assessments[text] = assess(text, prediction.probabilities, prediction.was_truncated)
+        assessments[text] = assess(
+            text, prediction.probabilities, prediction.was_truncated,
+            high_alert_threshold=model.high_alert_threshold,
+        )
         if progress and (done % 200 == 0 or done == len(unique)):
             print(f"  {done}/{len(unique)} texts ({time.time() - start:.0f}s)", flush=True)
     return assessments
@@ -158,7 +161,7 @@ def render_report(results: dict, header: dict, gate: dict | None = None) -> str:
     lines = [
         f"# Evaluation: {header['name']}",
         "",
-        f"- Model: `{header['model']}`",
+        f"- Model: `{header['model']}`, HIGH alert threshold {pct(header['high_alert_threshold'])}",
         f"- Date: {header['date']}",
         f"- Code version: `{header['commit']}`",
         "- Cases: " + ", ".join(f"{name} {r['cases']}" for name, r in results.items()),
@@ -358,6 +361,7 @@ def main(argv: list[str] | None = None) -> Path:
     header = {
         "name": name,
         "model": args.model.resolve().name,
+        "high_alert_threshold": model.high_alert_threshold,
         "date": date.today().isoformat(),
         "commit": code_version(),
         "limit": args.limit,

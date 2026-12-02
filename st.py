@@ -261,6 +261,7 @@ if st.session_state.patient is None:
                         text,
                         prediction.probabilities,
                         prediction.was_truncated,
+                        high_alert_threshold=model.high_alert_threshold,
                     )
 
                 st.session_state.patient = {
