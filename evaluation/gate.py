@@ -50,6 +50,11 @@ def _check(dataset, language, metric, before, now, better) -> dict:
     }
 
 
+def not_compared(results: dict, baseline_results: dict) -> list[str]:
+    """Dataset groups only one of the two runs has, so no check covers them."""
+    return sorted(set(results) ^ set(baseline_results))
+
+
 def compare(results: dict, baseline_results: dict) -> list[dict]:
     """One entry per check. Datasets missing from either run are skipped."""
     checks = []

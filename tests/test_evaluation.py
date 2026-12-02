@@ -54,9 +54,24 @@ def test_ktas_split_never_puts_the_same_text_in_dev_and_test():
 def test_symptom2disease_is_a_balanced_sample_of_mild_conditions():
     cases = load_dataset("symptom2disease")
     assert all(case.label == NOT_HIGH for case in cases)
-    per_condition = Counter(case.extra["condition"] for case in cases)
-    assert set(per_condition) == set(symptom2disease.MILD_CONDITIONS)
-    assert set(per_condition.values()) == {symptom2disease.PER_CONDITION}
+    per_group = Counter((case.extra["condition"], case.extra["split"]) for case in cases)
+    assert set(per_group) == {
+        (condition, split)
+        for condition in symptom2disease.MILD_CONDITIONS
+        for split in ("dev", "test")
+    }
+    assert set(per_group.values()) == {symptom2disease.PER_CONDITION}
+
+
+def test_symptom2disease_dev_never_repeats_a_test_description():
+    cases = load_dataset("symptom2disease")
+    for language in LANGUAGES:
+        texts = {
+            split: {" ".join(c.texts[language].casefold().split())
+                    for c in cases if c.extra["split"] == split}
+            for split in ("dev", "test")
+        }
+        assert not texts["dev"] & texts["test"]
 
 
 def test_vignettes_cover_every_risk_level():
@@ -194,6 +209,8 @@ def test_gate_skips_missing_datasets_and_missing_values():
     now = {"ktas-test": _labelled(0.5, 0.1), "vignettes": _labelled(0.9, 0.0)}
     checked = {(c["dataset"], c["metric"]) for c in gate.compare(now, before)}
     assert checked == {("ktas-test", "under_triage"), ("ktas-test", "agreement")}
+    # Skipped datasets are named, so a renamed group cannot drop out unnoticed.
+    assert gate.not_compared(now, before) == ["vignettes"]
 
 
 # --------------------------------------------------------------------------
@@ -215,8 +232,10 @@ def test_evaluation_runs_end_to_end(tmp_path):
     }
     saved = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
     groups = set(saved["results"])
-    assert {"symptom2disease", "vignettes"} <= groups
-    assert groups - {"symptom2disease", "vignettes"} <= {"ktas-dev", "ktas-test"}
+    assert "vignettes" in groups
+    assert groups <= {
+        "ktas-dev", "ktas-test", "symptom2disease-dev", "symptom2disease-test", "vignettes",
+    }
 
     # The same model against its own results passes the gate.
     again = evaluate.main([

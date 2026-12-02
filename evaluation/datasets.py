@@ -20,8 +20,8 @@ Datasets:
 - ktas: 1,267 real emergency-department complaints with expert triage levels
   (Moon et al. 2019, PLOS ONE, CC BY 4.0), split into dev (for deciding what
   to change) and test (for measuring it)
-- symptom2disease: 140 mild complaints that must not be rated HIGH
-  (Symptom2Disease, Kaggle, CC0)
+- symptom2disease: 280 mild complaints that must not be rated HIGH
+  (Symptom2Disease, Kaggle, CC0), split into dev and test like ktas
 - vignettes: 60 hand-written cases, including everyday Indonesian; the labels
   are drafts that still need clinician review
 

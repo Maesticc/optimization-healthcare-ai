@@ -8,8 +8,10 @@ Run from the repository root:
     python -m evaluation.evaluate --name new-rules \
         --compare evaluation/results/<baseline>/metrics.json
 
-KTAS is reported as two groups, ktas-dev and ktas-test. Only look at
-ktas-dev when deciding what to change; ktas-test shows whether it helped.
+KTAS and Symptom2Disease are each reported as a dev and a test group
+(ktas-dev, ktas-test, symptom2disease-dev, symptom2disease-test). Only look at
+the dev groups when deciding what to change; the test groups show whether it
+helped.
 
 With --compare, the run also checks that nothing got less safe than the
 baseline (see gate.py) and exits with status 1 if a check fails.
@@ -143,6 +145,12 @@ def render_gate(gate: dict) -> list[str]:
         "must not go up, for every dataset and language.",
         "",
     ]
+    if gate.get("not_compared"):
+        lines += [
+            "Not compared, because only one of the two runs has them: "
+            + ", ".join(gate["not_compared"]) + ".",
+            "",
+        ]
     if not changed:
         return lines + ["No checked metric changed.", ""]
     lines += [
@@ -374,6 +382,7 @@ def main(argv: list[str] | None = None) -> Path:
             "baseline": baseline["name"],
             "passed": all(check["passed"] for check in checks),
             "checks": checks,
+            "not_compared": gate_check.not_compared(results, baseline["results"]),
         }
     report = render_report(results, header, gate)
 
