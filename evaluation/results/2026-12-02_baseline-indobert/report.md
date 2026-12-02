@@ -2,8 +2,8 @@
 
 - Model: `finished_triage_model`
 - Date: 2026-12-02
-- Code version: `dfe821b`
-- Cases: ktas 1267, symptom2disease 140, vignettes 60
+- Code version: `3b915b9`
+- Cases: ktas-dev 528, ktas-test 739, symptom2disease 140, vignettes 60
 
 Each cell shows **AI only / AI + safety rules**. The second number is what the app shows.
 
@@ -11,8 +11,10 @@ Each cell shows **AI only / AI + safety rules**. The second number is what the a
 
 | Dataset | Language | Cases | HIGH recall | 95% CI (final) | Missed emergencies | Accuracy | Under-triage | Over-triage |
 |---|---|---:|---|---|---|---|---|---|
-| ktas | indonesian | 1267 | 0% / 37% | 31%-43% | 246 / 155 | 35% / 39% | 29% / 22% | 36% / 39% |
-| ktas | english | 1267 | 4% / 23% | 18%-28% | 236 / 190 | 39% / 39% | 33% / 27% | 28% / 33% |
+| ktas-dev | indonesian | 528 | 0% / 26% | 19%-34% | 120 / 89 | 34% / 37% | 25% / 19% | 41% / 44% |
+| ktas-dev | english | 528 | 8% / 29% | 22%-38% | 110 / 85 | 46% / 47% | 30% / 26% | 23% / 28% |
+| ktas-test | indonesian | 739 | 0% / 48% | 39%-56% | 126 / 66 | 35% / 40% | 32% / 24% | 33% / 36% |
+| ktas-test | english | 739 | 0% / 17% | 11%-24% | 126 / 105 | 34% / 34% | 35% / 28% | 30% / 37% |
 | vignettes | indonesian | 60 | 55% / 90% | 70%-97% | 9 / 2 | 47% / 58% | 23% / 12% | 30% / 30% |
 | vignettes | english | 60 | 65% / 100% | 84%-100% | 7 / 0 | 27% / 38% | 12% / 0% | 62% / 62% |
 
@@ -27,29 +29,48 @@ Each cell shows **AI only / AI + safety rules**. The second number is what the a
 
 | Dataset | Agreement |
 |---|---|
-| ktas | 64% / 59% |
+| ktas-dev | 61% / 52% |
+| ktas-test | 67% / 63% |
 | symptom2disease | 42% / 36% |
 | vignettes | 48% / 60% |
 
-Text-only ceiling for ktas: no text classifier can exceed 77% accuracy (Indonesian) or 77% (English), because identical texts carry different expected levels.
+Text-only ceiling for ktas-dev: no text classifier can exceed 79% accuracy (Indonesian) or 80% (English), because identical texts carry different expected levels.
+
+Text-only ceiling for ktas-test: no text classifier can exceed 75% accuracy (Indonesian) or 75% (English), because identical texts carry different expected levels.
 
 ## Confusion matrices (AI + safety rules)
 
-**ktas, indonesian** (rows: expected, columns: rated)
+**ktas-dev, indonesian** (rows: expected, columns: rated)
 
 | | HIGH | MEDIUM | LOW |
 |---|---:|---:|---:|
-| HIGH | 91 | 124 | 31 |
-| MEDIUM | 43 | 322 | 122 |
-| LOW | 11 | 445 | 78 |
+| HIGH | 31 | 87 | 2 |
+| MEDIUM | 17 | 152 | 11 |
+| LOW | 0 | 216 | 12 |
 
-**ktas, english** (rows: expected, columns: rated)
+**ktas-dev, english** (rows: expected, columns: rated)
 
 | | HIGH | MEDIUM | LOW |
 |---|---:|---:|---:|
-| HIGH | 56 | 144 | 46 |
-| MEDIUM | 91 | 242 | 154 |
-| LOW | 100 | 232 | 202 |
+| HIGH | 35 | 71 | 14 |
+| MEDIUM | 35 | 95 | 50 |
+| LOW | 40 | 71 | 117 |
+
+**ktas-test, indonesian** (rows: expected, columns: rated)
+
+| | HIGH | MEDIUM | LOW |
+|---|---:|---:|---:|
+| HIGH | 60 | 37 | 29 |
+| MEDIUM | 26 | 170 | 111 |
+| LOW | 11 | 229 | 66 |
+
+**ktas-test, english** (rows: expected, columns: rated)
+
+| | HIGH | MEDIUM | LOW |
+|---|---:|---:|---:|
+| HIGH | 21 | 73 | 32 |
+| MEDIUM | 56 | 147 | 104 |
+| LOW | 60 | 161 | 85 |
 
 **vignettes, indonesian** (rows: expected, columns: rated)
 
