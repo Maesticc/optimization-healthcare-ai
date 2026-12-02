@@ -16,10 +16,19 @@ are used at every risk level, short and long, so text length cannot predict
 the level. ESI 1-2 is HIGH_RISK, 3 is MEDIUM_RISK and 4-5 is LOW_RISK, as for
 KTAS in evaluation/. The evaluation sets are never used here.
 
+The Yale data has only complaint names, so the model cannot learn from it that
+"swollen joints for months" is not "a hot swollen joint with fever". The
+hand-written stories in `data/stories.csv` add that context: 100 topics, each
+told as a mild (LOW), an urgent (MEDIUM) and an emergency (HIGH) case in both
+languages. Their labels are the author's drafts and still need clinician
+review. Whole topics are held out for validation, and the training stories are
+repeated, as a few hundred sit next to tens of thousands of template sentences.
+
 Run from the repository root:
 
     python -m training.build_dataset                  # downloads the data once
     python -m training.build_dataset --per-label 4000
+    python -m training.build_dataset --story-repeats 0   # without the stories
 """
 
 from __future__ import annotations
@@ -31,8 +40,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from evaluation.datasets import read_csv, write_csv
-from training.arguments import open_fraction, positive_int
+from evaluation.datasets import LANGUAGES, read_csv, write_csv
+from training.arguments import non_negative_int, open_fraction, positive_int
 from triage.safety import HIGH, LOW, MEDIUM, RISK_LEVELS
 
 HERE = Path(__file__).resolve().parent
@@ -43,6 +52,8 @@ RAW_URL = (
     "hospital-triage-and-patient-history-data/resolve/main/full_data.parquet"
 )
 COMPLAINTS = YALE_DIR / "complaints.csv"
+STORIES = HERE / "data" / "stories.csv"
+STORY_VAL_TOPICS = 10
 OUT_DIR = HERE / "data" / "generated"
 
 ESI_TO_RISK = {"1": HIGH, "2": HIGH, "3": MEDIUM, "4": LOW, "5": LOW}
@@ -144,6 +155,34 @@ def load_visits():
     return [name[3:] for name in usable], flags, labels, complaints
 
 
+def read_stories() -> list[dict]:
+    return read_csv(STORIES)
+
+
+def story_rows(stories: list[dict], repeats: int, seed: int) -> tuple[list[dict], list[dict]]:
+    """Training and validation rows from the hand-written stories.
+
+    Whole topics go to validation, so the mild and the emergency version of
+    the same complaint never sit on both sides. `repeats` 0 leaves them out.
+    """
+    if repeats == 0:
+        return [], []
+    topics = sorted({story["topic"] for story in stories})
+    held_out = set(random.Random(seed).sample(topics, min(STORY_VAL_TOPICS, len(topics) - 1)))
+    train, val = [], []
+    for story in stories:
+        rows = [
+            {"visit_id": story["story_id"], "label": story["label"], "language": language,
+             "template": "story", "text": story[language]}
+            for language in LANGUAGES
+        ]
+        if story["topic"] in held_out:
+            val += rows
+        else:
+            train += rows * repeats
+    return train, val
+
+
 def validation_count(visits: int, val_share: float) -> int:
     """How many visits go to validation; both sets must keep at least one."""
     count = round(visits * val_share)
@@ -155,7 +194,9 @@ def validation_count(visits: int, val_share: float) -> int:
     return count
 
 
-def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list[dict], dict]:
+def build(
+    per_label: int, val_share: float, seed: int, story_repeats: int
+) -> tuple[list[dict], list[dict], dict]:
     import numpy as np
 
     names, flags, labels, complaints = load_visits()
@@ -184,12 +225,17 @@ def build(per_label: int, val_share: float, seed: int) -> tuple[list[dict], list
                 "template": template, "text": text,
             })
 
+    story_train, story_val = story_rows(read_stories(), story_repeats, seed)
+    train += story_train
+    val += story_val
+
     summary = {
         "visits_available": int(usable.sum()),
         "visits_sampled": len(sampled),
         "per_label": dict(Counter(label for _, label in sampled)),
         "train_rows": len(train),
         "val_rows": len(val),
+        "story_rows": {"train": len(story_train), "val": len(story_val), "repeats": story_repeats},
         "seed": seed,
     }
     return train, val, summary
@@ -201,13 +247,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="visits sampled per risk level (each gives 2 sentences)")
     parser.add_argument("--val-share", type=open_fraction, default=0.05,
                         help="share of the visits kept for validation")
+    parser.add_argument("--story-repeats", type=non_negative_int, default=4,
+                        help="times each training story is used (0 leaves the stories out)")
     parser.add_argument("--seed", type=int, default=SEED)
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
-    train, val, summary = build(args.per_label, args.val_share, args.seed)
+    train, val, summary = build(args.per_label, args.val_share, args.seed, args.story_repeats)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     write_csv(OUT_DIR / "train.csv", train, COLUMNS)
     write_csv(OUT_DIR / "val.csv", val, COLUMNS)

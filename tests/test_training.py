@@ -3,11 +3,12 @@ No downloaded data needed; only the train.py checks need PyTorch."""
 
 import argparse
 import math
+from collections import defaultdict
 
 import pytest
 
 from evaluation.build.ktas import KTAS_TO_RISK
-from evaluation.datasets import read_csv
+from evaluation.datasets import LANGUAGES, load_all, read_csv
 from training import arguments, build_dataset, tune_threshold
 from triage.safety import HIGH, LOW, MEDIUM, assess
 
@@ -107,6 +108,7 @@ def test_no_threshold_when_the_target_cannot_be_met():
     ["--val-share", "0"],
     ["--val-share", "1"],
     ["--val-share", "nan"],
+    ["--story-repeats", "-1"],
 ])
 def test_build_dataset_rejects_bad_values(argv):
     with pytest.raises(SystemExit):
@@ -115,7 +117,7 @@ def test_build_dataset_rejects_bad_values(argv):
 
 def test_build_dataset_defaults_are_valid():
     args = build_dataset.parse_args([])
-    assert (args.per_label, args.val_share) == (8000, 0.05)
+    assert (args.per_label, args.val_share, args.story_repeats) == (8000, 0.05, 4)
 
 
 def test_validation_split_keeps_both_sets():
@@ -188,3 +190,42 @@ def test_train_rejects_bad_values(argv):
 
     with pytest.raises(SystemExit):
         train.parse_args(argv)
+
+
+# --------------------------------------------------------------------------
+# Hand-written stories
+# --------------------------------------------------------------------------
+
+def test_every_story_topic_has_a_mild_an_urgent_and_an_emergency_version():
+    stories = build_dataset.read_stories()
+    assert len({story["story_id"] for story in stories}) == len(stories)
+    by_topic = defaultdict(list)
+    for story in stories:
+        assert story["english"].strip() and story["indonesian"].strip()
+        by_topic[story["topic"]].append(story["label"])
+    assert all(sorted(labels) == sorted([HIGH, MEDIUM, LOW]) for labels in by_topic.values())
+
+
+def test_stories_never_repeat_an_evaluation_case():
+    def normal(text):
+        return " ".join(text.casefold().split())
+
+    evaluation = {normal(case.texts[language]) for case in load_all() for language in LANGUAGES}
+    for story in build_dataset.read_stories():
+        for language in LANGUAGES:
+            assert normal(story[language]) not in evaluation, story["story_id"]
+
+
+def test_story_rows_keep_whole_topics_out_of_training():
+    stories = [
+        {"story_id": f"{topic}-{label}", "topic": topic, "label": label,
+         "english": "e", "indonesian": "i"}
+        for topic in "abcdefghijkl" for label in (LOW, MEDIUM, HIGH)
+    ]
+    train, val = build_dataset.story_rows(stories, repeats=3, seed=1)
+    val_topics = {row["visit_id"].split("-")[0] for row in val}
+    train_topics = {row["visit_id"].split("-")[0] for row in train}
+    assert val_topics and not val_topics & train_topics
+    # repeats x languages x levels x topics
+    assert len(train) == 3 * 2 * 3 * len(train_topics)
+    assert build_dataset.story_rows(stories, repeats=0, seed=1) == ([], [])
