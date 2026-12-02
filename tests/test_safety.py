@@ -6,6 +6,7 @@ from triage.safety import (
     HIGH_ALERT_THRESHOLD,
     LOW,
     MEDIUM,
+    SICK_INFANT,
     STROKE,
     STROKE_UNCLEAR,
     assess,
@@ -448,3 +449,69 @@ def test_choking_while_still_speaking_is_caution():
     text = "tersedak tapi masih bisa bicara"
     assert find_red_flags(text) == []
     assert "choking episode / tersedak" in find_caution_flags(text)
+
+
+# --------------------------------------------------------------------------
+# Gaps found by the bilingual evaluation (KTAS dev split and vignettes)
+# --------------------------------------------------------------------------
+
+ALTERED = "altered consciousness / penurunan kesadaran"
+BLEEDING = "severe bleeding / perdarahan hebat"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("perubahan kesadaran", ALTERED),
+    ("altered mental state", ALTERED),
+    ("kesadaran menurun sejak pagi", ALTERED),
+    ("drowsy and less alert", ALTERED),
+    ("kakek susah dibangunkan", ALTERED),
+    ("grandpa is hard to wake up", ALTERED),
+    ("loss of consciousness", UNCONSCIOUS),
+    ("pain in the front of the chest", CHEST),
+    ("discomfort on the left side of my chest", CHEST),
+    ("dada terasa tidak nyaman", CHEST),
+    ("rasa tidak nyaman di dada", CHEST),
+    ("hamil 7 bulan, keluar darah banyak dari jalan lahir", BLEEDING),
+    ("lukanya berdarah terus", BLEEDING),
+    ("kadar oksigen rendah", NOT_BREATHING),
+    ("low oxygen level", NOT_BREATHING),
+    ("Bayi saya umur 2 bulan demam 39 derajat", SICK_INFANT),
+    ("bayi 3 minggu demam", SICK_INFANT),
+    ("my 6-week-old has a fever", SICK_INFANT),
+    ("bayinya lemas dan tidak mau menyusu", SICK_INFANT),
+    ("the baby is floppy and won't feed", SICK_INFANT),
+    ("lemah di sisi kiri tubuh", STROKE),
+    ("weakness on the left side of the body", STROKE),
+    ("weakness of the right half of the body", STROKE),
+    ("lemah separuh badan kanan", STROKE),
+])
+def test_gaps_found_by_the_evaluation_are_red(text, expected):
+    assert expected in find_red_flags(text)
+
+
+@pytest.mark.parametrize("text", [
+    "tidak ada perubahan kesadaran",
+    "pain in the left chest wall",
+    "nyeri dinding dada kiri",
+    "bayi saya demam tapi tidak lemas dan masih mau menyusu",
+    "bayi 8 bulan demam",
+    "anak saya umur 3 tahun demam",
+    "lukanya berdarah sedikit",
+    "saya bingung mau minum obat apa",
+    "feses saya sangat berdarah",
+    "darah rendah sejak dulu",
+])
+def test_close_variants_stay_below_red(text):
+    assert find_red_flags(text) == []
+
+
+def test_long_standing_one_sided_weakness_is_caution():
+    text = "lemah separuh badan sejak lama"
+    assert STROKE not in find_red_flags(text)
+    assert STROKE_UNCLEAR in find_caution_flags(text)
+
+
+@pytest.mark.parametrize("text", ["kakek linglung", "she seems confused"])
+def test_confusion_needs_review(text):
+    assert find_red_flags(text) == []
+    assert "confusion / linglung" in find_caution_flags(text)

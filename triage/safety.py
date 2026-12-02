@@ -68,6 +68,15 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"(?:nyeri|sakit|berat|tertekan|tertindih|diremas|ditekan|ditusuk)",
         r"\bchest\s+(?:pain|tightness|pressure|discomfort)",
         r"\bpain\s+in\s+(?:the\s+|my\s+|his\s+|her\s+)?chest\b",
+        # "pain in the front of the chest", "discomfort on the left side of
+        # my chest"; chest WALL pain stays out, as "nyeri dinding dada" does.
+        r"\b(?:pain|discomfort|pressure|tightness|heaviness)\s+(?:in|on|across|all\s+over)\s+"
+        r"(?:the\s+|my\s+|his\s+|her\s+)?(?:(?:front|middle|centre|center|left\s+side|"
+        r"right\s+side)\s+of\s+(?:the\s+|my\s+|his\s+|her\s+)?|left\s+|right\s+)?"
+        r"chest\b(?!\s+wall)",
+        rf"\bdada(?:nya)?\s+(?:bagian\s+depan\s+|kiri\s+|kanan\s+)?(?:terasa\s+|rasanya\s+)?"
+        rf"{_NOT_ID}\s+(?:nyaman|enak)\b",
+        rf"\b(?:rasa\s+)?{_NOT_ID}\s+(?:nyaman|enak)\s+(?:di|pada)\s+(?:bagian\s+)?dada\b",
         r"\bangina\b",
         r"\bserangan\s+jantung\b",
         r"\bheart\s+attack\b",
@@ -93,6 +102,11 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"\bmegap[-\s]?megap\b",
         r"\btersengal-sengal\b",
         rf"\bsesak\s+(?:{_NAPAS}\s+)?(?:sekali|banget|bgt|berat|hebat|parah)\b",
+        r"\b(?:saturasi|kadar)\s+oksigen(?:nya)?\s+(?:darah\s+)?(?:rendah|turun|menurun|drop)\b",
+        r"\bdesaturasi\b",
+        r"\blow\s+(?:blood\s+)?(?:oxygen|o2)(?:\s+(?:level|saturation|sats?))?\b",
+        r"\b(?:oxygen|o2)\s+(?:level|saturation|sats?)\s+(?:is\s+)?(?:low|dropping|falling)\b",
+        r"\bdesaturat",
         rf"\b(?:sampai|sampe)\s+{_NOT_ID}\s+bisa\s+(?:bicara|ngomong)\b",
         r"\b(?:bibir|wajah|muka|kulit)(?:nya)?\s+(?:membiru|biru|kebiruan)\b",
         rf"\b(?:not|no|stopped|isn'?t|can'?t|cannot|can\s+not|unable\s+to)\s+"
@@ -110,7 +124,7 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         rf"\b{_NOT_ID}\s+bangun(?:-bangun|2)\b",
         r"\b(?:won'?t|will\s+not|doesn'?t|does\s+not|can'?t|cannot)\s+wake\s+"
         r"(?:up|him|her|them)\b",
-        r"\b(?:hilang|penurunan)\s+kesadaran\b",
+        r"\bhilang\s+kesadaran\b",
         r"\bpingsan\b",
         r"\bkolaps\b",
         r"\bunconscious\b",
@@ -119,8 +133,25 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"\bnot\s+(?:responsive|responding)\b",
         r"\bcollapsed\b",
         r"\bpassed\s+out\b",
-        r"\blost\s+consciousness\b",
+        r"\b(?:lost|loss\s+of)\s+consciousness\b",
         r"\bfaint(?:ed|ing)\b",
+    ],
+    # Found by the evaluation: KTAS experts rated "altered mental state" HIGH
+    # in 25 of 26 development cases, and the rules did not recognise it.
+    "altered consciousness / penurunan kesadaran": [
+        r"\b(?:perubahan|penurunan|gangguan)\s+kesadaran\b",
+        r"\bkesadaran(?:nya)?\s+(?:menurun|turun|berkurang|terganggu|berubah)\b",
+        r"\b(?:linglung|bingung)\s+mendadak\b",
+        rf"\b{_SUDDEN_ID}\s+(?:linglung|bingung)\b",
+        r"\b(?:susah|sulit|sukar)\s+(?:di)?bangun(?:kan|in)\b",
+        r"\bdelirium\b",
+        r"\baltered\s+(?:mental\s+(?:state|status)|consciousness|mentation|"
+        r"level\s+of\s+consciousness)\b",
+        r"\b(?:decreased|reduced|declining|lowered|impaired|depressed)\s+"
+        r"(?:level\s+of\s+)?consciousness\b",
+        r"\b(?:less|not)\s+alert\b",
+        r"\b(?:hard|difficult)\s+to\s+(?:wake|rouse)\b",
+        r"\b(?:sudden(?:ly)?|acute(?:ly)?)\s+confus",
     ],
     # Individual stroke signs (face, speech, limb) are judged by
     # _stroke_level() because they need onset context. An explicit mention of
@@ -153,6 +184,9 @@ RED_FLAG_PATTERNS: dict[str, list[str]] = {
         r"\bdarah(?:nya)?\s+(?:keluar|mengalir|ngucur|mengucur|muncrat)\s+(?:terus\s+)?"
         rf"(?:deras|deres|banyak|terus|{_NOT_ID}\s+(?:mau\s+)?berhenti)",
         rf"\bdarah(?:nya)?\s+(?:mengucur|muncrat|{_NOT_ID}\s+(?:mau\s+)?berhenti)",
+        rf"\bkeluar\s+darah\s+(?:yang\s+)?(?:sangat\s+|cukup\s+)?(?:banyak|deras|deres|"
+        rf"terus(?:-menerus)?|{_NOT_ID}\s+(?:mau\s+)?berhenti)",
+        r"\bberdarah\s+(?:banyak|hebat|deras|deres|terus(?:-menerus)?)\b",
         r"\bmuntah\s+darah\b",
         r"\b(?:severe|heavy|massive|uncontrolled|uncontrollable|profuse)\s+bleeding\b",
         r"\bbleeding\s+(?:a\s+lot|badly|heavily|profusely|(?:that\s+)?won'?t\s+stop|"
@@ -236,6 +270,12 @@ CAUTION_PATTERNS: dict[str, list[str]] = {
         r"\b(?:tersedak|keselek)\b",
         r"\bchok(?:ing|ed)\b",
     ],
+    "confusion / linglung": [
+        r"\blinglung\b",
+        r"\b(?:kesadaran|keadaan)\s+bingung\b",
+        r"\bconfus(?:ed|ion)\b",
+        r"\bdisorient",
+    ],
     "passive suicidal thoughts / ingin mati": [
         r"\b(?:ingin|pengin|pengen|pingin|kepingin|mau)\s+mati\b(?!\s+rasa)",
         r"\bwant(?:s|ed)?\s+to\s+die\b",
@@ -298,8 +338,10 @@ def _find(text: str, compiled: dict[str, list[re.Pattern]]) -> list[str]:
 # Stroke signs need onset context
 # --------------------------------------------------------------------------
 # One stroke sign with a sudden/recent onset, or two different signs, is RED.
-# A single sign without onset, or signs described as long-standing ("pelo
-# dari kecil", "lemes habis olahraga"), is CAUTION: a clinician decides.
+# Weakness of one whole side of the body is RED on its own: KTAS experts rated
+# it HIGH in 7 of 9 development cases. A single face, speech or limb sign
+# without onset, or any sign described as long-standing ("pelo dari kecil",
+# "lemes habis olahraga"), is CAUTION: a clinician decides.
 
 STROKE = "stroke signs / tanda stroke"
 STROKE_UNCLEAR = "possible stroke sign, onset unclear / kemungkinan tanda stroke"
@@ -321,15 +363,33 @@ STROKE_SIGN_PATTERNS: dict[str, list[str]] = {
         r"\b(?:can'?t|cannot|unable\s+to)\s+(?:speak|talk)\b",
     ],
     "limb": [
-        rf"\b{_WEAK_ID}\s+(?:separuh|sebelah|satu\s+sisi)",
         rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
         rf"\b{_SUDDEN_ID}\s+{_LIMB_ID}\s+{_SIDE_ID}\s+{_WEAK_ID}",
         rf"\b{_LIMB_ID}\s+{_SIDE_ID}\s+{_NOT_ID}\s+bisa\s+(?:di)?(?:angkat|gerak(?:kan|in)?)",
-        r"\b(?:one[-\s]sided|sudden)\s+(?:weakness|numbness|paralysis)",
-        r"\b(?:left|right)\s+(?:arm|leg|side)\s+(?:is\s+|went\s+|suddenly\s+|feels\s+)*"
+        r"\bsudden\s+(?:weakness|numbness|paralysis)",
+        r"\b(?:left|right)\s+(?:arm|leg)\s+(?:is\s+|went\s+|suddenly\s+|feels\s+)*"
         r"(?:weak|numb|paralyzed|paralysed|limp)\b",
+        r"\b(?:left|right)\s+(?:arm|leg|hand)\s+(?:weakness|numbness|paralysis)\b",
         rf"\b(?:can'?t|cannot|unable\s+to)\s+(?:move|lift)\s+{_PRONOUN_EN}(?:left|right)\s+"
-        r"(?:arm|leg|side)\b",
+        r"(?:arm|leg)\b",
+    ],
+    # Weakness of one whole side of the body (hemiparesis).
+    "side": [
+        rf"\b{_WEAK_ID}\s+(?:separuh|setengah|sebelah|satu\s+sisi)",
+        rf"\b{_WEAK_ID}\s+(?:di\s+|pada\s+)?(?:sisi|bagian)\s+(?:badan\s+|tubuh\s+)?"
+        rf"(?:sebelah\s+)?{_SIDE_ID}",
+        rf"\b(?:separuh|setengah)\s+(?:badan|tubuh)(?:nya)?\s+(?:{_SIDE_ID}\s+)?"
+        rf"(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
+        rf"\b(?:badan|tubuh)(?:nya)?\s+(?:sebelah|sisi)\s+{_SIDE_ID}\s+(?:{_SUDDEN_ID}\s+)?{_WEAK_ID}",
+        r"\bone[-\s]sided\s+(?:weakness|numbness|paralysis)",
+        r"\b(?:weakness|numbness|paralysis)\s+(?:on|of|in)\s+(?:the\s+)?(?:left|right|one)\s+"
+        r"(?:side|half)\b",
+        r"\b(?:left|right)[-\s]sided\s+(?:weakness|numbness|paralysis)\b",
+        r"\b(?:left|right)\s+side\s+(?:of\s+(?:the\s+|my\s+|his\s+|her\s+)?body\s+)?"
+        r"(?:is\s+|went\s+|suddenly\s+|feels\s+)*(?:weak|numb|paralyzed|paralysed|limp)\b",
+        rf"\b(?:can'?t|cannot|unable\s+to)\s+(?:move|lift)\s+{_PRONOUN_EN}(?:left|right)\s+side\b",
+        r"\bhemipare(?:sis|tic)\b",
+        r"\bhemipleg",
     ],
 }
 
@@ -387,7 +447,8 @@ def _stroke_level(text: str) -> str | None:
       CAUTION because "tapi" splits the clause; "pelo dari kecil, tadi pagi
       batuk" stays CAUTION);
     * otherwise an onset in the same or a neighbouring clause makes it acute
-      ("Tiba-tiba, bicaranya pelo", "bicara pelo, sejak 1 jam lalu").
+      ("Tiba-tiba, bicaranya pelo", "bicara pelo, sejak 1 jam lalu"), and
+      weakness of a whole side of the body is acute even without one.
     Any acute sign, or two different non-chronic signs, is RED. Any other
     sign is CAUTION.
     """
@@ -405,7 +466,7 @@ def _stroke_level(text: str) -> str | None:
                 return "red"
             continue
         nearby = text[spans[max(i - 1, 0)][0]:spans[min(i + 1, len(spans) - 1)][1]]
-        if _ONSET.search(nearby):
+        if kind == "side" or _ONSET.search(nearby):
             return "red"
         new_kinds.add(kind)
 
@@ -414,11 +475,60 @@ def _stroke_level(text: str) -> str | None:
     return "caution"
 
 
+# --------------------------------------------------------------------------
+# Sick young infants
+# --------------------------------------------------------------------------
+# Found by the evaluation: "Bayi saya umur 2 bulan demam 39 derajat, lemas dan
+# tidak mau menyusu" was rated MEDIUM. A fever at 3 months or younger, or an
+# infant who is floppy or not feeding, needs emergency care.
+
+SICK_INFANT = "sick young infant / bayi sakit berat"
+
+_INFANT = re.compile(
+    r"\b(?:bayi(?:nya)?|bab(?:y|ies)|infants?|newborns?|neonat\w*)\b", re.IGNORECASE
+)
+_YOUNG_INFANT_AGE = re.compile(
+    r"\b(?:baru\s+lahir|newborn|neonat\w*|"
+    r"(?:umur|usia|bayi(?:nya)?)\s+(?:\d{1,2}\s+(?:hari|minggu)|[0-3]\s+bulan)|"
+    r"\d{1,2}[-\s](?:days?|weeks?)[-\s]old|[0-3][-\s]months?[-\s]old)\b",
+    re.IGNORECASE,
+)
+_FEVER = re.compile(r"\b(?:demam|panas|fever|febrile)\b", re.IGNORECASE)
+_INFANT_DANGER = re.compile(
+    r"\b(?:lemas|lemes|lemah|lunglai|"
+    rf"{_NOT_ID}\s+mau\s+(?:menyusu|nyusu|netek|minum|makan)|"
+    r"(?:susah|sulit)\s+dibangunkan|floppy|limp|lethargic|"
+    r"won'?t\s+(?:feed|eat|drink|wake)|not\s+feeding|"
+    r"refus(?:es|ing)\s+(?:to\s+)?(?:feed|eat|drink))\b",
+    re.IGNORECASE,
+)
+_SENTENCE_BREAK = re.compile(r"[.;!?\n]")
+
+
+def _present(pattern: re.Pattern, text: str) -> bool:
+    return any(not _is_negated(text, m.start()) for m in pattern.finditer(text))
+
+
+def _sick_infant(text: str) -> bool:
+    """An infant who is floppy or not feeding, or one of 3 months or younger with a fever."""
+    for sentence in _SENTENCE_BREAK.split(text):
+        young = _YOUNG_INFANT_AGE.search(sentence)
+        if not (young or _INFANT.search(sentence)):
+            continue
+        if _present(_INFANT_DANGER, sentence):
+            return True
+        if young and _present(_FEVER, sentence):
+            return True
+    return False
+
+
 def find_red_flags(text: str) -> list[str]:
     """Names of RED symptom groups mentioned (and not negated) in `text`."""
     found = _find(text, _COMPILED_RED)
     if STROKE not in found and _stroke_level(text) == "red":
         found.append(STROKE)
+    if _sick_infant(text):
+        found.append(SICK_INFANT)
     return found
 
 
