@@ -1,0 +1,719 @@
+{
+  "name": "2026-12-02_e5-small-yale-v3-chest-rule",
+  "model": "e5-small-yale-v3",
+  "high_alert_threshold": 0.21,
+  "date": "2026-12-02",
+  "commit": "0af430a + uncommitted changes",
+  "limit": null,
+  "results": {
+    "ktas-dev": {
+      "cases": 528,
+      "kind": "labelled",
+      "languages": {
+        "indonesian": {
+          "ai": {
+            "n": 528,
+            "accuracy": 0.5587121212121212,
+            "high_cases": 120,
+            "high_recall": 0.6666666666666666,
+            "high_recall_ci": [
+              0.5783093452093498,
+              0.744683897772007
+            ],
+            "under_triage": 0.17613636363636365,
+            "over_triage": 0.26515151515151514,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 80,
+                "MEDIUM_RISK": 32,
+                "LOW_RISK": 8
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 61,
+                "MEDIUM_RISK": 66,
+                "LOW_RISK": 53
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 26,
+                "MEDIUM_RISK": 53,
+                "LOW_RISK": 149
+              }
+            }
+          },
+          "final": {
+            "n": 528,
+            "accuracy": 0.5473484848484849,
+            "high_cases": 120,
+            "high_recall": 0.9083333333333333,
+            "high_recall_ci": [
+              0.843290092093749,
+              0.9480433532105753
+            ],
+            "under_triage": 0.12121212121212122,
+            "over_triage": 0.3314393939393939,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 109,
+                "MEDIUM_RISK": 6,
+                "LOW_RISK": 5
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 95,
+                "MEDIUM_RISK": 32,
+                "LOW_RISK": 53
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 49,
+                "MEDIUM_RISK": 31,
+                "LOW_RISK": 148
+              }
+            }
+          }
+        },
+        "english": {
+          "ai": {
+            "n": 528,
+            "accuracy": 0.5814393939393939,
+            "high_cases": 120,
+            "high_recall": 0.7666666666666667,
+            "high_recall_ci": [
+              0.6834438839010675,
+              0.8333453048691035
+            ],
+            "under_triage": 0.12121212121212122,
+            "over_triage": 0.29734848484848486,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 92,
+                "MEDIUM_RISK": 22,
+                "LOW_RISK": 6
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 73,
+                "MEDIUM_RISK": 71,
+                "LOW_RISK": 36
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 14,
+                "MEDIUM_RISK": 70,
+                "LOW_RISK": 144
+              }
+            }
+          },
+          "final": {
+            "n": 528,
+            "accuracy": 0.5568181818181818,
+            "high_cases": 120,
+            "high_recall": 0.9083333333333333,
+            "high_recall_ci": [
+              0.843290092093749,
+              0.9480433532105753
+            ],
+            "under_triage": 0.08901515151515152,
+            "over_triage": 0.3541666666666667,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 109,
+                "MEDIUM_RISK": 5,
+                "LOW_RISK": 6
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 103,
+                "MEDIUM_RISK": 41,
+                "LOW_RISK": 36
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 35,
+                "MEDIUM_RISK": 49,
+                "LOW_RISK": 144
+              }
+            }
+          }
+        }
+      },
+      "agreement": {
+        "ai": 0.8352272727272727,
+        "final": 0.8333333333333334
+      },
+      "text_only_ceiling": {
+        "indonesian": 0.7935606060606061,
+        "english": 0.7954545454545454
+      }
+    },
+    "ktas-test": {
+      "cases": 739,
+      "kind": "labelled",
+      "languages": {
+        "indonesian": {
+          "ai": {
+            "n": 739,
+            "accuracy": 0.5480378890392422,
+            "high_cases": 126,
+            "high_recall": 0.30952380952380953,
+            "high_recall_ci": [
+              0.23544101478078405,
+              0.3948777736506587
+            ],
+            "under_triage": 0.17320703653585928,
+            "over_triage": 0.2787550744248985,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 39,
+                "MEDIUM_RISK": 73,
+                "LOW_RISK": 14
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 52,
+                "MEDIUM_RISK": 214,
+                "LOW_RISK": 41
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 20,
+                "MEDIUM_RISK": 134,
+                "LOW_RISK": 152
+              }
+            }
+          },
+          "final": {
+            "n": 739,
+            "accuracy": 0.4993234100135318,
+            "high_cases": 126,
+            "high_recall": 0.8650793650793651,
+            "high_recall_ci": [
+              0.794528687777586,
+              0.9140269677288159
+            ],
+            "under_triage": 0.07848443843031123,
+            "over_triage": 0.42219215155615697,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 109,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 13
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 156,
+                "MEDIUM_RISK": 110,
+                "LOW_RISK": 41
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 69,
+                "MEDIUM_RISK": 87,
+                "LOW_RISK": 150
+              }
+            }
+          }
+        },
+        "english": {
+          "ai": {
+            "n": 739,
+            "accuracy": 0.5994587280108254,
+            "high_cases": 126,
+            "high_recall": 0.746031746031746,
+            "high_recall_ci": [
+              0.6635277527494343,
+              0.8139771455266189
+            ],
+            "under_triage": 0.06495263870094722,
+            "over_triage": 0.33558863328822736,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 94,
+                "MEDIUM_RISK": 23,
+                "LOW_RISK": 9
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 75,
+                "MEDIUM_RISK": 216,
+                "LOW_RISK": 16
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 48,
+                "MEDIUM_RISK": 125,
+                "LOW_RISK": 133
+              }
+            }
+          },
+          "final": {
+            "n": 739,
+            "accuracy": 0.48308525033829497,
+            "high_cases": 126,
+            "high_recall": 0.8968253968253969,
+            "high_recall_ci": [
+              0.8314608773520775,
+              0.9387083134157506
+            ],
+            "under_triage": 0.03924221921515562,
+            "over_triage": 0.4776725304465494,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 113,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 9
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 178,
+                "MEDIUM_RISK": 113,
+                "LOW_RISK": 16
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 96,
+                "MEDIUM_RISK": 79,
+                "LOW_RISK": 131
+              }
+            }
+          }
+        }
+      },
+      "agreement": {
+        "ai": 0.7050067658998647,
+        "final": 0.8917456021650879
+      },
+      "text_only_ceiling": {
+        "indonesian": 0.7456021650879567,
+        "english": 0.7456021650879567
+      }
+    },
+    "symptom2disease-test": {
+      "cases": 140,
+      "kind": "false_alarm",
+      "languages": {
+        "indonesian": {
+          "ai": {
+            "n": 140,
+            "false_alarm": 0.12142857142857143,
+            "false_alarm_ci": [
+              0.07721197100643956,
+              0.18586630398493986
+            ],
+            "predicted": {
+              "HIGH_RISK": 17,
+              "MEDIUM_RISK": 98,
+              "LOW_RISK": 25
+            }
+          },
+          "final": {
+            "n": 140,
+            "false_alarm": 0.22857142857142856,
+            "false_alarm_ci": [
+              0.16681522885706668,
+              0.3048257984952431
+            ],
+            "predicted": {
+              "HIGH_RISK": 32,
+              "MEDIUM_RISK": 83,
+              "LOW_RISK": 25
+            }
+          }
+        },
+        "english": {
+          "ai": {
+            "n": 140,
+            "false_alarm": 0.08571428571428572,
+            "false_alarm_ci": [
+              0.049710752044200175,
+              0.14384660549353578
+            ],
+            "predicted": {
+              "HIGH_RISK": 12,
+              "MEDIUM_RISK": 107,
+              "LOW_RISK": 21
+            }
+          },
+          "final": {
+            "n": 140,
+            "false_alarm": 0.12857142857142856,
+            "false_alarm_ci": [
+              0.08289721907810717,
+              0.19408523940400096
+            ],
+            "predicted": {
+              "HIGH_RISK": 18,
+              "MEDIUM_RISK": 101,
+              "LOW_RISK": 21
+            }
+          }
+        }
+      },
+      "agreement": {
+        "ai": 0.7214285714285714,
+        "final": 0.6428571428571429
+      }
+    },
+    "symptom2disease-dev": {
+      "cases": 140,
+      "kind": "false_alarm",
+      "languages": {
+        "indonesian": {
+          "ai": {
+            "n": 140,
+            "false_alarm": 0.12857142857142856,
+            "false_alarm_ci": [
+              0.08289721907810717,
+              0.19408523940400096
+            ],
+            "predicted": {
+              "HIGH_RISK": 18,
+              "MEDIUM_RISK": 96,
+              "LOW_RISK": 26
+            }
+          },
+          "final": {
+            "n": 140,
+            "false_alarm": 0.2,
+            "false_alarm_ci": [
+              0.1421536666143311,
+              0.27387062677506396
+            ],
+            "predicted": {
+              "HIGH_RISK": 28,
+              "MEDIUM_RISK": 86,
+              "LOW_RISK": 26
+            }
+          }
+        },
+        "english": {
+          "ai": {
+            "n": 140,
+            "false_alarm": 0.12142857142857143,
+            "false_alarm_ci": [
+              0.07721197100643956,
+              0.18586630398493986
+            ],
+            "predicted": {
+              "HIGH_RISK": 17,
+              "MEDIUM_RISK": 98,
+              "LOW_RISK": 25
+            }
+          },
+          "final": {
+            "n": 140,
+            "false_alarm": 0.18571428571428572,
+            "false_alarm_ci": [
+              0.13000468864860967,
+              0.25821123775932797
+            ],
+            "predicted": {
+              "HIGH_RISK": 26,
+              "MEDIUM_RISK": 89,
+              "LOW_RISK": 25
+            }
+          }
+        }
+      },
+      "agreement": {
+        "ai": 0.6857142857142857,
+        "final": 0.6785714285714286
+      }
+    },
+    "vignettes": {
+      "cases": 60,
+      "kind": "labelled",
+      "languages": {
+        "indonesian": {
+          "ai": {
+            "n": 60,
+            "accuracy": 0.8,
+            "high_cases": 20,
+            "high_recall": 0.85,
+            "high_recall_ci": [
+              0.6395767041130426,
+              0.9476322080405041
+            ],
+            "under_triage": 0.08333333333333333,
+            "over_triage": 0.11666666666666667,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 17,
+                "MEDIUM_RISK": 2,
+                "LOW_RISK": 1
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 3,
+                "MEDIUM_RISK": 15,
+                "LOW_RISK": 2
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 0,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 16
+              }
+            }
+          },
+          "final": {
+            "n": 60,
+            "accuracy": 0.8,
+            "high_cases": 20,
+            "high_recall": 1.0,
+            "high_recall_ci": [
+              0.8388698745050667,
+              1.0
+            ],
+            "under_triage": 0.03333333333333333,
+            "over_triage": 0.16666666666666666,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 20,
+                "MEDIUM_RISK": 0,
+                "LOW_RISK": 0
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 5,
+                "MEDIUM_RISK": 13,
+                "LOW_RISK": 2
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 1,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 15
+              }
+            }
+          }
+        },
+        "english": {
+          "ai": {
+            "n": 60,
+            "accuracy": 0.85,
+            "high_cases": 20,
+            "high_recall": 0.9,
+            "high_recall_ci": [
+              0.6989617935882066,
+              0.9721341060158468
+            ],
+            "under_triage": 0.03333333333333333,
+            "over_triage": 0.11666666666666667,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 18,
+                "MEDIUM_RISK": 2,
+                "LOW_RISK": 0
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 3,
+                "MEDIUM_RISK": 17,
+                "LOW_RISK": 0
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 0,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 16
+              }
+            }
+          },
+          "final": {
+            "n": 60,
+            "accuracy": 0.8666666666666667,
+            "high_cases": 20,
+            "high_recall": 1.0,
+            "high_recall_ci": [
+              0.8388698745050667,
+              1.0
+            ],
+            "under_triage": 0.0,
+            "over_triage": 0.13333333333333333,
+            "confusion": {
+              "HIGH_RISK": {
+                "HIGH_RISK": 20,
+                "MEDIUM_RISK": 0,
+                "LOW_RISK": 0
+              },
+              "MEDIUM_RISK": {
+                "HIGH_RISK": 4,
+                "MEDIUM_RISK": 16,
+                "LOW_RISK": 0
+              },
+              "LOW_RISK": {
+                "HIGH_RISK": 0,
+                "MEDIUM_RISK": 4,
+                "LOW_RISK": 16
+              }
+            }
+          }
+        }
+      },
+      "agreement": {
+        "ai": 0.8,
+        "final": 0.8
+      },
+      "text_only_ceiling": {
+        "indonesian": 1.0,
+        "english": 1.0
+      }
+    }
+  },
+  "gate": {
+    "baseline": "2026-12-02_baseline-indobert-chest-rule",
+    "passed": false,
+    "checks": [
+      {
+        "dataset": "ktas-dev",
+        "language": "indonesian",
+        "metric": "high_recall",
+        "baseline": 0.5916666666666667,
+        "now": 0.9083333333333333,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-dev",
+        "language": "indonesian",
+        "metric": "under_triage",
+        "baseline": 0.11363636363636363,
+        "now": 0.12121212121212122,
+        "passed": false
+      },
+      {
+        "dataset": "ktas-dev",
+        "language": "english",
+        "metric": "high_recall",
+        "baseline": 0.625,
+        "now": 0.9083333333333333,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-dev",
+        "language": "english",
+        "metric": "under_triage",
+        "baseline": 0.17992424242424243,
+        "now": 0.08901515151515152,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-dev",
+        "language": "both",
+        "metric": "agreement",
+        "baseline": 0.5700757575757576,
+        "now": 0.8333333333333334,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-test",
+        "language": "indonesian",
+        "metric": "high_recall",
+        "baseline": 0.5634920634920635,
+        "now": 0.8650793650793651,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-test",
+        "language": "indonesian",
+        "metric": "under_triage",
+        "baseline": 0.22462787550744248,
+        "now": 0.07848443843031123,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-test",
+        "language": "english",
+        "metric": "high_recall",
+        "baseline": 0.5634920634920635,
+        "now": 0.8968253968253969,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-test",
+        "language": "english",
+        "metric": "under_triage",
+        "baseline": 0.21515561569688768,
+        "now": 0.03924221921515562,
+        "passed": true
+      },
+      {
+        "dataset": "ktas-test",
+        "language": "both",
+        "metric": "agreement",
+        "baseline": 0.6901217861975643,
+        "now": 0.8917456021650879,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-test",
+        "language": "indonesian",
+        "metric": "false_alarm",
+        "baseline": 0.29285714285714287,
+        "now": 0.22857142857142856,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-test",
+        "language": "english",
+        "metric": "false_alarm",
+        "baseline": 0.9285714285714286,
+        "now": 0.12857142857142856,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-test",
+        "language": "both",
+        "metric": "agreement",
+        "baseline": 0.36428571428571427,
+        "now": 0.6428571428571429,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-dev",
+        "language": "indonesian",
+        "metric": "false_alarm",
+        "baseline": 0.39285714285714285,
+        "now": 0.2,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-dev",
+        "language": "english",
+        "metric": "false_alarm",
+        "baseline": 0.9214285714285714,
+        "now": 0.18571428571428572,
+        "passed": true
+      },
+      {
+        "dataset": "symptom2disease-dev",
+        "language": "both",
+        "metric": "agreement",
+        "baseline": 0.4357142857142857,
+        "now": 0.6785714285714286,
+        "passed": true
+      },
+      {
+        "dataset": "vignettes",
+        "language": "indonesian",
+        "metric": "high_recall",
+        "baseline": 1.0,
+        "now": 1.0,
+        "passed": true
+      },
+      {
+        "dataset": "vignettes",
+        "language": "indonesian",
+        "metric": "under_triage",
+        "baseline": 0.08333333333333333,
+        "now": 0.03333333333333333,
+        "passed": true
+      },
+      {
+        "dataset": "vignettes",
+        "language": "english",
+        "metric": "high_recall",
+        "baseline": 1.0,
+        "now": 1.0,
+        "passed": true
+      },
+      {
+        "dataset": "vignettes",
+        "language": "english",
+        "metric": "under_triage",
+        "baseline": 0.0,
+        "now": 0.0,
+        "passed": true
+      },
+      {
+        "dataset": "vignettes",
+        "language": "both",
+        "metric": "agreement",
+        "baseline": 0.6333333333333333,
+        "now": 0.8,
+        "passed": true
+      }
+    ],
+    "not_compared": []
+  }
+}
