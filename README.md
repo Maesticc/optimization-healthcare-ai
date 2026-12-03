@@ -1,291 +1,248 @@
-# 🚑 Smart Triage & Hospital Dispatch System
+# 🚑 Smart Triage & Hospital Dispatch
 
-## Overview
+Smart Triage & Hospital Dispatch helps an emergency operator decide **how urgent a patient is** and **which hospital in Jakarta to send them to**.
 
-Smart Triage & Hospital Dispatch System is an AI-powered healthcare application that assists emergency triage and hospital allocation. A fine-tuned Natural Language Processing (NLP) model classifies patient risk from a symptom description, a rule-based safety layer checks the model's output, and the app recommends an appropriate healthcare facility.
+The operator types the patient's complaint in everyday Indonesian or English, for example *"dada saya sakit dan keringat dingin"*. The app then:
 
-The application is built with Streamlit and uses a fine-tuned BERT model (Hugging Face Transformers) for symptom classification.
+1. rates the urgency,
+2. checks it against safety rules,
+3. recommends a suitable hospital nearby,
+4. shows the route on a map.
 
----
-
-## ⚕️ Medical Disclaimer
-
-This application is a **clinical decision-support aid only**. It does not replace assessment by qualified medical personnel. Model predictions may be wrong, including under-estimating the severity of genuinely critical conditions. Always confirm the risk level with a trained clinician before acting on any recommendation.
-
-This project is intended for research, education, and demonstration purposes. It is **not** validated for real clinical deployment.
-
-### Privacy
-
-Use **fictional or anonymised cases only**. The app has no authentication, no access control and no data-retention policy. A public deployment such as Streamlit Community Cloud runs on infrastructure you do not control. Real patient data would require a privacy and legal assessment first, for example under Indonesia's Personal Data Protection Law (UU PDP), as well as suitable hosting.
+> ⚕️ **Demo for learning and research only.** The app supports decisions but does not replace a doctor or nurse. Always use fictional or anonymised cases, never real patient data.
 
 ---
 
-## Features
+## What the App Does
 
-* 🤖 AI-based symptom risk assessment (Indonesian and English)
-* 🛡️ Safety layer: RED and CAUTION symptom rules and asymmetric escalation
-* 🧑‍⚕️ Clinician review gate and an always-available clinician override (a reason is required to lower a risk level)
-* 🆘 Manual-triage mode that keeps working when the AI model fails
-* ✅ Operator acknowledgement before every dispatch
-* 🏥 Automated hospital recommendation by hospital class and capacity
-* 🚑 Patient dispatch simulation
-* 📍 Interactive hospital location map using Folium
-* 📊 Hospital capacity dashboard and per-session event log
+* 🗣️ **Understands Indonesian and English**, including casual wording such as *"napasnya megap-megap"*.
+* 🚦 **Rates urgency** as High, Medium or Low.
+* 🛡️ **Double-checks with safety rules.** Danger signs such as chest pain, stroke signs or not breathing always count as High.
+* 🧑‍⚕️ **Leaves the final decision to a clinician**, who can confirm or change the urgency at any time.
+* 🏥 **Recommends a hospital**: one with the right level of care, as close as possible, or a specialist hospital when it fits the case.
+* 🚨 **Lists the 3 nearest emergency departments** for first treatment.
+* 📍 **Shows the patient on a map.** The location comes from the device, an address search or a click on the map. The map also shows the driving route and travel time.
+* 🗺️ **Opens the route in Google Maps** to see live traffic.
+* 📝 **Keeps a log** of every assessment, decision and dispatch in the session.
 
 ---
 
-## How a Patient Is Assessed
+## How It Works
 
 ```text
-Symptom text
-  → 1. Input check        (empty or too-short text is rejected)
-  → 2. NLP model          (probability for LOW / MEDIUM / HIGH)
-  → 3. Safety layer       (escalate to HIGH, or hold for clinician review)
-  → 4. Clinician          (confirm or override the risk level)
-  → 5. Hospital allocation, operator acknowledgement and dispatch
+Describe the patient
+   → AI rates the urgency
+   → Safety rules double-check
+   → Clinician confirms
+   → Hospital is chosen
+   → Operator confirms the dispatch
 ```
 
-### Risk Classification
+1. **Describe the patient.** The operator writes the complaint in their own words.
+2. **The AI rates the urgency** as High, Medium or Low, and shows how confident it is.
+3. **The safety rules double-check.**
+   * Serious danger signs always make the case High. These include chest pain, stroke signs, not breathing, unconsciousness, heavy bleeding, a severe allergic reaction, an overdose and suicidal intent.
+   * Some cases need a clinician to confirm first:
+     * the AI is unsure,
+     * the text mentions a warning sign such as shortness of breath,
+     * the text does not look like a symptom description.
+4. **A clinician has the final say.** They can raise or lower the urgency. Lowering it requires a written reason.
+5. **The app chooses a hospital** and draws the route from the patient.
+6. **The operator confirms** the dispatch, and it is written to the log.
 
-The NLP model predicts one of the following categories:
-
-* **HIGH_RISK**: critical conditions requiring immediate attention.
-* **MEDIUM_RISK**: moderate conditions requiring prompt treatment.
-* **LOW_RISK**: non-emergency conditions.
-
-The app always shows both the **model's prediction** and the **final risk level**, together with who decided it (AI model, safety rules, or clinician).
-
-### Safety Layer
-
-The model on its own can be confidently wrong. For example, it labels *"chest pain and shortness of breath"* as MEDIUM_RISK with ~100% confidence, and nonsense such as *"banana"* as LOW_RISK with ~100% confidence. Because sending a critical patient to a lower level of care is far more dangerous than the reverse, the rules in `triage/safety.py` are deliberately asymmetric.
-
-**Escalate to HIGH_RISK:**
-
-* **RED symptoms** in Indonesian or English, including colloquial phrasings such as *"napasnya megap-megap"* or *"tangan kiri mendadak lemes"*. The groups are:
-  * cardiac arrest, chest pain, not breathing or severe breathlessness, choking with a blocked airway, unconsciousness
-  * stroke signs (face, speech or one-sided weakness) with a sudden or recent onset, or two different signs together
-  * sudden severe headache, severe bleeding, seizures, anaphylaxis
-  * poisoning or overdose, including swallowing 10+ tablets or a handful of pills
-  * active suicidal intent, plan or means, and penetrating trauma
-* **HIGH_RISK probability ≥ 15%**, even when another label has the highest score.
-
-**Hold for clinician review:**
-
-* **CAUTION symptoms**:
-  * breathing difficulty (*"susah napas"*, *"sesak"*)
-  * food or wild-mushroom poisoning
-  * passive suicidal thoughts (*"pengin mati aja"*)
-  * a choking episode without a blocked airway
-  * a single stroke sign with no clear onset or described as long-standing (*"bicara pelo dari kecil"*, *"tangan kiri lemes habis olahraga"*)
-* Model confidence below **70%**.
-* Symptom text longer than the model's 512-token limit, so only the first part was assessed.
-* A description of fewer than two words with no RED symptom. This catches non-medical input.
-* The AI model is unavailable (see Manual Triage Mode below).
-
-**Policy:** a final HIGH_RISK never blocks dispatch. A review can only lead to a downgrade, so blocking a HIGH case would only delay care. Review applies only when the final risk is below HIGH.
-
-**Negation:** a symptom is ignored only when a negation directly precedes it, optionally with neutral filler words. Examples: *"tidak nyeri dada"*, *"tidak ada (keluhan) nyeri dada"*, *"tidak pernah pingsan"*, *"does not have chest pain"*, *"no (history of) stroke"*.
-
-Any other word ends the negation, so *"collapsed without warning, not breathing"* still escalates. Phrases where the negation is part of the emergency still escalate too: *"tidak bernapas"*, *"tidak lagi bernapas"*, *"not responding"*, *"tidak berhenti kejang"*.
-
-| Input | Model alone | After safety layer |
-|---|---|---|
-| `tidak sadarkan diri, tidak bernapas` | HIGH | HIGH |
-| `batuk ringan sudah dua hari` | LOW | LOW |
-| `chest pain and shortness of breath` | MEDIUM (100%) | **HIGH** (RED symptom) |
-| `nyeri dada menjalar ke lengan kiri, keringat dingin` | MEDIUM (90%) | **HIGH** (RED symptom) |
-| `bapak susah napas dari tadi` | LOW (100%) | LOW, **clinician review required** (CAUTION symptom) |
-| `aku capek, pengin mati aja` | LOW (100%) | LOW, **clinician review required** (CAUTION symptom) |
-| `banana` | LOW (100%) | LOW, **clinician review required** |
-
-### Clinician Decisions and Dispatch
-
-* A clinician can override the risk level at any time. **Lowering** a risk level requires a written reason. Raising it does not.
-* Every dispatch requires an operator to tick *"I have reviewed this assessment"*. An optional operator name is written to the session log, marked as self-reported. There is no authentication.
-* Every assessment, clinician decision and dispatch is recorded in the session log.
-
-### Manual Triage Mode
-
-If the model cannot be loaded, or inference fails for a patient, the app keeps working. RED symptom rules still run, so *"tidak bernapas"* is still HIGH_RISK. Otherwise, a clinician must choose the risk level before dispatch.
-
-A failed model load is remembered, so the app does not retry the heavy load on every click. Use the **Retry loading the AI model** button after fixing the cause.
-
-### Hospital Allocation
-
-* **HIGH_RISK** tries class 1 hospitals first. Their UGD (emergency) beds are reserved for HIGH_RISK patients.
-* **MEDIUM_RISK** tries class 2 first, then class 1 (more capable) before class 3. Distance is not considered.
-* **LOW_RISK** tries class 3 first and is **never sent to a class 1 hospital**, which keeps tertiary beds free for serious cases. When classes 2 and 3 are full, the app suggests referral to primary care.
-* If a patient has to go to a less capable hospital than their risk level calls for, the app shows a warning.
-
-Hospitals are configured in `data/hospitals.json`.
+If the AI model cannot be loaded, the app keeps working: the safety rules still run, and a clinician sets the urgency.
 
 ---
 
-## Project Structure
+## How the Hospital Is Chosen
 
-```text
-optimization-healthcare-ai/
-│
-├── st.py                    # Streamlit UI (entry point)
-├── triage/
-│   ├── safety.py            # input checks, red flags, escalation/review rules
-│   ├── hospitals.py         # hospital model and allocation rules
-│   └── model.py             # loads the model, returns class probabilities
-├── data/
-│   └── hospitals.json       # hospital list, classes, capacity, coordinates
-├── tests/                   # pytest suite (unit, model regression, UI smoke)
-├── finished_triage_model/   # fine-tuned BERT model (weights via Git LFS)
-├── requirements.txt
-├── requirements-dev.txt
-└── pytest.ini
-```
+**1. The right level of hospital for the urgency**
+
+| Urgency | Hospital level |
+|---|---|
+| 🔴 High | Class A, the most complete hospitals (e.g. RSCM, RSPAD) |
+| 🟠 Medium | Class B first, then Class A, then Class C or D |
+| 🟢 Low | Class C or D first, then Class B. Never Class A, so those beds stay free for serious cases |
+
+**2. The closest one by driving time.** Among hospitals of the right level, the nearest one with a free bed wins. If it is full, the next nearest is used.
+
+**3. A specialist hospital when the case calls for one**
+
+| Danger sign | Specialist hospital |
+|---|---|
+| Chest pain | RS Jantung dan Pembuluh Darah Harapan Kita |
+| Stroke signs, sudden severe headache | RS Pusat Otak Nasional |
+| Seriously ill young baby | RSAB Harapan Kita |
+| Suicidal intent or plan, with no injury or overdose | RSJ Dr. Soeharto Heerdjan or RSKD Duren Sawit |
+
+The specialist is chosen only if it is no more than **15 minutes farther** than the regular choice, because reaching care quickly matters more. Life-threatening cases always go to the regular choice, for example when the patient is not breathing, is unconscious, is bleeding heavily or has taken an overdose.
+
+The app explains its choice on screen, with the travel time to both hospitals.
 
 ---
 
-## Technologies Used
+## Hospitals in the App
 
-* Python
-* Streamlit
-* Hugging Face Transformers
-* PyTorch
-* Folium and Streamlit-Folium
-* pytest
+The app uses 19 real hospitals in Jakarta, all with an emergency department. The number of free beds is simulated for the demo.
+
+| Type | Hospitals |
+|---|---|
+| Class A | RSUPN Dr. Cipto Mangunkusumo, RSPAD Gatot Soebroto, RSUD Tarakan, RSUP Fatmawati, RSUP Persahabatan |
+| Class B | RSUD Koja, RSUD Cengkareng, RSUD Pasar Minggu, RSUD Budhi Asih, RSUD Pasar Rebo |
+| Class C / D | RSUD Tebet, RSUD Tugu Koja, RSUD Tanah Abang, RSUD Kemayoran |
+| Specialist | RS Jantung Harapan Kita (heart), RS Pusat Otak Nasional (brain), RSAB Harapan Kita (mothers and babies), RSJ Dr. Soeharto Heerdjan and RSKD Duren Sawit (mental health) |
+
+---
+
+## The AI Model
+
+The app uses a small language model that understands both Indonesian and English. It is based on *multilingual-e5-small*.
+
+It learned from two sources:
+
+* **Real emergency department visits** from a published Yale study, with each complaint written in both English and Indonesian.
+* **300 short patient stories**, written in both languages. They teach the model the difference between a mild complaint and a serious one.
+
+It was then tested on cases it had never seen:
+
+* emergency triage cases from a Korean hospital study,
+* everyday symptom descriptions,
+* written patient scenarios.
+
+The model is published on Hugging Face: [maestic/triage-e5-small-bilingual](https://huggingface.co/maestic/triage-e5-small-bilingual).
+
+---
+
+## Requirements
+
+* **Computer:**
+  * Windows, macOS or Linux.
+  * At least 2 GB of free memory (RAM). The app uses about 1 GB while it runs.
+  * About 2 GB of free disk space for the libraries and the AI model.
+  * No graphics card (GPU) is needed.
+* **[Python 3.13](https://www.python.org/downloads/).**
+* **Internet connection:**
+  * to download the AI model the first time,
+  * for the map, routes and address search.
+* **A modern browser** such as Chrome, Edge or Firefox. Sharing the device location works on `http://localhost` or on an `https://` address.
+* **Python packages**, listed in `requirements.txt` and installed in the next step:
+
+  | Package | Used for |
+  |---|---|
+  | `streamlit` | the web app |
+  | `transformers`, `torch` | running the AI model |
+  | `folium`, `streamlit-folium` | the map |
 
 ---
 
 ## Installation
 
-### 1. Clone the Repository
-
-The model weights are stored with [Git LFS](https://git-lfs.com/). Install it before cloning:
+**1. Download the project**
 
 ```bash
-git lfs install
 git clone https://github.com/Maesticc/optimization-healthcare-ai.git
 cd optimization-healthcare-ai
 ```
 
-If `finished_triage_model/model.safetensors` is only a few hundred bytes, run `git lfs pull`.
-
-### 2. Create a Virtual Environment (Optional)
+**2. (Optional) Create a virtual environment**, so the packages stay separate from the rest of your computer:
 
 ```bash
 python -m venv venv
+venv\Scripts\activate         # Windows
+source venv/bin/activate      # macOS / Linux
 ```
 
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Activate it on Mac/Linux:
-
-```bash
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
+**3. Install the packages**
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Running the Application
+**4. Start the app**
 
 ```bash
 streamlit run st.py
 ```
 
-Streamlit opens the app in your browser. If it does not open automatically, visit `http://localhost:8501`.
-
-The model and hospital data paths are resolved relative to `st.py`, so the app can be started from any directory.
-
-### Deployment Notes (Streamlit Community Cloud)
-
-* **Memory.** On Windows, the Python process needed about **770 MB of working memory** after loading the model and running inference, before Streamlit server overhead. Hosted apps have a memory limit, so watch for crashes or restarts after deploying.
-  * Loading the model in `bfloat16` cut the model's share from about 490 MB to **about 290 MB**.
-  * On 16 test inputs it produced the same labels as `float32`, with a maximum probability difference of 0.006.
-  * This is not enabled by default, because bfloat16 speed on CPU depends on the server's processor.
-* **Model download.** Every fresh clone downloads the ~500 MB weights from Git LFS, which counts against the repository owner's monthly LFS bandwidth quota. Hosting the model on the Hugging Face Hub avoids this.
-* **Python version.** CI runs the safety, allocation and UI tests on Python 3.13 and 3.14. PyTorch and the real model are only tested locally.
+* The app opens in your browser. If it does not, go to `http://localhost:8501`.
+* The first start downloads the AI model (about 490 MB) from Hugging Face, which can take a few minutes. Later starts are much faster.
+* To stop the app, press `Ctrl + C` in the terminal.
 
 ---
 
-## Usage
+## How to Use
 
-1. Optionally enter a fictional name or alias. It can be left blank.
-2. Describe the patient's symptoms in Indonesian or English.
-3. Click **Assess Patient**.
-4. Review the final risk level, the model's prediction and any escalation.
-5. If review is required, a clinician confirms or corrects the risk level. An override is available at any time, and lowering a risk level requires a reason.
-6. Review the recommended hospital, tick the confirmation box and click **Dispatch Patient**.
-7. Monitor hospital capacity and the session log.
+**1. Allow location access**
 
----
+When the app opens, the browser asks whether to share your location.
 
-## Testing
+* **Allow:** the patient starts at your location.
+* **Block:** the patient starts at Monas, central Jakarta.
 
-```bash
-pip install -r requirements-dev.txt
+You can change the location later in either case.
 
-pytest                  # everything (loads the model, about 30 seconds)
-pytest -m "not model"   # no real model needed (no PyTorch, no Git LFS)
-```
+**2. Describe the patient**
 
-| Test file | What it checks |
-|---|---|
-| `tests/test_safety.py` | RED/CAUTION detection (ID/EN, colloquial), negation scope, input checks, escalation and review policy |
-| `tests/test_hospitals.py` | Allocation order, UGD reservation, the LOW_RISK class 1 rule, downgrade warnings |
-| `tests/test_app_fake.py` | UI flows with a fake model: escalation, review gate, override reason, acknowledgement, manual triage on model failure, capacity re-check |
-| `tests/test_model_regression.py` | The real model plus the safety layer on known emergencies and nonsense input |
-| `tests/test_app.py` | UI smoke tests wired to the real model |
+* **Patient name or alias** is optional. Use a made-up name, never a real one.
+* **Describe symptoms** in your own words, in Indonesian or English. For example:
+  * *dada saya sakit dan keringat dingin*
+  * *batuk ringan sudah dua hari*
+  * *my father suddenly cannot move his left arm*
+* Click **🔍 Assess Patient**.
 
-GitHub Actions runs everything except the real-model tests on every push and pull request. The model regression tests are the guard rail for retraining: a new model must still pass them.
+**3. Read the result**
 
----
+* **Final risk level:** the urgency used for the dispatch. Next to it are the AI's own rating and how confident it was.
+* **A yellow box** means the safety rules raised the urgency, and it says why.
+* **Recommended hospital:** if it is a specialist hospital, a note explains why it was chosen and how long the drive is.
+* **Nearest emergency departments:** the 3 closest hospitals for first treatment, with their driving time.
 
-## Known Limitations
+**4. Check the patient's location**
 
-These are current constraints of the prototype:
+* To move the patient, type an address (for example *Jl. Jend. Sudirman No. 1*) and click **🔍 Search**. If the wrong place was found, pick another one under **Not the right place?**.
+* You can also click the map to put the patient exactly where they are.
+* **📍 Use this device's location** brings the patient back to your location.
+* The recommended hospital and the route update automatically.
+* The travel time under the map assumes no traffic. Click **🗺️ Open this route in Google Maps** to see live traffic.
 
-* **Hospital capacity is per-session, not shared.** Capacity lives in Streamlit `session_state`, so each browser session has its own counters and everything resets on reload. A real deployment needs a shared database.
-* **The model can be confidently wrong.** The safety layer reduces the risk of under-triage, but the confidence score is not calibrated and must not be read as a reliability guarantee.
-* **Symptom rules are keyword-based.** They catch common phrasings in Indonesian and English, including some colloquial ones, but can never be complete. They can miss unusual wording, heavy typos, regional languages or other languages. They also flag some cases on purpose to stay on the safe side. *"Hampir pingsan"* escalates to HIGH. A bare *"sesak"* requires review, because the input field is for symptoms only and the model labels *"bapak sesak dari tadi"* LOW_RISK at 100%. Negation is only recognised when the cue directly precedes the symptom.
-* **Non-medical input is only partly detected.** One-word inputs are held for review, but longer nonsense text is not.
-* **Symptom text is limited to 512 tokens.** Longer descriptions are truncated and held for clinician review.
-* **Hospital selection ignores distance.** Coordinates are used only for the map.
-* **No training data or evaluation results are included.** The model cannot be reproduced or independently evaluated from this repository.
+**5. Let a clinician confirm, if asked**
 
----
+* If a red **Clinician review required** box appears, a clinician chooses the confirmed risk level and clicks **✅ Confirm Risk Level**.
+* A clinician can also change the urgency at any time under **🧑‍⚕️ Clinician override**. Lowering it requires a reason.
 
-## Future Improvements
+**6. Dispatch the patient**
 
-**Next step: an evaluation benchmark.** Build and freeze it before changing the model architecture:
+1. Optionally enter the **Operator name**.
+2. Tick **I have reviewed this assessment and confirm the dispatch**.
+3. Click **🚑 Dispatch Patient**.
 
-* Write Indonesian and English text vignettes.
-* Have each one labelled independently by about three emergency clinicians or triage nurses, using a text-only HIGH/MEDIUM/LOW rubric based on the target hospital's triage SOP / SPGDT. Don't map ESI or ATS directly, because they rely on vital signs and resources that the text does not contain.
-* Adjudicate disagreements and report inter-rater agreement.
-* Keep a development split and a final test split, with HIGH_RISK recall and its confidence interval as the headline metric.
-* Call the result *vignette concordance*, not clinical validation.
+The next screen shows the hospital and the route. Then:
 
-Then, on that benchmark:
+* **➕ New Patient** starts the next case.
+* **↩️ Reassess** starts over without dispatching.
 
-* Compare the current model with retrained IndoBERT, XLM-R and mDeBERTa models, and with a simple TF-IDF + linear baseline.
-* Calibrate confidence (temperature scaling on a validation split) and tune a HIGH-recall-oriented threshold for deferring to a clinician.
-* Detect out-of-distribution input, for example by embedding distance plus prediction entropy. A rejected input should mean clinician review, never LOW.
-* Publish the training data description, training code and evaluation results.
+**7. Follow the hospitals and the log**
 
-Product:
+At the bottom of the page:
 
-* Shared database for hospital capacity and an audit log
-* Distance- and GPS-based hospital recommendation, and ambulance routing
-* Real-time hospital data and Electronic Health Record (EHR) integration
+* **🏨 Hospital Capacity Status** shows the beds used in each hospital. **🔄 Reset simulation** empties them again.
+* **📝 Session log** lists every assessment, decision and dispatch.
 
 ---
 
-## Authors
+## Built With
 
-Developed as an AI-assisted healthcare triage and hospital dispatch project utilizing Natural Language Processing and Machine Learning technologies.
+* [Streamlit](https://streamlit.io/) for the web app
+* [Hugging Face Transformers](https://huggingface.co/docs/transformers) and [PyTorch](https://pytorch.org/) for the AI model
+* [Folium](https://python-visualization.github.io/folium/) for the map
+* [OpenStreetMap](https://www.openstreetmap.org/) for map data, [OSRM](https://project-osrm.org/) for routes and [Nominatim](https://nominatim.org/) for address search
+
+---
+
+## Data and Credits
+
+* **Training data:** Hong WS, Haimovich AD, Taylor RA (2018). *Predicting hospital admission at emergency department triage using machine learning.* PLOS ONE 13(7): e0201016. [doi:10.1371/journal.pone.0201016](https://doi.org/10.1371/journal.pone.0201016). The data itself is not included in this repository.
+* **Test cases (KTAS):** Moon SH, Shim JL, Park KS, Park CS (2019). *Triage accuracy and causes of mistriage using the Korean Triage and Acuity Scale.* PLOS ONE 14(9): e0216972. [doi:10.1371/journal.pone.0216972](https://doi.org/10.1371/journal.pone.0216972). CC BY 4.0. The complaints were translated into English and Indonesian.
+* **Test cases (everyday symptoms):** [Symptom2Disease](https://www.kaggle.com/datasets/niyarrbarman/symptom2disease) by Niyar R Barman, CC0.
+* **Map data and hospital locations:** © OpenStreetMap contributors (ODbL). The location of RS Jantung Harapan Kita comes from Wikipedia.
+* **Hospital classes:** Pergub DKI Jakarta 114/2021 and the Ministry of Health.
