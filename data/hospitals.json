@@ -1,24 +1,16 @@
 [
-  {
-    "id": "rscm",
-    "name": "RSUP Cipto Mangunkusumo",
-    "hospital_class": 1,
-    "capacity": 2,
-    "ugd_capacity": 1,
-    "location": [-6.197, 106.846]
-  },
-  {
-    "id": "fatmawati",
-    "name": "RS Fatmawati",
-    "hospital_class": 2,
-    "capacity": 2,
-    "location": [-6.293, 106.797]
-  },
-  {
-    "id": "pasar-minggu",
-    "name": "RSUD Pasar Minggu",
-    "hospital_class": 3,
-    "capacity": 3,
-    "location": [-6.284, 106.842]
-  }
+  {"id": "rscm", "name": "RSUPN Dr. Cipto Mangunkusumo", "hospital_class": 1, "kelas": "A", "capacity": 3, "ugd_capacity": 2, "location": [-6.19715, 106.84713], "osm": "way/491244198"},
+  {"id": "rspad", "name": "RSPAD Gatot Soebroto", "hospital_class": 1, "kelas": "A", "capacity": 3, "ugd_capacity": 2, "location": [-6.17667, 106.83715], "osm": "way/500318061"},
+  {"id": "tarakan", "name": "RSUD Tarakan", "hospital_class": 1, "kelas": "A", "capacity": 3, "ugd_capacity": 2, "location": [-6.17163, 106.81034], "osm": "way/492535915"},
+  {"id": "fatmawati", "name": "RSUP Fatmawati", "hospital_class": 1, "kelas": "A", "capacity": 3, "ugd_capacity": 2, "location": [-6.29525, 106.79627], "osm": "way/513565284"},
+  {"id": "persahabatan", "name": "RSUP Persahabatan", "hospital_class": 1, "kelas": "A", "capacity": 3, "ugd_capacity": 2, "location": [-6.2048, 106.88427], "osm": "way/153318583"},
+  {"id": "koja", "name": "RSUD Koja", "hospital_class": 2, "kelas": "B", "capacity": 3, "location": [-6.10896, 106.90007], "osm": "way/517559312"},
+  {"id": "cengkareng", "name": "RSUD Cengkareng", "hospital_class": 2, "kelas": "B", "capacity": 3, "location": [-6.14297, 106.7349], "osm": "way/783775577"},
+  {"id": "pasar-minggu", "name": "RSUD Pasar Minggu", "hospital_class": 2, "kelas": "B", "capacity": 3, "location": [-6.29398, 106.81987], "osm": "way/917333594"},
+  {"id": "budhi-asih", "name": "RSUD Budhi Asih", "hospital_class": 2, "kelas": "B", "capacity": 3, "location": [-6.25603, 106.86298], "osm": "node/11879123942"},
+  {"id": "pasar-rebo", "name": "RSUD Pasar Rebo", "hospital_class": 2, "kelas": "B", "capacity": 3, "location": [-6.3036, 106.86209], "osm": "way/153303478"},
+  {"id": "tebet", "name": "RSUD Tebet", "hospital_class": 3, "kelas": "C", "capacity": 2, "location": [-6.23163, 106.84668], "osm": "way/157362678"},
+  {"id": "tugu-koja", "name": "RSUD Tugu Koja", "hospital_class": 3, "kelas": "C", "capacity": 2, "location": [-6.12744, 106.90717], "osm": "way/518489598"},
+  {"id": "tanah-abang", "name": "RSUD Tanah Abang", "hospital_class": 3, "kelas": "D", "capacity": 2, "location": [-6.19097, 106.81435], "osm": "way/492945012"},
+  {"id": "kemayoran", "name": "RSUD Kemayoran", "hospital_class": 3, "kelas": "D", "capacity": 2, "location": [-6.15668, 106.86378], "osm": "way/500836758"}
 ]

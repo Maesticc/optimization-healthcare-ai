@@ -14,6 +14,8 @@ from __future__ import annotations
 import json
 import math
 import os
+import time
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
@@ -25,6 +27,9 @@ OSRM_URL = (
 DEFAULT_PATIENT_LOCATION = (-6.1754, 106.8272)
 # Rough average driving speed in Jakarta traffic, for the straight-line estimate.
 CITY_SPEED_KMH = 25
+# The demo server allows about one request a second: one retry after a pause.
+ATTEMPTS = 2
+RETRY_PAUSE_S = 1.0
 
 Point = tuple[float, float]  # (latitude, longitude)
 
@@ -61,14 +66,74 @@ def parse_osrm(data: dict) -> Route:
     return Route(points, route["distance"] / 1000, route["duration"] / 60, on_roads=True)
 
 
-def road_route(start: Point, end: Point, timeout: float = 5.0) -> Route:
+OSRM_TABLE_URL = (
+    "https://router.project-osrm.org/table/v1/driving/{points}?sources=0&annotations=duration"
+)
+
+
+def _fetch_json(url: str, timeout: float) -> dict:
+    """GET `url` as JSON, trying again once after a short pause."""
+    request = urllib.request.Request(url, headers={"User-Agent": "smart-triage-demo"})
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.load(response)
+        except (OSError, ValueError):
+            if attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(RETRY_PAUSE_S)
+    raise OSError("unreachable")
+
+
+def straight_minutes(start: Point, end: Point) -> float:
+    return straight_line_km(start, end) / CITY_SPEED_KMH * 60
+
+
+def parse_osrm_table(data: dict, count: int) -> list[float | None]:
+    """Driving minutes from the first point to each of the `count` others."""
+    if data.get("code") != "Ok":
+        raise ValueError(f"no table: {data.get('code')}")
+    row = data["durations"][0][1:]
+    if len(row) != count:
+        raise ValueError("table has the wrong size")
+    return [None if seconds is None else seconds / 60 for seconds in row]
+
+
+def travel_minutes(start: Point, ends: list[Point], timeout: float = 10.0) -> tuple[list[float], bool]:
+    """Driving minutes from `start` to each point in `ends`, and whether they
+    are by road. One request for all hospitals; any point the server cannot
+    reach, or a failed request, gets the straight-line estimate."""
+    estimates = [straight_minutes(start, end) for end in ends]
+    if os.environ.get("TRIAGE_ROUTING") == "offline" or not ends:
+        return estimates, False
+    points = ";".join(f"{lon},{lat}" for lat, lon in [start, *ends])
+    try:
+        road = parse_osrm_table(_fetch_json(OSRM_TABLE_URL.format(points=points), timeout), len(ends))
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return estimates, False
+    return [r if r is not None else e for r, e in zip(road, estimates)], True
+
+
+def road_route(start: Point, end: Point, timeout: float = 10.0) -> Route:
     """The driving route by road, or a straight-line estimate if that fails."""
     if os.environ.get("TRIAGE_ROUTING") == "offline":
         return straight_route(start, end)
     url = OSRM_URL.format(lat1=start[0], lon1=start[1], lat2=end[0], lon2=end[1])
-    request = urllib.request.Request(url, headers={"User-Agent": "smart-triage-demo"})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return parse_osrm(json.load(response))
+        return parse_osrm(_fetch_json(url, timeout))
     except (OSError, ValueError, KeyError, TypeError):
         return straight_route(start, end)
+
+
+def google_maps_url(start: Point, destination: str) -> str:
+    """Google Maps directions from the patient to a named place, by car.
+
+    Google shows its own route with live traffic, which this app cannot.
+    """
+    query = urllib.parse.urlencode({
+        "api": 1,
+        "origin": f"{start[0]},{start[1]}",
+        "destination": destination,
+        "travelmode": "driving",
+    })
+    return f"https://www.google.com/maps/dir/?{query}"

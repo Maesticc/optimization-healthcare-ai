@@ -9,7 +9,12 @@ from streamlit_folium import st_folium
 
 from triage.hospitals import find_hospital, is_downgrade, load_hospitals
 from triage.model_settings import APP_MODEL, APP_MODEL_REVISION
-from triage.routing import DEFAULT_PATIENT_LOCATION, road_route
+from triage.routing import (
+    DEFAULT_PATIENT_LOCATION,
+    google_maps_url,
+    road_route,
+    travel_minutes,
+)
 from triage.safety import (
     HIGH,
     LOW,
@@ -122,7 +127,10 @@ def set_risk(risk, source):
     """
     st.session_state.risk = risk
     st.session_state.risk_source = source
-    hospital = find_hospital(risk, st.session_state.hospitals) if risk else None
+    hospital = (
+        find_hospital(risk, st.session_state.hospitals, minutes_to_hospitals())
+        if risk else None
+    )
     st.session_state.hospital_id = hospital.id if hospital else None
     st.session_state["dispatch_ack"] = False
     st.session_state.notice = None
@@ -172,9 +180,52 @@ def dispatch_patient():
     )
 
 
+class RouteServiceDown(Exception):
+    """Raised inside a cached function so a fallback result is not cached."""
+
+    def __init__(self, fallback):
+        super().__init__("route service unavailable")
+        self.fallback = fallback
+
+
 @st.cache_data(ttl=3600, show_spinner="Finding the route...")
+def _road_route(start, end):
+    route = road_route(start, end)
+    if not route.on_roads:
+        raise RouteServiceDown(route)
+    return route
+
+
+@st.cache_data(ttl=3600, show_spinner="Checking travel times...")
+def _travel(start, ends):
+    minutes, on_roads = travel_minutes(start, list(ends))
+    if not on_roads:
+        raise RouteServiceDown((minutes, on_roads))
+    return minutes, on_roads
+
+
 def cached_route(start, end):
-    return road_route(tuple(start), tuple(end))
+    """Road route, cached; a straight-line fallback is retried next time."""
+    try:
+        return _road_route(tuple(start), tuple(end))
+    except RouteServiceDown as down:
+        return down.fallback
+
+
+def cached_travel(start, ends):
+    try:
+        return _travel(tuple(start), tuple(tuple(end) for end in ends))
+    except RouteServiceDown as down:
+        return down.fallback
+
+
+def minutes_to_hospitals():
+    """Driving minutes from the patient to every hospital, by hospital id."""
+    hospitals = st.session_state.hospitals
+    minutes, _ = cached_travel(
+        tuple(st.session_state.location), tuple(tuple(h.location) for h in hospitals)
+    )
+    return {h.id: m for h, m in zip(hospitals, minutes)}
 
 
 def route_map(hospital, key, clickable):
@@ -189,8 +240,14 @@ def route_map(hospital, key, clickable):
     folium.Marker(
         start, tooltip="Patient", icon=folium.Icon(color="red", icon="user", prefix="fa")
     ).add_to(m)
+    for other in st.session_state.hospitals:
+        if other.id != hospital.id:
+            folium.CircleMarker(
+                other.location, radius=6, color="#6b7280", fill=True, fill_opacity=0.7,
+                tooltip=f"{other.name} ({other.class_label})",
+            ).add_to(m)
     folium.Marker(
-        end, tooltip=hospital.name,
+        end, tooltip=f"{hospital.name} ({hospital.class_label})",
         icon=folium.Icon(color="blue", icon="hospital", prefix="fa"),
     ).add_to(m)
     folium.PolyLine(
@@ -210,6 +267,7 @@ def route_map(hospital, key, clickable):
         point = (round(clicked["lat"], 5), round(clicked["lng"], 5))
         if point != tuple(st.session_state.location):
             st.session_state.location = point
+            set_risk(st.session_state.risk, st.session_state.risk_source)
             st.rerun()
 
     if route.on_roads:
@@ -224,6 +282,11 @@ def route_map(hospital, key, clickable):
             f"**{route.minutes:.0f} min** in city traffic. The route service "
             "could not be reached, so this is only an estimate."
         )
+    st.link_button(
+        "🗺️ Open this route in Google Maps (live traffic)",
+        google_maps_url(start, f"{hospital.name}, Jakarta"),
+        width="stretch",
+    )
     return route
 
 
@@ -432,7 +495,7 @@ elif not st.session_state.dispatched:
         else:
             st.success(
                 f"🏥 Recommended hospital: "
-                f"{hospital.name} (Class {hospital.hospital_class})"
+                f"{hospital.name} ({hospital.class_label})"
             )
             if is_downgrade(risk, hospital):
                 st.warning(
@@ -536,7 +599,7 @@ else:
     st.success("🚑 Patient successfully dispatched")
 
     st.markdown(
-        f"**🏥 Hospital:** {hospital.name} (Class {hospital.hospital_class})  \n"
+        f"**🏥 Hospital:** {hospital.name} ({hospital.class_label})  \n"
         f"**Risk level:** {RISK_DISPLAY[st.session_state.risk]} "
         f"(decided by {st.session_state.risk_source})"
     )
@@ -555,7 +618,7 @@ with st.expander("🏨 Hospital Capacity Status"):
 
     for h in st.session_state.hospitals:
         status = (
-            f"**{h.name}** (Class {h.hospital_class})\n"
+            f"**{h.name}** ({h.class_label})\n"
             f"- Normal: {h.current}/{h.capacity}"
         )
         if h.ugd_capacity > 0:

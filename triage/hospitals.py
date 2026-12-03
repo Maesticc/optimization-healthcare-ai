@@ -1,4 +1,12 @@
-"""Hospital data and allocation rules."""
+"""Hospital data and allocation rules.
+
+`data/hospitals.json` lists 14 real general hospitals in Jakarta with an
+emergency department. Locations come from OpenStreetMap (© OpenStreetMap
+contributors, ODbL; the `osm` field names the map object). Classes (kelas) come
+from Pergub DKI Jakarta 114/2021 for the provincial RSUDs and from the
+Ministry of Health for the national hospitals: kelas A is class 1 here, B is 2,
+C and D are 3. Bed counts are simulated; no live bed data is used.
+"""
 
 from __future__ import annotations
 
@@ -26,8 +34,14 @@ class Hospital:
     capacity: int
     ugd_capacity: int = 0
     location: tuple[float, float] = (0.0, 0.0)
+    kelas: str = ""  # Indonesian hospital class (A-D), for display
+    osm: str = ""    # OpenStreetMap object the location comes from
     current: int = 0
     ugd_current: int = 0
+
+    @property
+    def class_label(self) -> str:
+        return f"Class {self.hospital_class}" + (f", kelas {self.kelas}" if self.kelas else "")
 
     def _uses_ugd(self, risk: str) -> bool:
         """UGD (emergency) beds are reserved for HIGH_RISK at class 1."""
@@ -65,23 +79,36 @@ def load_hospitals(path: str | Path) -> list[Hospital]:
     return hospitals
 
 
-def hospital_order(risk: str, hospitals: list[Hospital]) -> list[Hospital]:
-    """Hospitals in the order they should be tried for this risk level."""
+def hospital_order(
+    risk: str, hospitals: list[Hospital], minutes: dict[str, float] | None = None
+) -> list[Hospital]:
+    """Hospitals in the order they should be tried for this risk level.
+
+    The class comes first; within a class the shortest travel time from the
+    patient (`minutes`, by hospital id) wins when it is known.
+    """
     preferred = PREFERRED_CLASS[risk]
+    minutes = minutes or {}
+
+    def travel(h: Hospital) -> float:
+        return minutes.get(h.id, 0.0)
+
     if risk == LOW:
         # Prefer the least specialised facility first.
-        return sorted(hospitals, key=lambda h: -h.hospital_class)
+        return sorted(hospitals, key=lambda h: (-h.hospital_class, travel(h)))
     # HIGH: class 1 first. MEDIUM: class 2 first, then the closest class.
     # Ties go to the more capable hospital.
     return sorted(
         hospitals,
-        key=lambda h: (abs(h.hospital_class - preferred), h.hospital_class),
+        key=lambda h: (abs(h.hospital_class - preferred), h.hospital_class, travel(h)),
     )
 
 
-def find_hospital(risk: str, hospitals: list[Hospital]) -> Hospital | None:
+def find_hospital(
+    risk: str, hospitals: list[Hospital], minutes: dict[str, float] | None = None
+) -> Hospital | None:
     """Return the first hospital able to admit a patient at this risk level."""
-    for hospital in hospital_order(risk, hospitals):
+    for hospital in hospital_order(risk, hospitals, minutes):
         if hospital.can_handle(risk):
             return hospital
     return None

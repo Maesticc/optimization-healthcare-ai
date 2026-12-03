@@ -98,3 +98,41 @@ def test_duplicate_ids_rejected(tmp_path):
     )
     with pytest.raises(ValueError):
         load_hospitals(f)
+
+
+# --------------------------------------------------------------------------
+# Real Jakarta hospitals and travel time
+# --------------------------------------------------------------------------
+
+KELAS_TO_CLASS = {"A": 1, "B": 2, "C": 3, "D": 3}
+
+
+def test_bundled_hospitals_are_real_jakarta_hospitals():
+    hs = load_hospitals(DATA_FILE)
+    assert len(hs) >= 10
+    for h in hs:
+        assert KELAS_TO_CLASS[h.kelas] == h.hospital_class, h.name
+        assert h.osm.split("/")[0] in {"node", "way", "relation"}, h.name
+        lat, lon = h.location
+        assert -6.40 < lat < -6.05 and 106.65 < lon < 107.00, h.name  # inside Jakarta
+        if h.hospital_class == 1:
+            assert h.ugd_capacity > 0, h.name
+
+
+def test_nearest_hospital_wins_within_a_class():
+    near = Hospital("near", "Near", 1, capacity=1, ugd_capacity=1)
+    far = Hospital("far", "Far", 1, capacity=1, ugd_capacity=1)
+    minutes = {"near": 5.0, "far": 20.0}
+    assert names(hospital_order(HIGH, [far, near], minutes)) == ["near", "far"]
+
+
+def test_class_still_comes_before_distance(hospitals):
+    # A nearby class 3 hospital never beats a distant class 1 for HIGH risk.
+    minutes = {"c1": 30.0, "c2": 20.0, "c3": 1.0}
+    assert names(hospital_order(HIGH, hospitals, minutes)) == ["c1", "c2", "c3"]
+    assert names(hospital_order(LOW, hospitals, minutes)) == ["c3", "c2", "c1"]
+
+
+def test_class_label_shows_the_indonesian_kelas():
+    assert Hospital("x", "X", 1, capacity=1, kelas="A").class_label == "Class 1, kelas A"
+    assert Hospital("y", "Y", 2, capacity=1).class_label == "Class 2"

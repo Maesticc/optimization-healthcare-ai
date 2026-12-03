@@ -9,6 +9,11 @@ import pytest
 from triage import routing
 
 MONAS = routing.DEFAULT_PATIENT_LOCATION
+
+
+@pytest.fixture(autouse=True)
+def no_retry_pause(monkeypatch):
+    monkeypatch.setattr(routing, "RETRY_PAUSE_S", 0)
 RSCM = (-6.197, 106.846)
 
 OSRM_OK = {
@@ -68,3 +73,58 @@ def test_offline_mode_never_calls_the_server(monkeypatch):
 
     monkeypatch.setattr(urllib.request, "urlopen", fail)
     assert not routing.road_route(MONAS, RSCM).on_roads
+
+
+def test_travel_minutes_offline_are_straight_line_estimates():
+    minutes, on_roads = routing.travel_minutes(MONAS, [RSCM, MONAS])
+    assert not on_roads
+    assert minutes[0] == pytest.approx(routing.straight_minutes(MONAS, RSCM))
+    assert minutes[1] == 0
+
+
+def test_travel_table_by_road_with_a_gap_filled_by_the_estimate(monkeypatch):
+    monkeypatch.delenv("TRIAGE_ROUTING", raising=False)
+    table = {"code": "Ok", "durations": [[0, 600.0, None]]}
+    monkeypatch.setattr(
+        urllib.request, "urlopen",
+        lambda request, timeout: io.BytesIO(json.dumps(table).encode()),
+    )
+    far = (-6.30, 106.80)
+    minutes, on_roads = routing.travel_minutes(MONAS, [RSCM, far])
+    assert on_roads
+    assert minutes[0] == 10.0
+    assert minutes[1] == pytest.approx(routing.straight_minutes(MONAS, far))
+
+
+def test_travel_table_failure_falls_back_to_estimates(monkeypatch):
+    monkeypatch.delenv("TRIAGE_ROUTING", raising=False)
+
+    def unreachable(request, timeout):
+        raise OSError("no network")
+
+    monkeypatch.setattr(urllib.request, "urlopen", unreachable)
+    minutes, on_roads = routing.travel_minutes(MONAS, [RSCM])
+    assert not on_roads and minutes[0] > 0
+
+
+def test_one_failed_request_is_retried(monkeypatch):
+    monkeypatch.delenv("TRIAGE_ROUTING", raising=False)
+    calls = []
+
+    def flaky(request, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("busy")
+        return io.BytesIO(json.dumps(OSRM_OK).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", flaky)
+    assert routing.road_route(MONAS, RSCM).on_roads
+    assert len(calls) == 2
+
+
+def test_google_maps_link_goes_from_the_patient_to_the_hospital():
+    url = routing.google_maps_url(MONAS, "RSUD Tarakan, Jakarta")
+    assert url.startswith("https://www.google.com/maps/dir/?api=1&")
+    assert "origin=-6.1754%2C106.8272" in url
+    assert "destination=RSUD+Tarakan%2C+Jakarta" in url
+    assert "travelmode=driving" in url

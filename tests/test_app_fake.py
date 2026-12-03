@@ -28,6 +28,14 @@ def fake_probabilities(text):
     return {LOW: 0.99, MEDIUM: 0.01, HIGH: 0.0}
 
 
+def hospital(at, hospital_id):
+    return next(h for h in at.session_state["hospitals"] if h.id == hospital_id)
+
+
+def fill(h):
+    h.current, h.ugd_current = h.capacity, h.ugd_capacity
+
+
 def make_fake_model_module(fail_load, high_alert_threshold):
     module = types.ModuleType("triage.model")
     module.load_attempts = 0
@@ -74,7 +82,8 @@ def test_red_flag_escalates_and_dispatch_needs_acknowledgement(use_fake_model):
     assert at.metric[0].value == "🔴 HIGH"       # final
     assert at.metric[1].value == "🟠 MEDIUM"     # what the model said
     assert "Escalated to HIGH_RISK" in texts(at)
-    assert "RSUP Cipto Mangunkusumo" in texts(at)
+    # Nearest class 1 hospital to the default patient location (Monas).
+    assert "RSPAD Gatot Soebroto" in texts(at)
 
     assert button(at, "Dispatch Patient").disabled  # not acknowledged yet
     acknowledge(at)
@@ -82,7 +91,7 @@ def test_red_flag_escalates_and_dispatch_needs_acknowledgement(use_fake_model):
     click(at, "Dispatch Patient")
 
     assert "successfully dispatched" in texts(at)
-    assert at.session_state["hospitals"][0].ugd_current == 1
+    assert hospital(at, "rspad").ugd_current == 1
     assert "confirmed by Perawat Sari (self-reported" in log_text(at)
 
 
@@ -195,18 +204,28 @@ def test_new_patient_starts_clean(use_fake_model):
 
 def test_dispatch_rechecks_capacity_and_updates_recommendation(use_fake_model):
     at = assess(start(), "chest pain since this morning")
-    assert at.session_state["hospital_id"] == "rscm"
+    assert at.session_state["hospital_id"] == "rspad"
 
-    # Class 1 fills up between assessment and dispatch.
-    rscm = at.session_state["hospitals"][0]
-    rscm.current, rscm.ugd_current = rscm.capacity, rscm.ugd_capacity
+    # Every class 1 hospital fills up between assessment and dispatch.
+    for h in at.session_state["hospitals"]:
+        if h.hospital_class == 1:
+            fill(h)
 
     acknowledge(at)
     click(at, "Dispatch Patient")
     assert not at.session_state["dispatched"]
     assert "no longer available" in texts(at)
-    assert at.session_state["hospital_id"] == "fatmawati"
+    assert hospital(at, at.session_state["hospital_id"]).hospital_class == 2
     assert "less capable than recommended" in texts(at)
+
+
+def test_a_full_hospital_sends_the_patient_to_the_next_nearest(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    fill(hospital(at, "rspad"))
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    assert "no longer available" in texts(at)
+    assert at.session_state["hospital_id"] == "tarakan"  # next nearest class 1
 
 
 def test_changing_the_decision_clears_the_acknowledgement(use_fake_model):
@@ -222,8 +241,7 @@ def test_changing_the_decision_clears_the_acknowledgement(use_fake_model):
 
 def test_new_decision_clears_a_stale_capacity_notice(use_fake_model):
     at = assess(start(), "chest pain since this morning")
-    rscm = at.session_state["hospitals"][0]
-    rscm.current, rscm.ugd_current = rscm.capacity, rscm.ugd_capacity
+    fill(hospital(at, "rspad"))
     acknowledge(at)
     click(at, "Dispatch Patient")
     assert "no longer available" in texts(at)

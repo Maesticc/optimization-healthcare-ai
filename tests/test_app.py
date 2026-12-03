@@ -16,12 +16,12 @@ def test_chest_pain_is_escalated_and_dispatched_to_class_1():
     at = assess(start(), "chest pain and shortness of breath", name="Budi")
 
     assert at.metric[0].value == "🔴 HIGH"      # final, whatever the model says
-    assert "RSUP Cipto Mangunkusumo" in texts(at)
+    assert "RSPAD Gatot Soebroto" in texts(at)  # nearest class 1 to the default location
 
     acknowledge(at)
     click(at, "Dispatch Patient")
     assert "successfully dispatched" in texts(at)
-    assert at.session_state["hospitals"][0].ugd_current == 1
+    assert next(h for h in at.session_state["hospitals"] if h.id == "rspad").ugd_current == 1
 
 
 def test_nonsense_input_blocks_dispatch_until_clinician_confirms():
