@@ -1,12 +1,14 @@
-"""Road route from the patient to a hospital, for the dispatch map.
+"""Road route from the patient to a hospital, and address search, for the
+dispatch map.
 
 The route comes from the public OSRM demo server, which routes over
-OpenStreetMap roads. It needs internet and is meant for light demo use, so the
-patient location sent to it is the simulated one an operator clicks on the
-map. When the server cannot be reached, a straight line with a rough city
-driving speed is used instead, and the route says so.
+OpenStreetMap roads. Addresses are looked up with OpenStreetMap's Nominatim
+search. Both need internet and are meant for light demo use: the patient
+location (or typed address) is sent to them, so use demo cases only. When the
+route server cannot be reached, a straight line with a rough city driving
+speed is used instead, and the route says so.
 
-Set TRIAGE_ROUTING=offline to never call the server (the tests do).
+Set TRIAGE_ROUTING=offline to never call these services (the tests do).
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -137,3 +140,65 @@ def google_maps_url(start: Point, destination: str) -> str:
         "travelmode": "driving",
     })
     return f"https://www.google.com/maps/dir/?{query}"
+
+
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+# Jakarta and the edges of its neighbouring cities (lon, lat, lon, lat).
+# Searches stay inside it, because all the hospitals are in Jakarta.
+JAKARTA_VIEWBOX = "106.55,-5.95,107.15,-6.50"
+
+
+@dataclass(frozen=True)
+class Place:
+    label: str   # full address as OpenStreetMap writes it
+    point: Point
+
+
+def parse_places(data: list) -> list[Place]:
+    """Places from a Nominatim /search response, best match first."""
+    return [
+        Place(item["display_name"], (round(float(item["lat"]), 5), round(float(item["lon"]), 5)))
+        for item in data
+    ]
+
+
+# Indonesian address abbreviations the search does not understand.
+_ABBREVIATIONS = [
+    (re.compile(r"\b(?:jl|jln)\b\.?", re.IGNORECASE), "Jalan "),
+    (re.compile(r"\bjend\b\.?", re.IGNORECASE), "Jenderal "),
+    (re.compile(r"\bgg\b\.?", re.IGNORECASE), "Gang "),
+    (re.compile(r"\bno\b\.?\s*(?=\d)", re.IGNORECASE), ""),  # "No. 1" -> "1"
+]
+
+
+def tidy_address(query: str) -> str:
+    """Spell out common abbreviations: "Jl. Jend. Sudirman No. 1" becomes
+    "Jalan Jenderal Sudirman 1"."""
+    for pattern, replacement in _ABBREVIATIONS:
+        query = pattern.sub(replacement, query)
+    return " ".join(query.split())
+
+
+def search_address(query: str, limit: int = 5, timeout: float = 10.0) -> list[Place] | None:
+    """Places in and around Jakarta matching an address, best match first.
+    Empty when nothing matches; None when the search could not run.
+
+    Nominatim allows about one search a second, so results should be cached.
+    """
+    query = tidy_address(query)
+    if not query:
+        return []
+    if os.environ.get("TRIAGE_ROUTING") == "offline":
+        return None
+    params = urllib.parse.urlencode({
+        "q": query,
+        "format": "jsonv2",
+        "limit": limit,
+        "countrycodes": "id",
+        "viewbox": JAKARTA_VIEWBOX,
+        "bounded": 1,
+    })
+    try:
+        return parse_places(_fetch_json(f"{NOMINATIM_URL}?{params}", timeout))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None

@@ -12,16 +12,23 @@ from app_helpers import acknowledge, assess, button, click, start, texts  # noqa
 pytestmark = [pytest.mark.model, pytest.mark.usefixtures("app_model_dir")]
 
 
-def test_chest_pain_is_escalated_and_dispatched_to_class_1():
+def test_chest_pain_is_escalated_and_dispatched_to_the_heart_hospital():
     at = assess(start(), "chest pain and shortness of breath", name="Budi")
 
     assert at.metric[0].value == "🔴 HIGH"      # final, whatever the model says
-    assert "RSPAD Gatot Soebroto" in texts(at)  # nearest class 1 to the default location
+    assert "RS Jantung dan Pembuluh Darah Harapan Kita" in texts(at)
 
     acknowledge(at)
     click(at, "Dispatch Patient")
     assert "successfully dispatched" in texts(at)
-    assert next(h for h in at.session_state["hospitals"] if h.id == "rspad").ugd_current == 1
+    heart = next(h for h in at.session_state["hospitals"] if h.id == "jantung-harapan-kita")
+    assert heart.ugd_current == 1
+
+
+def test_an_unconscious_patient_goes_to_the_nearest_class_1():
+    at = assess(start(), "he collapsed and is unconscious")
+    assert at.metric[0].value == "🔴 HIGH"
+    assert at.session_state["hospital_id"] == "rspad"  # nearest class 1 to Monas
 
 
 def test_nonsense_input_blocks_dispatch_until_clinician_confirms():

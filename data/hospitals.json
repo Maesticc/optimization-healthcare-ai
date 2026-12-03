@@ -12,5 +12,10 @@
   {"id": "tebet", "name": "RSUD Tebet", "hospital_class": 3, "kelas": "C", "capacity": 2, "location": [-6.23163, 106.84668], "osm": "way/157362678"},
   {"id": "tugu-koja", "name": "RSUD Tugu Koja", "hospital_class": 3, "kelas": "C", "capacity": 2, "location": [-6.12744, 106.90717], "osm": "way/518489598"},
   {"id": "tanah-abang", "name": "RSUD Tanah Abang", "hospital_class": 3, "kelas": "D", "capacity": 2, "location": [-6.19097, 106.81435], "osm": "way/492945012"},
-  {"id": "kemayoran", "name": "RSUD Kemayoran", "hospital_class": 3, "kelas": "D", "capacity": 2, "location": [-6.15668, 106.86378], "osm": "way/500836758"}
+  {"id": "kemayoran", "name": "RSUD Kemayoran", "hospital_class": 3, "kelas": "D", "capacity": 2, "location": [-6.15668, 106.86378], "osm": "way/500836758"},
+  {"id": "jantung-harapan-kita", "name": "RS Jantung dan Pembuluh Darah Harapan Kita", "hospital_class": 1, "specialty": "heart", "capacity": 2, "ugd_capacity": 2, "location": [-6.18531, 106.79872], "source": "Wikipedia: Rumah Sakit Jantung dan Pembuluh Darah Harapan Kita"},
+  {"id": "pon", "name": "RS Pusat Otak Nasional Mahar Mardjono", "hospital_class": 1, "specialty": "brain", "capacity": 2, "ugd_capacity": 2, "location": [-6.24626, 106.86969], "osm": "way/927020149"},
+  {"id": "rsab-harapan-kita", "name": "RSAB Harapan Kita", "hospital_class": 1, "specialty": "mother-child", "capacity": 2, "ugd_capacity": 2, "location": [-6.18473, 106.79906], "osm": "way/496038039"},
+  {"id": "soeharto-heerdjan", "name": "RSJ Dr. Soeharto Heerdjan", "hospital_class": 1, "specialty": "mental", "capacity": 2, "ugd_capacity": 2, "location": [-6.16283, 106.78839], "osm": "way/517182375"},
+  {"id": "duren-sawit", "name": "RSKD Duren Sawit", "hospital_class": 1, "specialty": "mental", "capacity": 2, "ugd_capacity": 2, "location": [-6.23114, 106.9086], "osm": "way/155955548"}
 ]

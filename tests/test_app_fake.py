@@ -13,7 +13,11 @@ pytest.importorskip("streamlit.testing.v1")
 
 from app_helpers import acknowledge, assess, button, click, log_text, start, texts  # noqa: E402
 from triage.model_settings import APP_MODEL, APP_MODEL_REVISION  # noqa: E402
+from triage.routing import Place  # noqa: E402
 from triage.safety import HIGH, HIGH_ALERT_THRESHOLD, LOW, MEDIUM  # noqa: E402
+
+# A red flag with no specialist hospital: goes to the nearest class 1.
+GENERAL_EMERGENCY = "he collapsed and is unconscious"
 
 
 def fake_probabilities(text):
@@ -82,8 +86,10 @@ def test_red_flag_escalates_and_dispatch_needs_acknowledgement(use_fake_model):
     assert at.metric[0].value == "🔴 HIGH"       # final
     assert at.metric[1].value == "🟠 MEDIUM"     # what the model said
     assert "Escalated to HIGH_RISK" in texts(at)
-    # Nearest class 1 hospital to the default patient location (Monas).
-    assert "RSPAD Gatot Soebroto" in texts(at)
+    # Chest pain: the heart hospital, a few minutes farther than RSPAD.
+    assert at.session_state["hospital_id"] == "jantung-harapan-kita"
+    assert "Specialist hospital for heart and blood vessels (about 8 min)" in texts(at)
+    assert "general hospital, RSPAD Gatot Soebroto, is about 3 min away" in texts(at)
 
     assert button(at, "Dispatch Patient").disabled  # not acknowledged yet
     acknowledge(at)
@@ -91,7 +97,7 @@ def test_red_flag_escalates_and_dispatch_needs_acknowledgement(use_fake_model):
     click(at, "Dispatch Patient")
 
     assert "successfully dispatched" in texts(at)
-    assert hospital(at, "rspad").ugd_current == 1
+    assert hospital(at, "jantung-harapan-kita").ugd_current == 1
     assert "confirmed by Perawat Sari (self-reported" in log_text(at)
 
 
@@ -203,8 +209,8 @@ def test_new_patient_starts_clean(use_fake_model):
 
 
 def test_dispatch_rechecks_capacity_and_updates_recommendation(use_fake_model):
-    at = assess(start(), "chest pain since this morning")
-    assert at.session_state["hospital_id"] == "rspad"
+    at = assess(start(), GENERAL_EMERGENCY)
+    assert at.session_state["hospital_id"] == "rspad"  # nearest class 1 to Monas
 
     # Every class 1 hospital fills up between assessment and dispatch.
     for h in at.session_state["hospitals"]:
@@ -220,7 +226,7 @@ def test_dispatch_rechecks_capacity_and_updates_recommendation(use_fake_model):
 
 
 def test_a_full_hospital_sends_the_patient_to_the_next_nearest(use_fake_model):
-    at = assess(start(), "chest pain since this morning")
+    at = assess(start(), GENERAL_EMERGENCY)
     fill(hospital(at, "rspad"))
     acknowledge(at)
     click(at, "Dispatch Patient")
@@ -240,7 +246,7 @@ def test_changing_the_decision_clears_the_acknowledgement(use_fake_model):
 
 
 def test_new_decision_clears_a_stale_capacity_notice(use_fake_model):
-    at = assess(start(), "chest pain since this morning")
+    at = assess(start(), GENERAL_EMERGENCY)
     fill(hospital(at, "rspad"))
     acknowledge(at)
     click(at, "Dispatch Patient")
@@ -264,3 +270,89 @@ def test_failed_model_load_is_not_retried_on_every_click(use_fake_model):
     click(at, "Retry loading the AI model")
     assert fake.load_attempts == 2
     assert "could not be loaded" in texts(at)  # still failing, still manual mode
+
+
+# --------------------------------------------------------------------------
+# Specialist hospitals, nearest emergency departments, patient location
+# --------------------------------------------------------------------------
+
+CAKUNG = (-6.18, 106.95)  # east Jakarta, far from the heart hospital
+
+
+def place_patient(at, point):
+    at.session_state["location"] = point
+    at.session_state["location_source"] = "map"
+    return at
+
+
+def test_a_full_heart_hospital_falls_back_to_a_general_one(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    fill(hospital(at, "jantung-harapan-kita"))
+    acknowledge(at)
+    click(at, "Dispatch Patient")
+    assert "no longer available" in texts(at)
+    assert at.session_state["hospital_id"] == "rspad"
+    assert "No specialist hospital for heart and blood vessels has a free bed" in texts(at)
+
+
+def test_a_far_away_specialist_is_skipped(use_fake_model):
+    at = assess(place_patient(start(), CAKUNG), "chest pain since this morning")
+    assert at.session_state["hospital_id"] == "persahabatan"  # nearest class 1
+    assert "so the nearer hospital was chosen" in texts(at)
+
+
+def test_a_stroke_goes_to_the_brain_hospital(use_fake_model):
+    stroke = "sudden weakness on the left side of the face and arm"
+    at = assess(place_patient(start(), (-6.24, 106.86)), stroke)  # Cawang
+    assert at.session_state["hospital_id"] == "pon"
+
+
+def test_the_nearest_emergency_departments_are_listed(use_fake_model):
+    at = assess(start(), "chest pain since this morning")
+    listing = next(m.value for m in at.markdown if "Nearest emergency departments" in m.value)
+    assert listing.count("\n- ") == 3
+    assert "RSPAD Gatot Soebroto" in listing  # the closest one to Monas
+    assert "Harapan Kita" not in listing      # specialist hospitals are left out
+
+
+def test_the_nearest_list_marks_the_recommended_hospital(use_fake_model):
+    at = assess(start(), GENERAL_EMERGENCY)
+    listing = next(m.value for m in at.markdown if "Nearest emergency departments" in m.value)
+    assert "RSPAD Gatot Soebroto (Class 1, kelas A): about 3 min ← recommended" in listing
+
+
+def test_address_search_moves_the_patient(use_fake_model, monkeypatch):
+    st.cache_data.clear()
+    places = [Place("Jalan A, Jakarta", (-6.20, 106.80)), Place("Jalan B, Jakarta", (-6.29, 106.80))]
+    monkeypatch.setattr("triage.routing.search_address", lambda query: places)
+    at = assess(start(), GENERAL_EMERGENCY)
+
+    at.text_input(key="address_query").input("jalan a")
+    click(at, "Search")
+    assert at.session_state["location"] == (-6.20, 106.80)
+    assert "Address: Jalan A, Jakarta" in texts(at)
+
+    at.selectbox(key="address_choice").select(1).run()
+    assert at.session_state["location"] == (-6.29, 106.80)
+    assert at.session_state["hospital_id"] == "fatmawati"  # recomputed for the new place
+
+
+def test_address_search_reports_when_it_is_unavailable(use_fake_model):
+    st.cache_data.clear()
+    at = assess(start(), GENERAL_EMERGENCY)
+    at.text_input(key="address_query").input("Jl. Sudirman")
+    click(at, "Search")
+    assert "address search is unavailable" in texts(at)
+    assert at.session_state["location_source"] == "default"
+
+
+def test_a_new_patient_starts_at_the_device_location(use_fake_model):
+    at = start()
+    assert "Default location (Monas)" in texts(at)
+    at.session_state["device_location"] = (-6.25, 106.80)
+    at.session_state["device_status"] = "found"
+    at = assess(at, GENERAL_EMERGENCY)
+    click(at, "Reassess")
+
+    assert at.session_state["location"] == (-6.25, 106.80)
+    assert "Using this device's location" in texts(at)

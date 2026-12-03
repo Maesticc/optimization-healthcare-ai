@@ -7,12 +7,23 @@ import folium
 import streamlit as st
 from streamlit_folium import st_folium
 
-from triage.hospitals import find_hospital, is_downgrade, load_hospitals
+from triage.hospitals import (
+    MAX_SPECIALIST_DETOUR_MIN,
+    SPECIALTIES,
+    extra_minutes,
+    find_hospital,
+    is_downgrade,
+    load_hospitals,
+    nearest_emergency,
+    nearest_specialist,
+    needed_specialty,
+)
 from triage.model_settings import APP_MODEL, APP_MODEL_REVISION
 from triage.routing import (
     DEFAULT_PATIENT_LOCATION,
     google_maps_url,
     road_route,
+    search_address,
     travel_minutes,
 )
 from triage.safety import (
@@ -92,8 +103,14 @@ PATIENT_DEFAULTS = {
     "hospital_id": None,   # recommended hospital id, or None
     "dispatched": False,
     "notice": None,        # one-off error shown on the result page
-    "location": DEFAULT_PATIENT_LOCATION,  # (lat, lon), set by clicking the map
+    "address_results": [],  # places found by the last address search
 }
+
+# Where the patient location came from.
+FROM_DEFAULT = "default"
+FROM_DEVICE = "device"
+FROM_ADDRESS = "address"
+FROM_MAP = "map"
 
 if "hospitals" not in st.session_state:
     st.session_state.hospitals = load_hospitals(HOSPITALS_PATH)
@@ -101,13 +118,34 @@ if "hospitals" not in st.session_state:
 if "log" not in st.session_state:
     st.session_state.log = []
 
-for key, value in PATIENT_DEFAULTS.items():
+# This device's location, asked from the browser once per session.
+if "device_location" not in st.session_state:
+    st.session_state.device_location = None
+    st.session_state.device_status = "pending"  # then "found" or "failed"
+
+
+def start_location():
+    """A new patient starts at this device's location, else at Monas."""
+    if st.session_state.device_location:
+        return {
+            "location": st.session_state.device_location,
+            "location_source": FROM_DEVICE,
+            "location_label": None,
+        }
+    return {
+        "location": DEFAULT_PATIENT_LOCATION,
+        "location_source": FROM_DEFAULT,
+        "location_label": None,
+    }
+
+
+for key, value in {**PATIENT_DEFAULTS, **start_location()}.items():
     if key not in st.session_state:
         st.session_state[key] = value
 
 
 def reset_patient():
-    for key, value in PATIENT_DEFAULTS.items():
+    for key, value in {**PATIENT_DEFAULTS, **start_location()}.items():
         st.session_state[key] = value
 
 
@@ -128,12 +166,30 @@ def set_risk(risk, source):
     st.session_state.risk = risk
     st.session_state.risk_source = source
     hospital = (
-        find_hospital(risk, st.session_state.hospitals, minutes_to_hospitals())
+        find_hospital(
+            risk, st.session_state.hospitals, minutes_to_hospitals()[0],
+            specialty=patient_specialty(),
+        )
         if risk else None
     )
     st.session_state.hospital_id = hospital.id if hospital else None
     st.session_state["dispatch_ack"] = False
     st.session_state.notice = None
+
+
+def patient_specialty():
+    """The specialist hospital type the patient's red flags call for, if any."""
+    a = st.session_state.assessment
+    return needed_specialty(a.red_flags, a.caution_flags) if a else None
+
+
+def move_patient(point, source, label=None):
+    """Set the patient location; the recommended hospital follows it."""
+    st.session_state.location = tuple(point)
+    st.session_state.location_source = source
+    st.session_state.location_label = label
+    if st.session_state.patient and not st.session_state.dispatched:
+        set_risk(st.session_state.risk, st.session_state.risk_source)
 
 
 def add_log(event, detail=""):
@@ -220,12 +276,71 @@ def cached_travel(start, ends):
 
 
 def minutes_to_hospitals():
-    """Driving minutes from the patient to every hospital, by hospital id."""
+    """Driving minutes from the patient to every hospital, by hospital id, and
+    whether they are by road (False: straight-line estimates)."""
     hospitals = st.session_state.hospitals
-    minutes, _ = cached_travel(
+    minutes, on_roads = cached_travel(
         tuple(st.session_state.location), tuple(tuple(h.location) for h in hospitals)
     )
-    return {h.id: m for h, m in zip(hospitals, minutes)}
+    return {h.id: m for h, m in zip(hospitals, minutes)}, on_roads
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner="Searching the address...")
+def _search(query):
+    places = search_address(query)
+    if places is None:
+        raise RouteServiceDown(None)
+    return places
+
+
+def cached_search(query):
+    """Places matching an address; None when the search service is down."""
+    try:
+        return _search(query.strip())
+    except RouteServiceDown:
+        return None
+
+
+# Asks the browser for this device's location. The browser shows a permission
+# prompt; the answer comes back as the "found" or "failed" value.
+GEOLOCATION_JS = """
+export default function (component) {
+    const { setStateValue } = component;
+    if (!navigator.geolocation) {
+        setStateValue("failed", "this browser cannot share its location");
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        (position) => setStateValue(
+            "found", [position.coords.latitude, position.coords.longitude]
+        ),
+        (error) => setStateValue("failed", error.message || "location unavailable"),
+        { timeout: 15000, maximumAge: 300000 },
+    );
+}
+"""
+_device_location = st.components.v2.component("device_location", js=GEOLOCATION_JS)
+
+
+def ask_device_location():
+    """Ask once per session; a new patient then starts at this location."""
+    if st.session_state.device_status != "pending":
+        return
+    result = _device_location(
+        key="device_location_widget",
+        on_found_change=lambda: None,
+        on_failed_change=lambda: None,
+    )
+    found, failed = result.get("found"), result.get("failed")
+    if found:
+        point = (round(found[0], 5), round(found[1], 5))
+        st.session_state.device_location = point
+        st.session_state.device_status = "found"
+        if st.session_state.location_source == FROM_DEFAULT:
+            move_patient(point, FROM_DEVICE)
+    elif failed:
+        st.session_state.device_status = "failed"
+        st.session_state.device_error = str(failed)
 
 
 def route_map(hospital, key, clickable):
@@ -243,7 +358,8 @@ def route_map(hospital, key, clickable):
     for other in st.session_state.hospitals:
         if other.id != hospital.id:
             folium.CircleMarker(
-                other.location, radius=6, color="#6b7280", fill=True, fill_opacity=0.7,
+                other.location, radius=6, fill=True, fill_opacity=0.7,
+                color="#7c3aed" if other.specialty else "#6b7280",
                 tooltip=f"{other.name} ({other.class_label})",
             ).add_to(m)
     folium.Marker(
@@ -266,8 +382,7 @@ def route_map(hospital, key, clickable):
     if clickable and clicked:
         point = (round(clicked["lat"], 5), round(clicked["lng"], 5))
         if point != tuple(st.session_state.location):
-            st.session_state.location = point
-            set_risk(st.session_state.risk, st.session_state.risk_source)
+            move_patient(point, FROM_MAP)
             st.rerun()
 
     if route.on_roads:
@@ -295,6 +410,115 @@ def md_escape(text):
     return re.sub(r"([\\`*_{}\[\]()#+\-.!|>~<])", r"\\\1", text)
 
 
+def location_caption():
+    """One line saying where the patient location comes from."""
+    source = st.session_state.location_source
+    if source == FROM_DEVICE:
+        return "📍 Using this device's location."
+    if source == FROM_ADDRESS:
+        return f"📍 Address: {md_escape(st.session_state.location_label)}"
+    if source == FROM_MAP:
+        return "📍 Set by clicking the map."
+    if st.session_state.device_status == "failed":
+        reason = md_escape(st.session_state.get("device_error", ""))
+        return f"📍 Default location (Monas): this device's location is unavailable ({reason})."
+    return "📍 Default location (Monas). Allow location access in the browser to start here."
+
+
+def choose_address():
+    """Selectbox callback: move the patient to another search match."""
+    place = st.session_state.address_results[st.session_state.address_choice]
+    move_patient(place.point, FROM_ADDRESS, place.label)
+
+
+def location_controls():
+    """Where the patient is: device location, an address search, or a map click."""
+    st.caption(location_caption())
+    with st.form("address_search", border=False):
+        col1, col2 = st.columns([4, 1], vertical_alignment="bottom")
+        query = col1.text_input(
+            "Search an address",
+            placeholder="e.g. Jl. Jend. Sudirman No. 1",
+            label_visibility="collapsed",
+            key="address_query",
+        )
+        searched = col2.form_submit_button("🔍 Search", width="stretch")
+    if searched and query.strip():
+        places = cached_search(query)
+        if places is None:
+            st.warning("The address search is unavailable right now. Click the map instead.")
+        elif not places:
+            st.warning("No place in Jakarta matches that address. Try a street or landmark name.")
+        else:
+            st.session_state.address_results = places
+            st.session_state.address_choice = 0
+            move_patient(places[0].point, FROM_ADDRESS, places[0].label)
+            st.rerun()
+
+    results = st.session_state.address_results
+    if st.session_state.location_source == FROM_ADDRESS and len(results) > 1:
+        st.selectbox(
+            "Not the right place? Other matches",
+            range(len(results)),
+            format_func=lambda i: results[i].label,
+            key="address_choice",
+            on_change=choose_address,
+        )
+    if st.session_state.device_location and st.session_state.location_source != FROM_DEVICE:
+        st.button(
+            "📍 Use this device's location",
+            on_click=move_patient,
+            args=(st.session_state.device_location, FROM_DEVICE),
+        )
+    st.caption(
+        "Click the map to fine-tune the location. Address search: Nominatim, "
+        "© OpenStreetMap contributors (the typed address is sent to it)."
+    )
+
+
+def specialist_note(risk, hospital, minutes):
+    """Why a specialist hospital was, or was not, chosen."""
+    specialty = patient_specialty()
+    if not specialty or risk == LOW:
+        return
+    label = SPECIALTIES[specialty]
+    if hospital.specialty == specialty:
+        note = (
+            f"🩺 Specialist hospital for {label} (about {minutes[hospital.id]:.0f} min), "
+            "chosen because of: " + ", ".join(st.session_state.assessment.red_flags) + "."
+        )
+        general = find_hospital(risk, st.session_state.hospitals, minutes)
+        if general is not None:
+            note += (
+                f" The nearest suitable general hospital, {general.name}, is about "
+                f"{minutes[general.id]:.0f} min away."
+            )
+        st.info(note)
+        return
+    specialist = nearest_specialist(specialty, risk, st.session_state.hospitals, minutes)
+    if specialist is None:
+        st.caption(f"No specialist hospital for {label} has a free bed, so a general hospital was chosen.")
+    else:
+        extra = extra_minutes(specialist, hospital, minutes)
+        st.caption(
+            f"The specialist hospital for {label} ({specialist.name}) is about "
+            f"{extra:.0f} min farther, more than {MAX_SPECIALIST_DETOUR_MIN} min, "
+            "so the nearer hospital was chosen."
+        )
+
+
+def nearest_emergency_list(hospital):
+    """The three closest general emergency departments, for first treatment."""
+    minutes, on_roads = minutes_to_hospitals()
+    lines = []
+    for h in nearest_emergency(st.session_state.hospitals, minutes):
+        mark = " ← recommended" if hospital and h.id == hospital.id else ""
+        lines.append(f"- {h.name} ({h.class_label}): about {minutes[h.id]:.0f} min{mark}")
+    st.markdown("**🚨 Nearest emergency departments** (for first treatment)\n" + "\n".join(lines))
+    if not on_roads:
+        st.caption("Straight-line estimates: the route service could not be reached.")
+
+
 # --------------------------------------------------------------------------
 # Header
 # --------------------------------------------------------------------------
@@ -308,6 +532,8 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
+ask_device_location()
 
 st.info(DISCLAIMER, icon="⚕️")
 
@@ -345,6 +571,8 @@ if st.session_state.patient is None:
             "Patient name or alias (optional)",
             placeholder="Leave blank if unknown"
         )
+
+        st.caption(location_caption() + " You can change it after the assessment.")
 
         symptoms = st.text_area(
             "Describe symptoms",
@@ -479,6 +707,7 @@ elif not st.session_state.dispatched:
         else:
             st.info("A clinician must set the risk level below.")
 
+        minutes = minutes_to_hospitals()[0]
         if risk is None:
             pass
         elif hospital is None:
@@ -497,13 +726,19 @@ elif not st.session_state.dispatched:
                 f"🏥 Recommended hospital: "
                 f"{hospital.name} ({hospital.class_label})"
             )
+            specialist_note(risk, hospital, minutes)
             if is_downgrade(risk, hospital):
                 st.warning(
                     "⚠️ Higher-level hospitals are full. This facility is "
                     "less capable than recommended for this risk level."
                 )
 
-            st.markdown("**📍 Patient location**: click the map where the patient is.")
+        if risk is not None:
+            nearest_emergency_list(hospital)
+
+        if hospital is not None:
+            st.markdown("**📍 Patient location**")
+            location_controls()
             route_map(hospital, key="route_preview", clickable=True)
 
     # CLINICIAN REVIEW / OVERRIDE
