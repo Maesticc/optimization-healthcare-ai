@@ -1,4 +1,4 @@
-"""UI smoke tests against the REAL model (needs the Git LFS weights).
+"""UI smoke tests against the REAL model (downloaded from Hugging Face).
 
 The same flows are covered with a fake model in test_app_fake.py, which also
 runs in CI. These tests make sure the real model is wired in correctly.
@@ -9,17 +9,13 @@ import pytest
 pytest.importorskip("streamlit.testing.v1")
 
 from app_helpers import acknowledge, assess, button, click, start, texts  # noqa: E402
-from helpers import requires_model  # noqa: E402
-
-pytestmark = [pytest.mark.model, requires_model]
+pytestmark = [pytest.mark.model, pytest.mark.usefixtures("app_model_dir")]
 
 
 def test_chest_pain_is_escalated_and_dispatched_to_class_1():
     at = assess(start(), "chest pain and shortness of breath", name="Budi")
 
-    assert at.metric[0].value == "🔴 HIGH"      # final
-    assert at.metric[1].value == "🟠 MEDIUM"    # what the real model says
-    assert "Escalated to HIGH_RISK" in texts(at)
+    assert at.metric[0].value == "🔴 HIGH"      # final, whatever the model says
     assert "RSUP Cipto Mangunkusumo" in texts(at)
 
     acknowledge(at)

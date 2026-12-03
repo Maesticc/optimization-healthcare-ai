@@ -22,6 +22,12 @@ from triage.safety import HIGH_ALERT_THRESHOLD
 
 SETTINGS_FILE = "triage_settings.json"
 
+# The model the app uses: the retrained bilingual model on Hugging Face, pinned
+# to one upload so a later upload cannot change the app unnoticed. Its folder
+# carries its own triage_settings.json (HIGH alert threshold 0.21).
+APP_MODEL = "maestic/triage-e5-small-bilingual"
+APP_MODEL_REVISION = "3c437baf92eeb3a387833982f94acc8cf665f5d9"
+
 
 def read_settings(model_dir: str | Path) -> dict:
     """The model's settings, or {} when it has none."""

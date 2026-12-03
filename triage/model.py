@@ -1,4 +1,4 @@
-"""Wrapper around the fine-tuned BERT triage classifier."""
+"""Wrapper around the fine-tuned transformer triage classifier."""
 
 from __future__ import annotations
 
@@ -21,8 +21,20 @@ class Prediction:
     was_truncated: bool
 
 
+def resolve_model_dir(source: str | Path, revision: str | None = None) -> Path:
+    """A local model folder: `source` itself, or a Hugging Face repo id
+    downloaded once (at `revision`) into the local Hugging Face cache."""
+    path = Path(source)
+    if path.is_dir():
+        return path
+    from huggingface_hub import snapshot_download
+
+    return Path(snapshot_download(repo_id=str(source), revision=revision))
+
+
 class TriageModel:
-    def __init__(self, model_path: str | Path):
+    def __init__(self, model_path: str | Path, revision: str | None = None):
+        model_path = resolve_model_dir(model_path, revision)
         self.tokenizer = AutoTokenizer.from_pretrained(model_path)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_path)
         self.model.eval()

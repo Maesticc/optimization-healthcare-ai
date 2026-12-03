@@ -8,6 +8,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from triage.hospitals import find_hospital, is_downgrade, load_hospitals
+from triage.model_settings import APP_MODEL, APP_MODEL_REVISION
 from triage.safety import (
     HIGH,
     LOW,
@@ -27,7 +28,6 @@ st.set_page_config(
 )
 
 APP_DIR = Path(__file__).resolve().parent
-MODEL_PATH = APP_DIR / "finished_triage_model"
 HOSPITALS_PATH = APP_DIR / "data" / "hospitals.json"
 
 DISCLAIMER = (
@@ -50,7 +50,9 @@ SOURCE_CLINICIAN = "clinician"
 SOURCE_NONE = "nobody yet (manual triage)"
 
 
-@st.cache_resource(show_spinner="Loading triage model...")
+@st.cache_resource(
+    show_spinner="Loading triage model (the first start downloads about 490 MB)..."
+)
 def load_model():
     """Load the model once per server process.
 
@@ -63,9 +65,9 @@ def load_model():
         # Imported here so the heavy torch import only happens once.
         from triage.model import TriageModel
 
-        return TriageModel(MODEL_PATH)
+        return TriageModel(APP_MODEL, revision=APP_MODEL_REVISION)
     except Exception:
-        logger.exception("Failed to load triage model from %s", MODEL_PATH)
+        logger.exception("Failed to load triage model %s", APP_MODEL)
         return None
 
 
@@ -194,9 +196,8 @@ if model is None:
         "risk level."
     )
     st.caption(
-        f"Check that the '{MODEL_PATH.name}/' folder sits next to st.py and "
-        "contains all model files. model.safetensors is stored with Git LFS, "
-        "so run `git lfs pull` if it is only a small pointer file."
+        f"The model is downloaded from Hugging Face ({APP_MODEL}) on the first "
+        "start. Check the internet connection, then retry."
     )
     st.button("🔄 Retry loading the AI model", on_click=load_model.clear)
 

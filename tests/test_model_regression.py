@@ -10,16 +10,18 @@ import pytest
 pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
-from helpers import requires_model  # noqa: E402
 from triage.model import MAX_TOKENS  # noqa: E402
 from triage.safety import HIGH, LOW, RISK_LEVELS, assess  # noqa: E402
 
-pytestmark = [pytest.mark.model, requires_model]
+pytestmark = pytest.mark.model
 
 
 def run(triage_model, text):
     prediction = triage_model.predict(text)
-    return assess(text, prediction.probabilities, prediction.was_truncated)
+    return assess(
+        text, prediction.probabilities, prediction.was_truncated,
+        high_alert_threshold=triage_model.high_alert_threshold,
+    )
 
 
 @pytest.mark.parametrize("text", [

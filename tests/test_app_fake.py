@@ -12,6 +12,7 @@ st = pytest.importorskip("streamlit")
 pytest.importorskip("streamlit.testing.v1")
 
 from app_helpers import acknowledge, assess, button, click, log_text, start, texts  # noqa: E402
+from triage.model_settings import APP_MODEL, APP_MODEL_REVISION  # noqa: E402
 from triage.safety import HIGH, HIGH_ALERT_THRESHOLD, LOW, MEDIUM  # noqa: E402
 
 
@@ -32,8 +33,9 @@ def make_fake_model_module(fail_load, high_alert_threshold):
     module.load_attempts = 0
 
     class TriageModel:
-        def __init__(self, model_path):
+        def __init__(self, model_path, revision=None):
             module.load_attempts += 1
+            module.loaded = (model_path, revision)
             if fail_load:
                 raise OSError("simulated missing model weights")
             self.high_alert_threshold = high_alert_threshold
@@ -96,6 +98,11 @@ def test_caution_sign_blocks_dispatch_until_clinician_confirms(use_fake_model):
     assert at.session_state["risk_source"] == "clinician"
     acknowledge(at)
     assert not button(at, "Dispatch Patient").disabled
+
+
+def test_the_app_loads_the_pinned_hugging_face_model(use_fake_model):
+    start()
+    assert sys.modules["triage.model"].loaded == (APP_MODEL, APP_MODEL_REVISION)
 
 
 @pytest.mark.parametrize("threshold, expected", [(0.15, "🔴 HIGH"), (0.5, "🟠 MEDIUM")])
