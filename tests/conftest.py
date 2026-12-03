@@ -1,6 +1,11 @@
+import os
+
 import pytest
 
 from triage.model_settings import APP_MODEL, APP_MODEL_REVISION
+
+# Tests never call the public route server; routes are straight-line estimates.
+os.environ["TRIAGE_ROUTING"] = "offline"
 
 
 @pytest.fixture(scope="session")

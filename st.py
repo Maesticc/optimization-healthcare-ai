@@ -9,6 +9,7 @@ from streamlit_folium import st_folium
 
 from triage.hospitals import find_hospital, is_downgrade, load_hospitals
 from triage.model_settings import APP_MODEL, APP_MODEL_REVISION
+from triage.routing import DEFAULT_PATIENT_LOCATION, road_route
 from triage.safety import (
     HIGH,
     LOW,
@@ -86,6 +87,7 @@ PATIENT_DEFAULTS = {
     "hospital_id": None,   # recommended hospital id, or None
     "dispatched": False,
     "notice": None,        # one-off error shown on the result page
+    "location": DEFAULT_PATIENT_LOCATION,  # (lat, lon), set by clicking the map
 }
 
 if "hospitals" not in st.session_state:
@@ -161,11 +163,68 @@ def dispatch_patient():
     hospital.admit(risk)
     st.session_state.dispatched = True
     who = st.session_state.get("operator_name", "").strip() or "unnamed operator"
+    route = cached_route(st.session_state.location, hospital.location)
     add_log(
         "Dispatched",
-        f"{risk} → {hospital.name}; confirmed by {who} "
+        f"{risk} → {hospital.name}, {route.distance_km:.1f} km / "
+        f"~{route.minutes:.0f} min; confirmed by {who} "
         "(self-reported, not verified)",
     )
+
+
+@st.cache_data(ttl=3600, show_spinner="Finding the route...")
+def cached_route(start, end):
+    return road_route(tuple(start), tuple(end))
+
+
+def route_map(hospital, key, clickable):
+    """Map with the patient, the hospital and the route between them.
+
+    With `clickable`, a click on the map moves the patient there.
+    """
+    start, end = st.session_state.location, hospital.location
+    route = cached_route(start, end)
+
+    m = folium.Map(location=start, zoom_start=13)
+    folium.Marker(
+        start, tooltip="Patient", icon=folium.Icon(color="red", icon="user", prefix="fa")
+    ).add_to(m)
+    folium.Marker(
+        end, tooltip=hospital.name,
+        icon=folium.Icon(color="blue", icon="hospital", prefix="fa"),
+    ).add_to(m)
+    folium.PolyLine(
+        route.points, weight=5, opacity=0.8,
+        color="#2563eb" if route.on_roads else "#6b7280",
+        dash_array=None if route.on_roads else "8",
+    ).add_to(m)
+    m.fit_bounds([start, end], padding=(30, 30))
+
+    # Clicks rerun the app only on the map where they move the patient.
+    out = st_folium(
+        m, height=380, key=key, use_container_width=True,
+        returned_objects=["last_clicked"] if clickable else [],
+    )
+    clicked = (out or {}).get("last_clicked")
+    if clickable and clicked:
+        point = (round(clicked["lat"], 5), round(clicked["lng"], 5))
+        if point != tuple(st.session_state.location):
+            st.session_state.location = point
+            st.rerun()
+
+    if route.on_roads:
+        st.caption(
+            f"🚑 **{route.distance_km:.1f} km** by road, about "
+            f"**{route.minutes:.0f} min** by car without traffic "
+            "(route: OSRM, © OpenStreetMap contributors)."
+        )
+    else:
+        st.caption(
+            f"🚑 About **{route.distance_km:.1f} km** in a straight line, roughly "
+            f"**{route.minutes:.0f} min** in city traffic. The route service "
+            "could not be reached, so this is only an estimate."
+        )
+    return route
 
 
 def md_escape(text):
@@ -381,6 +440,9 @@ elif not st.session_state.dispatched:
                     "less capable than recommended for this risk level."
                 )
 
+            st.markdown("**📍 Patient location**: click the map where the patient is.")
+            route_map(hospital, key="route_preview", clickable=True)
+
     # CLINICIAN REVIEW / OVERRIDE
 
     if review_pending:
@@ -480,10 +542,7 @@ else:
     )
 
     with st.container(border=True):
-        m = folium.Map(location=hospital.location, zoom_start=13)
-        folium.Marker(hospital.location, popup=hospital.name).add_to(m)
-        # returned_objects=[] stops map clicks from rerunning the app.
-        st_folium(m, height=300, returned_objects=[])
+        route_map(hospital, key="route_dispatched", clickable=False)
 
     st.button("➕ New Patient", width="stretch", on_click=reset_patient)
 
